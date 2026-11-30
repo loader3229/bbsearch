@@ -111,7 +111,7 @@ static const char *SLOT_NAME[SLOT_NUM] = { "k", "n", "m", "p", "q", "r", "r5", "
 | `p` `q` `r` `s` | Lengths of the right-hand counter segments (`2^p`, `4^q`, `1^r`, `2^s`, etc.; the exact symbols are decided by each core's `cfg` line) |
 | `r5` | Length of the `5^r` run on the left |
 
-**Note that `r` and `r5` are two different slots.** In `bbcores_new.txt` both are written as `r` and are disambiguated by context: the `r` in the `slot` line of `fwp2_6` / `fwp21_6` / `fwp21_7` / `fwp22_7` means `r5`.
+**Note that `r` and `r5` are two different slots.** In `bbcores_new.txt` both are written as `r` and are disambiguated by context: the `r` in the `slot` line of `fwp2_6` / `fwp2_7` / `fwp21_6` / `fwp21_7` / `fwp22_7` means `r5`.
 
 **The importance order** (`spec.slot[]`) comes from the `slot` line of `bbcores_new.txt`. Comparison is **lexicographic**, not by numeric magnitude. For example `fw3_4` is `p > k > n > m`, meaning: compare `p` first, then `k` if `p` is equal, and so on.
 
