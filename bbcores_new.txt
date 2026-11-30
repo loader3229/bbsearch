@@ -626,8 +626,7 @@ cfg 1^m B> 2^n BLANK
 slot n>=3 m>=1
 core ------0RF0RD1LQ_1RZ1RB2LC------_0LI4RC2RC3RC2RC_1LE1RD2RD3RD---_3LA1LE2LE3LE---_0LG1RF2RF3RF---_0RI0LH---3RI---_2LA1LH2LH3LH---_3RN---0LA0LI---_2RO---2LJ3LJ---_2LL---2RK3RK4RK_3RO2RO2LL3LL4LL_3LL---2RM3RM4RM_4LJ1LN2LN3LN1LO_1RB4RP1RK0RM4LN_4LJ1RP2RP3RP0RP_1RB1LQ2LQ3LQ1LQ
 
-* f_(ε0) core fe0_5, with 16 states 5 symbols 63 non-halt transitions.
-* From https://github.com/rorogamin/roros-busy-beaver-researchings/blob/main/newchampions/search/bbcores_plus.txt
+* f_(ε0) core fe0_5, with 15 states 5 symbols 60 non-halt transitions.
 * Input config is 1^m B> 2^n 0^inf with n >= 3, m >= 1.
 * Output config is 0^inf 1^{KirbyParisHydra(n,m-1)+2} Z> 0^inf
 * KirbyParisHydra(n,m) >= KirbyParisHydra(n,0) = KirbyParisHydra(n) > f_(ε0)(n-3)
@@ -635,7 +634,7 @@ core ------0RF0RD1LQ_1RZ1RB2LC------_0LI4RC2RC3RC2RC_1LE1RD2RD3RD---_3LA1LE2LE3L
 name fe0_5
 cfg 1^m B> 2^n BLANK
 slot n>=3 m>=1
-core ------0RF0RD1LN_1RZ1RB2LC------_0LI4RC2RC3RC2RC_1LE1RD2RD3RD---_3LA1LE2LE3LE---_0LG1RF2RF3RF---_0RI0LH---3RI---_2LA1LH2LH3LH---_3RP---0LA0LI---_2RO---2LJ3LJ---_2LL---2RK3RK4RK_3RO2RO2LL3LL4LL_3LL---2RM3RM4RM_1RB1LN2LN3LN1LO_1RB4RP1RK0RM4LN_4LJ1RP2RP3RP0RP
+core ------0RF0RD1LN_1RZ1RB2LC------_0LI4RC2RC3RC2RC_1LE1RD2RD3RD---_3LA1LE2LE3LE---_0LG1RF2RF3RF---_0RI0LH---3RI---_2LA1LH2LH3LH---_3RJ---0LA0LI---_4LL1RJ2RJ3RJ0RJ_2LL---2RK3RK4RK_2RO3RO2LL3LL4LL_3LL---2RM3RM4RM_1RB1LN2LN3LN1LO_1RB4RJ0RK1RM4LN
 
 * f_(ε0+1) core fe01_7 with 17 states 7 symbols 79 non-halt transitions.
 * Input config is 1^n B> 5^1 2^m 0^inf
@@ -651,7 +650,7 @@ cfg 1^m N> 1^n 5^p BLANK
 slot n>=1 m>=1 p>=0
 core 1LL5LQ2LB------5RA---_0LH2LB2RB3RB2RB4RB1RB_3LC2LC0RE0RD5LP5LC3LC_5LC---1RD6RD---5RD---_0LF---2RE3RE---5RE---_0RH------3RH---0LG---_2LC---2LG3LG---5LG---_3RM---0LC0LH---------_2RN---2LI3LI---------_2LK---2RJ3RJ4RJ------_3RN---2LK3LK4LK2RN---_3LK5RB2RL3RL4RL6LL5RO_4LI---2LM3LM5LN5LM---_5RA0LQ5RJ0RL4LM4RO1RN_4LI---2RO3RO0RO5RO1RZ_5RA0LQ2LP3LP5LP5LP---_1RN6LQ---------1LQ---
 
-* f_(ε_ω) core fe1_8 with 18 states 5 symbols 66 non-halt transitions.
+* f_(ε_ω) core few_5 with 18 states 5 symbols 66 non-halt transitions.
 * Input config: 1^m C> 1 3 2^n 0^inf (n >= 3, m >= 1).
 name few_5
 cfg 1^m C> 1^1 3^1 2^n BLANK
