@@ -1,6 +1,6 @@
 # Core List and Measured Reachability
 
-This document lists all 73 cores the program supports: **landmark shape, counter importance order, head state, and measured reachability under the default search budget**. The core definitions come from [bbcores_new.txt](../bbcores_new.txt) (read at run time; the code contains no built-in copy).
+This document lists all 74 cores the program supports: **landmark shape, counter importance order, head state, and measured reachability under the default search budget**. The core definitions come from [bbcores_new.txt](../bbcores_new.txt) (read at run time; the code contains no built-in copy).
 
 The "Landmark" column is the normalised spelling of the txt's `cfg` line: `KIND_ONES` omits the leading `0^inf`, and trailing blanks are written uniformly as `0` (the program prints `0^inf`). When the cfg does not end with `BLANK`, the last fixed segment without a slot is interpreted by the **last-segment rule** as "≥1 cell" rather than "exactly one cell" (for example the trailing `1` of `1^m F> 0^n 1`).
 
@@ -10,6 +10,7 @@ The "Landmark" column is the normalised spelling of the txt's `cfg` line: `KIND_
 - [Grouped by family](#grouped-by-family)
 - [Measured reachability (2026-11-30)](#measured-reachability-2026-11-30)
 - [Cores with no landmark found](#cores-with-no-landmark-found)
+- [Cores with an example line](#cores-with-an-example-line)
 - [Special core notes](#special-core-notes)
 
 ---
@@ -62,7 +63,7 @@ The "Landmark" column is the normalised spelling of the txt's `cfg` line: `KIND_
 | 40 | `fwp2_5` | 8 | 5 | `0^inf C\|G> 3^n 0` | n |
 | 41 | `fwp2_6` | 7 | 6 | `0^inf 5^r 3^(2m+1) 2^k A> 1^n 2` | r5 > k > n > m |
 | 42 | `fwp2_7` | 6 | 7 | `0^inf 5^r 3^(2m+1) 2^k A> 1^n 2` | r5 > k > n > m |
-| 43 | `fwp21_3` | 19 | 3 | `1^n P> 1^m 0 1^k 0` | k > n > m |
+| 43 | `fwp21_3` | 19 | 3 | `1^n P> 1^m 0^2 1^k 0` | k > n > m |
 | 44 | `fwp21_4` | 10 | 4 | `0^inf A\|C\|G> 3^m 0^n 1 0` | n > m |
 | 45 | `fwp21_5` | 9 | 5 | `0^inf A\|C\|G> 3^m 0^n 4 0` | n > m |
 | 46 | `fwp21_6` | 8 | 6 | `0^inf 5^r 3^(2m+1) 2^k A> 1^n 2^p 5` | p > r5 > k > n > m |
@@ -92,6 +93,7 @@ The "Landmark" column is the normalised spelling of the txt's `cfg` line: `KIND_
 | 70 | `fe01_7` | 17 | 7 | `1^n B> 5 2^m 0` | n > m |
 | 71 | `fe01_soc_7` | 17 | 7 | `1^m N> 1^n 5^p 0` | n > m > p |
 | 72 | `few_5` | 18 | 5 | `1^m C> 1 3 2^n 0` | n > m |
+| 73 | `fz0_5` | 18 | 5 | `1^n N> 4^2 2 3 2^2 0` | n |
 
 > The order of the table matches `bbcores_new.txt` exactly — that file is the only source of core definitions.
 
@@ -128,6 +130,7 @@ The "Landmark" column is the normalised spelling of the txt's `cfg` line: `KIND_
 | `f_(ε0)` | `fe0_5_old`, `fe0_5` | Landmark `1^m B> 2^n 0`, the counter segment `2^n` is right under the head; `fe0_5_old` is the 17-state version, `fe0_5` the 15-state one |
 | `f_(ε0+1)` | `fe01_7`, `fe01_soc_7` | `KIND_ONES` cores; `fe01_soc_7`'s head is in `N`, `fe01_7`'s in `B` |
 | `f_(ε_ω)` | `few_5` | Landmark `1^m C> 1 3 2^n 0`, the head is in `C` and sits on a fixed `1`, with a fixed `3` and the counter `2^n` behind it |
+| `f_(ζ_0)` | `fz0_5` | Landmark `1^n N> 4^2 2 3 2^2 0`, the head is in `N` and sits on the fixed `4^2` run; every other segment is fixed as well |
 
 ## Measured reachability (2026-11-30)
 
@@ -209,8 +212,9 @@ The "Result" column: `✅` = landmark found, `❌` = not found. The `abort` colu
 | `fe01_7` | ✅ | 1 | 16 777 216 | 83 | `1^1 B> 5 2^5 0^inf` |
 | `fe01_soc_7` | ❌ | 1 | 16 777 216 | 358 237 | Budget exhausted, no match |
 | `few_5` | ❌ | 1 | 16 777 216 | 79 | Budget exhausted, no match |
+| `fz0_5` | ❌ | 1 | 16 777 216 | 110 | Budget exhausted, no match |
 
-**35 / 73 found the landmark** (`abort=1` means the budget ran out after the landmark was found, so the result may still be too small). The numbers are from a uniform re-measurement on 2026-11-30; the supplementary results of individual cores under a larger budget / more states are in their own sections.
+**35 / 74 found the landmark** (`abort=1` means the budget ran out after the landmark was found, so the result may still be too small). The numbers are from a uniform re-measurement on 2026-11-30; the supplementary results of individual cores under a larger budget / more states are in their own sections.
 
 > ⚠️ "❌ not reached within the budget" is **not** the same as "this core cannot produce this landmark". These cores have deeper construction phases that the DFS does not reach within the budget. Increasing `--budget` / `--cap`, adding `--states`, or switching to `--start cfg` may find them.
 
@@ -256,9 +260,21 @@ The "Result" column: `✅` = landmark found, `❌` = not found. The `abort` colu
 | `fwpw2_6` | 53 nodes, budget exhausted | `--start cfg --q 1 --p 1 --k 2 --n 3 --m 1` (the input configuration is `0^inf 3^(3) 2^2 B> 1^3 4 2 5`), increase `--budget` / `--cap` |
 | `fe01_soc_7` | 358 237 nodes, budget exhausted | `--start cfg --m 1 --n 1 --p 1` (the input configuration is `1^m N> 1^n 5^p 0^inf`), increase `--budget` / `--cap` |
 | `few_5` | 79 nodes, budget exhausted | `--start cfg --m 1 --n 3` (verified: it recognises the input configuration `1^1 C> 3 2^3`), increase `--budget` / `--cap` |
+| `fz0_5` | 110 nodes, budget exhausted (the 18-state core; with `--cap 200000 --budget 3e9` it still had not matched after 2 986 344 448 steps) | `--start cfg --n 3` (verified: it recognises the input configuration `1^n N> 4^2 2 3 2^2` at step 0), increase `--budget` / `--cap` |
+
+## Cores with an example line
+
+Three cores carry an optional `example` line in [bbcores_new.txt](../bbcores_new.txt): a concrete machine that contains the core (it fills in the cells the core leaves free). The **search ignores the example**; `./bbsearch --check` verifies it.
+
+| Core | example | Alignment | Landmark (measured 2026-11-30) |
+|---|---|---|---|
+| `fw_4` | 3 states / 4 symbols | OK | reached `0^inf 3^(1) 2^16 A> 1^3 2` at step 241 |
+| `few_5` | 18 states / 5 symbols | OK | reached `1^2 C> 1 3 2^3 0^inf` at step 69 |
+| `fz0_5` | 18 states / 5 symbols | OK | reached `1^23 N> 4^2 2 3 2^2 0^inf` at step 645 |
+
+> The example of `few_5` and `fz0_5` reaches a landmark that the **core** search does not find within the budget — that is expected: the example is a complete machine, so the DFS has nothing left to explore.
 
 ## Special core notes
-
 ### `fw3_4`
 
 `fw3_4` was replaced; `bbcores_new.txt` now contains only:
@@ -547,6 +563,19 @@ Landmark `1^m C> 1 3 2^n 0^inf`:
 - The core is 18 states / 5 symbols
 
 In practice: the blank-tape search exhausts the budget after 79 nodes without a match; `--start cfg --m 1 --n 3` recognises the input configuration `1^m C> 1 3 2^n` at step 0 (the loose-mode print shows `1^1 C> 3 2^3`, because the printed right-hand shape starts **after** the head cell).
+
+### `fz0_5` — the `f_(ζ_0)` core whose head is in state `N`
+
+Landmark `1^n N> 4^2 2 3 2^2 0^inf`:
+
+- The head state is fixed to `N` — the same head state as `fe01_soc_7`
+- It is a `KIND_ONES` core: the head cell is the **first cell** of the `right[0]` segment, which is the fixed run `4^2` (two `4`s)
+- The head has `n` cells of `1` **immediately to its left** (`n >= 1`), and everything further left must be blank
+- Behind the head cell come the fixed cell `2`, the fixed cell `3` and the fixed run `2^2`; the cfg ends with `BLANK`, so `termBlank` is true and the whole right side after the `2^2` run must be blank
+- Importance is `n` → slot order `{ SLOT_N }`
+- The core is 18 states / 5 symbols
+
+In practice: the blank-tape search exhausts the budget after 110 nodes without a match (with `--cap 200000 --budget 3e9` it still had not matched after 2 986 344 448 steps); `--start cfg --n 3` recognises the input configuration `1^n N> 4^2 2 3 2^2` at step 0 (the loose-mode print shows `1^3 N> 4 2 3 2^2`, because the printed right-hand shape starts **after** the head cell).
 
 ### `fwpw1_4` / `fwpw1fwpw_4` — the `f_(ω^ω+1)` cores whose head is in state `I`
 

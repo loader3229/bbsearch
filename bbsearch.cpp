@@ -27,6 +27,15 @@
 //   slot <counter slots in importance order>
 //   core <transition rows, separated by '_'>
 //
+// An optional fifth line may follow:
+//
+//   example <transition rows, separated by '_'>
+//
+// The example line describes a concrete machine that contains the core: the
+// cells the core leaves free are filled in there.  It is IGNORED by the
+// search; --check uses it to verify that the example agrees with the core
+// and that the example machine reaches the landmark configuration.
+//
 // The file is the only source of core definitions: every core the program
 // knows is read from it.
 //
@@ -134,6 +143,14 @@ static std::string trimStr(const std::string &s);   // defined with --fix below
 //   slot <counter slots in importance order>
 //   core <transition rows, separated by '_'>
 //
+// An optional fifth line may follow:
+//
+//   example <transition rows, separated by '_'>
+//
+// The example line describes a concrete machine that contains the core: the
+// cells the core leaves free are filled in there.  The search ignores it;
+// --check uses it.
+//
 // The file is the authority: it holds every core the program knows.
 //
 // The cfg line describes the landmark:
@@ -161,6 +178,11 @@ struct CoreEntry {
     int  nsym;                       // symbols covered by the core rows
     std::vector<std::string> rows;   // rows[s], 3*nsym characters each
     CoreSpec spec;
+    // The optional example line: a concrete machine that contains the core,
+    // i.e. the cells the core leaves free are filled in there.  It is ignored
+    // by the search and only used by --check.
+    std::vector<std::string> exRows; // the example's transition rows
+    int  exNsym;                     // symbols per example row
 };
 
 // The core table is the core file; there is no built-in copy of it.
@@ -437,7 +459,53 @@ static bool parseCoreRows(const std::string &line, CoreEntry &e, std::string &er
     return true;
 }
 
-// Build one core from its four lines.
+// Parse the optional example line: the transition rows of a concrete machine
+// that contains the core, separated by '_'.  Same cell format as the core
+// rows, but the example may have more states and more symbols than the core.
+static bool parseExampleRows(const std::string &line, CoreEntry &e, std::string &err) {
+    std::vector<std::string> rows;
+    size_t start = 0;
+    for (;;) {
+        size_t u = line.find('_', start);
+        rows.push_back(line.substr(start,
+            (u == std::string::npos ? line.size() : u) - start));
+        if (u == std::string::npos) break;
+        start = u + 1;
+    }
+    if (rows.empty()) { err = "empty example line"; return false; }
+    if (rows[0].size() % 3 != 0) {
+        err = "the example rows must be 3 characters per symbol";
+        return false;
+    }
+    int nsym = (int)(rows[0].size() / 3);
+    if (nsym < 1) { err = "the example needs at least one symbol"; return false; }
+    if (nsym > MAXSYM) { err = "too many symbols"; return false; }
+    if ((int)rows.size() > MAXST) { err = "too many states"; return false; }
+    for (size_t i = 0; i < rows.size(); ++i) {
+        if (rows[i].size() != rows[0].size()) {
+            err = "example row " + std::to_string((int)i) + " has a different length";
+            return false;
+        }
+        for (int y = 0; y < nsym; ++y) {
+            const char *t = rows[i].c_str() + 3 * y;
+            if (t[0] == '-') {
+                if (t[1] != '-' || t[2] != '-') { err = "bad free cell in the example"; return false; }
+                continue;
+            }
+            if (t[0] < '0' || t[0] > '9' ||
+                (t[1] != 'L' && t[1] != 'R') ||
+                (t[2] != 'Z' && (t[2] < 'A' || t[2] > (char)('A' + MAXST - 1)))) {
+                err = "bad cell '" + std::string(t, 3) + "' in the example";
+                return false;
+            }
+        }
+    }
+    e.exRows = rows;
+    e.exNsym = nsym;
+    return true;
+}
+
+// Build one core from its four lines (plus the optional example line).
 static bool makeCoreEntry(const std::string &name, const std::string &cfgLine,
                           const std::string &slotLine, const std::string &coreLine,
                           CoreEntry &e, std::string &err) {
@@ -465,14 +533,15 @@ static bool loadCoreFile(const std::string &path, std::vector<CoreEntry> &out,
     if (!f) { err = "cannot open '" + path + "'"; return false; }
 
     out.clear();
-    std::string name, cfg, slot, core;
+    std::string name, cfg, slot, core, example;
     int lineNo = 0, nameLine = 0;
     bool haveBlock = false;
 
     struct Flush {
         static void run(const std::string &path, int lineNo, const std::string &name,
                         const std::string &cfg, const std::string &slot,
-                        const std::string &core, std::vector<CoreEntry> &out) {
+                        const std::string &core, const std::string &example,
+                        std::vector<CoreEntry> &out) {
             CoreEntry e;
             std::string e2;
             if (!makeCoreEntry(name, cfg, slot, core, e, e2)) {
@@ -480,6 +549,10 @@ static bool loadCoreFile(const std::string &path, std::vector<CoreEntry> &out,
                         path.c_str(), lineNo, name.c_str(), e2.c_str());
                 return;
             }
+            // A broken example line costs only the example, not the core.
+            if (!example.empty() && !parseExampleRows(example, e, e2))
+                fprintf(stderr, "%s:%d: core '%s': example ignored: %s\n",
+                        path.c_str(), lineNo, name.c_str(), e2.c_str());
             out.push_back(e);
         }
     };
@@ -492,9 +565,9 @@ static bool loadCoreFile(const std::string &path, std::vector<CoreEntry> &out,
         if (line[0] == '#' || line[0] == '*') continue;
         if (line.compare(0, 5, "name ") == 0) {
             if (haveBlock)
-                Flush::run(path, nameLine, name, cfg, slot, core, out);
+                Flush::run(path, nameLine, name, cfg, slot, core, example, out);
             name = trimStr(line.substr(5));
-            cfg.clear(); slot.clear(); core.clear();
+            cfg.clear(); slot.clear(); core.clear(); example.clear();
             haveBlock = true;
             nameLine = lineNo;
         } else if (line.compare(0, 4, "cfg ") == 0) {
@@ -503,10 +576,12 @@ static bool loadCoreFile(const std::string &path, std::vector<CoreEntry> &out,
             slot = trimStr(line.substr(5));
         } else if (line.compare(0, 5, "core ") == 0) {
             core = trimStr(line.substr(5));
+        } else if (line.compare(0, 8, "example ") == 0) {
+            example = trimStr(line.substr(8));
         }
     }
     if (haveBlock)
-        Flush::run(path, nameLine, name, cfg, slot, core, out);
+        Flush::run(path, nameLine, name, cfg, slot, core, example, out);
     fclose(f);
     return true;
 }
@@ -565,6 +640,11 @@ static long long gSteps = 0;
 static bool    gAbort   = false;
 static bool    gCensus  = false;      // report observed shapes instead of matching
 static bool    gCensusL = false;      // census restricted to the landmark's left half
+
+// --check: verify the optional example line of a core instead of searching:
+// the example machine must agree with the core and must reach a landmark
+// configuration.
+static bool    gCheckMode = false;
 
 // --startstate X : the state the machine starts in (A..Y).
 // -1 = the default: state A on the blank tape, or the core's lowest head
@@ -702,6 +782,34 @@ static void setupCore() {
     for (int s = 0; s < MAXST; ++s)
         for (int y = 0; y < MAXSYM; ++y) trans_[s][y] = {0, 0, UNASSIGNED};
     const CoreEntry &cd = gCores[gCore];
+    if (gCheckMode && !cd.exRows.empty()) {
+        // In check mode the machine under test is the example machine: it
+        // contains the core and fills in the cells the core leaves free.  A
+        // cell the example leaves free keeps the core's value, or stays free.
+        size_t nrows = std::max(cd.rows.size(), cd.exRows.size());
+        for (size_t s = 0; s < nrows; ++s) {
+            const std::string *er = (s < cd.exRows.size()) ? &cd.exRows[s] : nullptr;
+            const std::string *cr = (s < cd.rows.size())   ? &cd.rows[s]   : nullptr;
+            int nsym = 0;
+            if (er) nsym = cd.exNsym;
+            if (cr) nsym = std::max(nsym, cd.nsym);
+            for (int y = 0; y < nsym && y < gNSym; ++y) {
+                const char *ec = (er && y < cd.exNsym) ? er->c_str() + 3 * y : nullptr;
+                const char *cc = (cr && y < cd.nsym)    ? cr->c_str() + 3 * y : nullptr;
+                const char *t = (ec && ec[0] != '-') ? ec : cc;
+                if (!t || t[0] == '-') { trans_[s][y] = {0, 0, UNASSIGNED}; continue; }
+                int w = t[0] - '0';
+                int mv = (t[1] == 'L') ? -1 : 1;
+                int8_t ns = (t[2] == 'Z') ? HALT_Z : (int8_t)(t[2] - 'A');
+                trans_[s][y] = {(int8_t)w, (int8_t)mv, ns};
+            }
+        }
+        // A state the example never describes is not part of the example
+        // machine: it halts there instead of being invented by the DFS.
+        for (int s = (int)nrows; s < MAXST; ++s)
+            for (int y = 0; y < MAXSYM; ++y) trans_[s][y] = {0, 0, HALT_UNDEF};
+        return;
+    }
     for (size_t s = 0; s < cd.rows.size(); ++s)
         setRow((int)s, cd.rows[s].c_str(), cd.nsym);
 }
@@ -885,17 +993,32 @@ static std::string fmtHead() {
     return out;
 }
 
+// Render one right-side segment.  `cnt` is the text of the run length of a
+// counter segment (its value, or its name in the template).  A fixed run
+// shows its length when that length is pinned down ("0^2"); a single cell is
+// written as the bare symbol.
+static std::string fmtSeg(const Seg &sg, const std::string &cnt) {
+    char b[32];
+    if (sg.slot >= 0) { snprintf(b, sizeof b, "%d^%s", sg.sym, cnt.c_str()); return b; }
+    if (sg.maxCnt == sg.minCnt && sg.maxCnt > 1) {
+        snprintf(b, sizeof b, "%d^%d", sg.sym, sg.maxCnt);
+        return b;
+    }
+    snprintf(b, sizeof b, "%d", sg.sym);
+    return b;
+}
+
 // Describe the right-hand structure of the landmark, e.g. "4 5^3 0".
 static std::string fmtRight(const int *c) {
-    char buf[128];
     const CoreSpec &sp = gSpec;
     std::string out;
     for (int i = 0; i < sp.nright; ++i) {
         const Seg &sg = sp.right[i];
-        if (sg.slot < 0) { snprintf(buf, sizeof buf, "%d", sg.sym); }
-        else              { snprintf(buf, sizeof buf, "%d^%d", sg.sym, c[sg.slot]); }
+        char cnt[16];
+        cnt[0] = '\0';
+        if (sg.slot >= 0) snprintf(cnt, sizeof cnt, "%d", c[sg.slot]);
         if (!out.empty()) out += " ";
-        out += buf;
+        out += fmtSeg(sg, cnt);
     }
     if (sp.termBlank) { if (!out.empty()) out += " "; out += "0^inf"; }
     return out;
@@ -948,8 +1071,7 @@ static std::string fmtTemplate() {
         for (int i = 0; i < sp.nright; ++i) {
             const Seg &sg = sp.right[i];
             out += " ";
-            if (sg.slot < 0) { char b[8]; snprintf(b, sizeof b, "%d", sg.sym); out += b; }
-            else { char b[16]; snprintf(b, sizeof b, "%d^%s", sg.sym, SLOT_NAME[sg.slot]); out += b; }
+            out += fmtSeg(sg, sg.slot >= 0 ? SLOT_NAME[sg.slot] : "");
         }
         if (sp.termBlank) out += " 0^inf";
         return out;
@@ -964,8 +1086,7 @@ static std::string fmtTemplate() {
         for (int i = 0; i < sp.nright; ++i) {
             const Seg &sg = sp.right[i];
             out += " ";
-            if (sg.slot < 0) { char b[8]; snprintf(b, sizeof b, "%d", sg.sym); out += b; }
-            else { char b[16]; snprintf(b, sizeof b, "%d^%s", sg.sym, SLOT_NAME[sg.slot]); out += b; }
+            out += fmtSeg(sg, sg.slot >= 0 ? SLOT_NAME[sg.slot] : "");
         }
         if (sp.termBlank) out += " 0^inf";
         return out;
@@ -979,8 +1100,7 @@ static std::string fmtTemplate() {
     for (int i = 0; i < sp.nright; ++i) {
         const Seg &sg = sp.right[i];
         out += " ";
-        if (sg.slot < 0) { char b[8]; snprintf(b, sizeof b, "%d", sg.sym); out += b; }
-        else { char b[16]; snprintf(b, sizeof b, "%d^%s", sg.sym, SLOT_NAME[sg.slot]); out += b; }
+        out += fmtSeg(sg, sg.slot >= 0 ? SLOT_NAME[sg.slot] : "");
     }
     if (sp.termBlank) out += " 0^inf";
     return out;
@@ -1029,6 +1149,8 @@ static void considerCfg(const int *c, int st, long long step, const std::string 
     bestCfg.used = countUsedStates();
     bestCfg.shape = shape;
     copyTab(bestCfg.tab, trans_);
+    // In check mode only the final result is reported, not every improvement.
+    if (gCheckMode) return;
     emit("\nNew Best Config Found:  %s\n", fmtLeft(c, shape).c_str());
     emit("          ");
     printTabF(stdout, trans_, bestCfg.used);
@@ -1546,8 +1668,14 @@ static void usage() {
     printf("\n");
     printf("  --states defaults to the core's own number of fixed states\n");
     printf("  --cores-file PATH         the core file to read (default: %s)\n", DEFAULT_CORE_FILE);
-    printf("           every core block consists of the lines name/cfg/slot/core;\n");
+    printf("           every core block consists of the lines name/cfg/slot/core,\n");
+    printf("           optionally followed by an 'example' line; the search ignores\n");
+    printf("           the example line, --check uses it\n");
     printf("           the file holds every core the program knows\n");
+    printf("  --check                   check the optional example line of a core: the\n");
+    printf("           example machine must agree with the core and must reach a\n");
+    printf("           landmark configuration.  Without --core every core that has\n");
+    printf("           an example line is checked.\n");
     printf("  add --fix A0=4LC,B0=1RZ to pin transitions (CELL=WRITE-MOVE-NEXT)\n");
     printf("  --census prints the observed right-hand shapes instead of matching a landmark\n");
     printf("  --censusL like --census but keeps only configs whose left half already\n");
@@ -1586,6 +1714,9 @@ static void runCore(int coreIdx, int states, int symOverride, bool startAtCfg,
     nstates = states;
     gSpec = gCores[coreIdx].spec;
     gNSym = symOverride ? symOverride : gCores[coreIdx].nsym;
+    if (gCheckMode && !gCores[coreIdx].exRows.empty() &&
+        gNSym < gCores[coreIdx].exNsym)
+        gNSym = gCores[coreIdx].exNsym;   // the example may use more symbols
     if (gStartState >= nstates) {
         fprintf(stderr, "--core %s: --startstate %c is outside the machine's %d states\n",
                 gCores[coreIdx].name.c_str(), (char)('A' + gStartState), nstates);
@@ -1643,6 +1774,146 @@ static void runCore(int coreIdx, int states, int symOverride, bool startAtCfg,
     }
 }
 
+// ---------------------------------------------------------------- --check
+// The number of states the example machine needs: its own rows plus every
+// state it jumps to.
+static int exampleStateCount(const CoreEntry &cd) {
+    int st = (int)cd.exRows.size();
+    if (st < cd.nfixed) st = cd.nfixed;
+    for (size_t s = 0; s < cd.exRows.size(); ++s)
+        for (int y = 0; y < cd.exNsym; ++y) {
+            const char *t = cd.exRows[s].c_str() + 3 * y;
+            if (t[0] == '-' || t[2] == 'Z') continue;
+            int ns = t[2] - 'A' + 1;
+            if (ns > st) st = ns;
+        }
+    return st;
+}
+
+// Compare the example machine with the core.  Every cell the core fixes must
+// have the same value in the example; the cells the core leaves free may be
+// anything in the example.  `bad` collects the contradictions, `warn` the
+// cells the example leaves undetermined although the core fixes them.
+static bool checkExampleAlign(const CoreEntry &cd, int st, int sym,
+                              std::vector<std::string> &bad,
+                              std::vector<std::string> &warn) {
+    char buf[160];
+    if (cd.exRows.size() < cd.rows.size()) {
+        snprintf(buf, sizeof buf,
+                 "the example covers %d states, the core has %d",
+                 (int)cd.exRows.size(), (int)cd.rows.size());
+        bad.push_back(buf);
+    }
+    if (cd.exNsym < cd.nsym) {
+        snprintf(buf, sizeof buf,
+                 "the example covers %d symbols, the core has %d",
+                 cd.exNsym, cd.nsym);
+        bad.push_back(buf);
+    }
+    size_t nrows = std::min(cd.rows.size(), cd.exRows.size());
+    int nsym = std::min(cd.nsym, cd.exNsym);
+    for (size_t s = 0; s < nrows; ++s)
+        for (int y = 0; y < nsym; ++y) {
+            const char *cc = cd.rows[s].c_str() + 3 * y;
+            const char *ec = cd.exRows[s].c_str() + 3 * y;
+            if (cc[0] == '-') continue;              // the core leaves it free
+            if (ec[0] == '-') {
+                snprintf(buf, sizeof buf,
+                         "state %c symbol %d: the core fixes '%c%c%c' but the example leaves it free",
+                         (char)('A' + (int)s), y, cc[0], cc[1], cc[2]);
+                warn.push_back(buf);
+            } else if (memcmp(cc, ec, 3) != 0) {
+                snprintf(buf, sizeof buf,
+                         "state %c symbol %d: the core says '%c%c%c' but the example says '%c%c%c'",
+                         (char)('A' + (int)s), y, cc[0], cc[1], cc[2],
+                         ec[0], ec[1], ec[2]);
+                bad.push_back(buf);
+            }
+        }
+    // the example's own cells must fit the machine
+    for (size_t s = 0; s < cd.exRows.size(); ++s)
+        for (int y = 0; y < cd.exNsym; ++y) {
+            const char *ec = cd.exRows[s].c_str() + 3 * y;
+            if (ec[0] == '-') continue;
+            if (ec[0] - '0' >= sym) {
+                snprintf(buf, sizeof buf,
+                         "state %c symbol %d: the example writes symbol %c, outside the %d-symbol alphabet",
+                         (char)('A' + (int)s), y, ec[0], sym);
+                bad.push_back(buf);
+            }
+            if (ec[2] != 'Z') {
+                if (ec[2] - 'A' >= st) {
+                    snprintf(buf, sizeof buf,
+                             "state %c symbol %d: the example jumps to state %c, outside the %d states",
+                             (char)('A' + (int)s), y, ec[2], st);
+                    bad.push_back(buf);
+                } else if (ec[2] - 'A' >= (int)cd.exRows.size()) {
+                    snprintf(buf, sizeof buf,
+                             "state %c symbol %d: the example jumps to state %c but has no row for it",
+                             (char)('A' + (int)s), y, ec[2]);
+                    bad.push_back(buf);
+                }
+            }
+        }
+    return bad.empty();
+}
+
+// Check one core: the example machine must agree with the core, and it must
+// reach a landmark configuration.
+static void runCheckOne(int coreIdx, int nStatesOpt, int nSymbolsOpt, bool startAtCfg,
+                        const std::vector<std::string> &fixSpecs) {
+    const CoreEntry &cd = gCores[coreIdx];
+    printf("\n== check %s ==\n", cd.name.c_str());
+    if (cd.exRows.empty()) {
+        printf("   no example line -- nothing to check\n");
+        return;
+    }
+    // The machine under test is the example machine, so it may need more
+    // states and symbols than the core.
+    int st = exampleStateCount(cd);
+    if (nStatesOpt > st) st = nStatesOpt;
+    int sym = cd.nsym;
+    if (cd.exNsym > sym) sym = cd.exNsym;
+    if (nSymbolsOpt > sym) sym = nSymbolsOpt;
+    printf("   core:    %d states, %d symbols\n", cd.nfixed, cd.nsym);
+    printf("   example: %d states, %d symbols\n", (int)cd.exRows.size(), cd.exNsym);
+    printf("   run:     states=%d symbols=%d start=%s budget=%lld\n",
+           st, sym, startAtCfg ? "cfg" : "blank", BUDGET);
+
+    std::vector<std::string> bad, warn;
+    bool aligned = checkExampleAlign(cd, st, sym, bad, warn);
+    for (size_t i = 0; i < warn.size(); ++i)
+        printf("     note: %s\n", warn[i].c_str());
+    if (!aligned) {
+        printf("   alignment: FAILED (%d problem(s))\n", (int)bad.size());
+        for (size_t i = 0; i < bad.size(); ++i)
+            printf("     %s\n", bad[i].c_str());
+        return;
+    }
+    printf("   alignment: OK (the example agrees with the core)\n");
+
+    if (gStartState >= st) {
+        printf("   landmark: skipped (--startstate %c is outside the machine's %d states)\n",
+               (char)('A' + gStartState), st);
+        return;
+    }
+
+    // run the search with the example machine installed
+    gCheckMode = true;
+    runCore(coreIdx, st, sym, startAtCfg, fixSpecs);
+    gCheckMode = false;
+    if (bestCfg.step >= 0) {
+        printf("   landmark: reached %s  (step=%lld, states_used=%d)\n",
+               fmtLeft(bestCfg.c, bestCfg.shape).c_str(), bestCfg.step, bestCfg.used);
+        printf("   machine:  ");
+        printTabF(stdout, bestCfg.tab, bestCfg.used);
+    } else {
+        printf("   landmark: NOT reached (steps=%lld nodes=%lld abort=%d)\n",
+               gSteps, gNodes, (int)gAbort);
+        printf("     the budget may simply have been too small\n");
+    }
+}
+
 int main(int argc, char **argv) {
     if (argc < 2) { usage(); return 1; }
     int i = 1;
@@ -1654,6 +1925,8 @@ int main(int argc, char **argv) {
     bool noBlank = false;
     bool doAll = false;
     bool doList = false;
+    bool doCheck = false;
+    bool coreGiven = false;
     int nSymbols = 0;                 // 0 = use the core's own count
     int nStates = 0;                  // 0 = use the core's own fixed count
     std::string startMode = "blank";  // blank | cfg
@@ -1663,7 +1936,7 @@ int main(int argc, char **argv) {
             if (i + 1 < argc) return argv[++i];
             return def;
         };
-        if      (k == "--core")   coreName = next("fw1_6");
+        if      (k == "--core")   { coreName = next("fw1_6"); coreGiven = true; }
         else if (k == "--states") nStates = atoi(next("0"));
         else if (k == "--cap")    CAP = (long long)strtod(next("50000"), nullptr);
         else if (k == "--budget") BUDGET = (long long)strtod(next("0"), nullptr);
@@ -1691,6 +1964,7 @@ int main(int argc, char **argv) {
         else if (k == "--symbols") nSymbols = atoi(next("6"));
         else if (k == "--all")   doAll = true;
         else if (k == "--cores") doList = true;
+        else if (k == "--check") doCheck = true;
         else if (k == "--cores-file") coreFile = next(DEFAULT_CORE_FILE);
         else { fprintf(stderr, "unknown option %s\n", k.c_str()); usage(); return 1; }
     }
@@ -1698,6 +1972,48 @@ int main(int argc, char **argv) {
     if (!loadCoresFromFile(coreFile)) return 1;
 
     if (doList) { listCores(); return 0; }
+
+    // The Zobrist tables back the cycle detector; they must be in place
+    // before any search runs (--check runs a search too).
+    initZobrist();
+
+    if (nSymbols && (nSymbols < 2 || nSymbols > MAXSYM)) {
+        fprintf(stderr, "bad --symbols %d (want %d..%d)\n", nSymbols, 2, MAXSYM);
+        return 1;
+    }
+    if (nStates && (nStates < 3 || nStates > MAXST)) {
+        fprintf(stderr, "bad --states %d (want %d..%d)\n", nStates, 3, MAXST);
+        return 1;
+    }
+
+    if (doCheck) {
+        // --check verifies the optional example line of a core: the example
+        // machine must agree with the core, and it must reach a landmark
+        // configuration.  Without --core every core that has an example line
+        // is checked.
+        std::vector<int> targets;
+        if (coreGiven) {
+            int idx = -1;
+            for (size_t c = 0; c < gCores.size(); ++c)
+                if (coreName == gCores[c].name) { idx = (int)c; break; }
+            if (idx < 0) {
+                fprintf(stderr, "bad --core '%s'\n", coreName.c_str());
+                return 1;
+            }
+            targets.push_back(idx);
+        } else {
+            for (size_t c = 0; c < gCores.size(); ++c)
+                if (!gCores[c].exRows.empty()) targets.push_back((int)c);
+        }
+        if (targets.empty()) {
+            fprintf(stderr, "no core has an example line\n");
+            return 1;
+        }
+        printf("== check: %d core(s) with an example line ==\n", (int)targets.size());
+        for (size_t t = 0; t < targets.size(); ++t)
+            runCheckOne(targets[t], nStates, nSymbols, startMode == "cfg", fixSpecs);
+        return 0;
+    }
 
     gCore = -1;
     for (size_t c = 0; c < gCores.size(); ++c) {
@@ -1713,15 +2029,6 @@ int main(int argc, char **argv) {
     }
     if (gCore < 0) gCore = 0;
 
-    if (nSymbols && (nSymbols < 2 || nSymbols > MAXSYM)) {
-        fprintf(stderr, "bad --symbols %d (want %d..%d)\n", nSymbols, 2, MAXSYM);
-        return 1;
-    }
-    if (nStates && (nStates < 3 || nStates > MAXST)) {
-        fprintf(stderr, "bad --states %d (want %d..%d)\n", nStates, 3, MAXST);
-        return 1;
-    }
-
     if (!logPath.empty()) {
         gLog = fopen(logPath.c_str(), "a");
         if (!gLog) {
@@ -1729,8 +2036,6 @@ int main(int argc, char **argv) {
             return 1;
         }
     }
-
-    initZobrist();
 
     if (doAll) {
         printf("== all cores: cap=%lld budget=%lld fill=%d ==\n", CAP, BUDGET, FILLMAX);

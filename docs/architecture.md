@@ -28,6 +28,8 @@ struct CoreEntry {
     int  nsym;                       // number of symbols covered by the core rows
     std::vector<std::string> rows;   // rows[s], each row is 3*nsym characters
     CoreSpec spec;
+    std::vector<std::string> exRows; // the example's transition rows (optional)
+    int  exNsym;                     // symbols per example row
 };
 ```
 
@@ -53,6 +55,14 @@ cfg  <landmark description>
 slot <counter importance order>
 core <transition rows, states separated by _>
 ```
+
+An optional fifth line may follow:
+
+```
+example <transition rows, states separated by _>
+```
+
+The `example` line describes a concrete machine that **contains** the core — it fills in the cells the core leaves free. It is parsed at start-up into `CoreEntry::exRows` / `exNsym`, but the **search never uses it**; only `--check` does, to compare it with the core (alignment) and to run it as the machine under test (landmark).
 
 The `cfg` line supports these spellings:
 
@@ -94,6 +104,8 @@ struct Seg { uint8_t sym; int minCnt; int maxCnt; int slot; };
 - `minCnt`: the minimum number of cells (a counter level must be non-empty, otherwise the landmark degenerates)
 - `maxCnt`: `-1` = unbounded
 - `slot`: which counter slot receives the length, `-1` = not a counter (e.g. a trailing fixed symbol `2`)
+
+A segment is printed as `sym^length`: a counter shows its current value (or its name in the template), a fixed run shows its length when the length is pinned down (`minCnt == maxCnt`), and a single cell is printed as the bare symbol (`4`, `0`). An unbounded fixed run (the last-segment rule) has no length to show and is printed as the bare symbol too.
 
 ## 3. Counter slots
 
@@ -265,20 +277,23 @@ The documented **input configuration** of the core is laid out on the tape using
 int main(int argc, char **argv);
 ```
 
-Argument parsing → validation (`--symbols` 2..10, `--states` 3..25) → `initZobrist()` → read the core file (`--cores-file`, default `bbcores_new.txt`; failing to read it is a fatal error) → dispatch:
+Argument parsing → validation (`--symbols` 2..10, `--states` 3..25) → read the core file (`--cores-file`, default `bbcores_new.txt`; failing to read it is a fatal error) → `initZobrist()` → dispatch:
 
 - `--cores` → `listCores()`: print the core table + landmark templates + importance
+- `--check` → `runCheckOne()` for the named core (or for every core with an example line): compare the example with the core, then run the search with the example machine installed
 - `--all` → call `runCore()` for every core, each with `max(nStates, core.nfixed)` states
 - otherwise → a single core via `runCore()`
 
 The `runCore()` flow: `setupCore()` loads the core rows → `checkSpecSymbols()` / `checkCoreWrites()` validate the landmark symbols and the core's written symbols → parse the landmark overrides (`--left5` / `--right` / `--slots` / `--noblank`) → start the search → print the best configuration.
+
+In `--check` mode `setupCore()` installs the **example** rows instead of the core rows (the example cell wins; a cell free in both stays FREE for the DFS), and a state the example never describes halts instead of being invented by the DFS.
 
 ## 10. Overall data flow
 
 ```
 bbcores_new.txt (data source)
         │
-        │  parsed at run time: name/cfg/slot/core
+        │  parsed at run time: name/cfg/slot/core (+ optional example)
         ▼
    gCores (run-time core table)────► gSpec ──► fmtLeft / fmtTemplate / noteCfg / buildStartConfig
                                   │
@@ -288,4 +303,7 @@ bbcores_new.txt (data source)
                                     ▼                ▼
                             trans_[st][sym]      bestCfg
                             Zobrist cycle detection      (lexicographic ranking)
+
+--check:  gCores[c].exRows ──► alignment check ──► trans_[st][sym]
+                                             (the example machine under test)
 ```

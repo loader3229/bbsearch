@@ -52,7 +52,7 @@ On Windows the compiler appends `.exe` itself, so the produced binary is `bbsear
 ```bash
 cd /path/to/bbsearch
 
-# List the 73 cores: name / states / symbols / landmark template / importance order
+# List the 74 cores: name / states / symbols / landmark template / importance order
 ./bbsearch --cores
 
 # Run a fast small core to confirm it produces a result
@@ -90,6 +90,14 @@ core ---3LB1RZ2RA_---3RB1LC2RA_3RB1LB3LC2RC
 | `cfg` | The landmark description (see below) |
 | `slot` | The counter importance order, optionally with minimums: `p>=1 k n m` |
 | `core` | The transition rows, states separated by `_`; each row is 3×symbol-count characters, `---` is a FREE cell |
+
+An **optional fifth line** may follow the `core` line:
+
+```
+example 1RB3LB1RZ2RA_2LC3RB1LC2RA_3RB1LB3LC2RC
+```
+
+The `example` line describes a concrete machine that **contains** the core: it fills in the cells the core leaves free. Same cell format as the `core` line (`---` is still a FREE cell). The **search ignores it**; only `--check` uses it, to verify that the example agrees with the core and that the example machine reaches the landmark configuration.
 
 The three spellings of `cfg`:
 
@@ -135,12 +143,14 @@ for ln in txt.split('\n'):
     s = ln.strip()
     if s.startswith('name '):
         cur = s[5:].strip()
-        cores[cur] = []
+        cores[cur] = ([], None)
     elif s.startswith('core ') and cur:
-        cores[cur] = s[5:].strip().split('_')
+        cores[cur][0] = s[5:].strip().split('_')
+    elif s.startswith('example ') and cur:
+        cores[cur][1] = s[8:].strip().split('_')
 
 bad = 0
-for name, rows in cores.items():
+for name, (rows, ex) in cores.items():
     if not rows:
         print(f'{name}: no core rows'); bad += 1; continue
     lens = {len(r) for r in rows}
@@ -152,6 +162,16 @@ for name, rows in cores.items():
         for cell in (r[i:i+3] for i in range(0, len(r), 3)):
             if cell != '---' and not re.fullmatch(r'\d[LR][A-Z]', cell):
                 print(f'{name}: bad cell {cell!r}'); bad += 1
+    if ex:
+        exlens = {len(r) for r in ex}
+        if len(exlens) != 1:
+            print(f'{name}: example row lengths differ {sorted(exlens)}'); bad += 1
+        elif next(iter(exlens)) % 3:
+            print(f'{name}: example row length {next(iter(exlens))} is not a multiple of 3'); bad += 1
+        for r in ex:
+            for cell in (r[i:i+3] for i in range(0, len(r), 3)):
+                if cell != '---' and not re.fullmatch(r'\d[LR][A-Z]', cell):
+                    print(f'{name}: bad example cell {cell!r}'); bad += 1
 print('ALL OK' if not bad else f'{bad} PROBLEM(S)')
 print('cores:', len(cores))
 ```
@@ -210,11 +230,14 @@ g++ -O3 -march=native -std=c++11 -o bbsearch bbsearch.cpp
 
 # 5) Full smoke run, confirming no crash
 ./bbsearch --all --cap 3000 --budget 3e6
+
+# 6) If the core has an example line: alignment + landmark
+./bbsearch --check --core <core-name>
 ```
 
 (On Windows the binary is `bbsearch.exe` — write `.\bbsearch.exe` instead of `./bbsearch`.)
 
-Expectation for step 3: `--cores` prints **73 rows** (plus one header row).
+Expectation for step 3: `--cores` prints **74 rows** (plus one header row).
 
 ## 7. Performance tips
 

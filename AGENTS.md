@@ -25,7 +25,7 @@
 ```
 bbsearch/
 ├── bbsearch.cpp        # the only source file: core file parsing + search engine + CLI
-├── bbcores_new.txt     # data source: the core list (73 cores; name/cfg/slot/core four lines per block)
+├── bbcores_new.txt     # data source: the core list (74 cores; name/cfg/slot/core four lines + optional example)
 ├── bbsearch            # build artifact (bbsearch.exe on Windows; not committed, a gitignore candidate)
 ├── README.md           # project description for humans
 ├── AGENTS.md           # this file (AI entry point)
@@ -50,7 +50,7 @@ cd /path/to/bbsearch
 # Build
 g++ -O3 -march=native -std=c++11 -o bbsearch bbsearch.cpp
 
-# List the 73 cores (mandatory after changing the core table)
+# List the 74 cores (mandatory after changing the core table)
 ./bbsearch --cores
 
 # Single core search
@@ -85,7 +85,7 @@ Follow the style already in the file; do not introduce a new system:
 
 ```bash
 # 1) Core list self-check (core count, each core's state/symbol counts and row lengths)
-./bbsearch --cores        # expect 73 rows + 1 header row; landmark and importance columns correct
+./bbsearch --cores        # expect 74 rows + 1 header row; landmark and importance columns correct
 # 2) Actual search
 ./bbsearch --core <changed core> --cap 20000 --budget 2e7
 # 3) Full smoke run (confirm no crash)
@@ -96,7 +96,9 @@ Follow the style already in the file; do not introduce a new system:
 
 When you change a core in `bbcores_new.txt` (the `name`/`cfg`/`slot`/`core` four lines), the program reads it directly at run time, so **no recompilation is needed**; after the change run at least `--cores` and the `--all` smoke test.
 
-The transition rows of every block in the core list must be checked **character by character** (each row length must be `3 × nsym`, the number of rows must equal the state count) — checking 73 multi-row strings by hand is extremely error-prone. An automated self-check script is in [docs/getting-started.md](docs/getting-started.md) under "Core list self-check script".
+A core block may carry an **optional fifth `example` line**: a concrete machine that contains the core (it fills in the cells the core leaves free). The **search ignores it**; `--check` uses it to verify that the example agrees with the core and that the example machine reaches the landmark configuration.
+
+The transition rows of every block in the core list must be checked **character by character** (each row length must be `3 × nsym`, the number of rows must equal the state count) — checking 74 multi-row strings by hand is extremely error-prone. An automated self-check script is in [docs/getting-started.md](docs/getting-started.md) under "Core list self-check script".
 
 ## 7. Git workflow and commit conventions
 
@@ -157,7 +159,7 @@ The transition rows of every block in the core list must be checked **character 
 - **Absolute dates** — write concrete dates such as `2026-11-15` in documentation, never relative wording like "today" or "recently"
 - **The code is the source of truth** — but when the code's behaviour is obviously a bug, do not rewrite the documentation to match the bug; mark it as "⚠️ suspected code bug" in your summary and let the documentation keep describing the intended behaviour
 - **Background search processes** — use `run_in_background` for long runs; to terminate, use `Stop-Process -Id <pid> -Force`
-- **New Turing machine cores are yours to add** — when you come across a core that `bbcores_new.txt` does not contain yet, **add it yourself** so that `bbsearch` can search its landmark configuration. This needs **no code change and no recompilation**: the core table is read from the txt at run time. A core block is four lines — `name` / `cfg` / `slot` / `core` — where `cfg` describes the landmark shape and the head state, `slot` gives the counter importance order and the counter minima, and `core` holds the transition rows (each row exactly `3 × nsym` characters, `---` = a FREE cell). Copy the transition rows **character by character** from the source; never retype them from memory. After adding a core, run the self-check script and `./bbsearch --cores` (the row count must grow by one and the landmark template / importance columns must be correct), then update the tables in `docs/cores.md`
+- **New Turing machine cores are yours to add** — when you come across a core that `bbcores_new.txt` does not contain yet, **add it yourself** so that `bbsearch` can search its landmark configuration. This needs **no code change and no recompilation**: the core table is read from the txt at run time. A core block is four lines — `name` / `cfg` / `slot` / `core` — where `cfg` describes the landmark shape and the head state, `slot` gives the counter importance order and the counter minima, and `core` holds the transition rows (each row exactly `3 × nsym` characters, `---` = a FREE cell). An optional fifth `example` line may hold a concrete machine that contains the core; it is ignored by the search and only used by `--check`. Copy the transition rows **character by character** from the source; never retype them from memory. After adding a core, run the self-check script and `./bbsearch --cores` (the row count must grow by one and the landmark template / importance columns must be correct), then update the tables in `docs/cores.md`
 
 ## 10. Common pitfalls and known issues
 
@@ -171,10 +173,12 @@ The transition rows of every block in the core list must be checked **character 
 | Core rows rewritten to a different length | compiles fine but behaves strangely | Every row length must be `3 × nsym`, row count must equal the state count |
 | Running from another directory | `error: cannot open 'bbcores_new.txt'` (exit code 1) | Pass `--cores-file` with the list path, or run inside the project directory |
 | A core in the list was not read | the core is not found / `--cores` is short by one row | A core must be written as the four lines `name` / `cfg` / `slot` / `core`; blocks in the old format (bare transition rows) are ignored |
+| `--check` reports `landmark: NOT reached` | the example machine did not reach the landmark | The example only has to *contain* the core; a core whose landmark needs the input configuration should be checked with `--start cfg`, and a small budget can also cut the run short |
 
 ## 11. Miscellaneous
 
-- **The data source is `bbcores_new.txt`**: the program reads it at run time (`name` / `cfg` / `slot` / `core` four lines per block), and **the code contains no built-in copy**. The current txt holds **73** cores. Cores added to the list are appended to the end of the run-time table; when two blocks share a name, the later one in the file wins.
+- **The data source is `bbcores_new.txt`**: the program reads it at run time (`name` / `cfg` / `slot` / `core` four lines per block, optionally followed by an `example` line), and **the code contains no built-in copy**. The current txt holds **74** cores. Cores added to the list are appended to the end of the run-time table; when two blocks share a name, the later one in the file wins.
+- **The optional `example` line**: a concrete machine that contains the core (it fills in the cells the core leaves free). The **search ignores it**; `--check` uses it — it compares the example with the core cell by cell (the core's fixed cells must match; a core cell the example leaves free is only a note) and then runs the example machine to see whether it reaches the landmark configuration.
 - **Semantics of the new format** (implemented by the parser `parseCfg()` / `buildSpec()`):
   - `<symbol>^<count>` = exactly that many cells (`4^1` = one 4); `<symbol>^<counter>` = length determined by that counter (`2^p`); `BLANK` = everything after the last segment must be blank (`termBlank`).
   - **Last-segment rule**: when the `cfg` line does **not** end with `BLANK`, the last fixed segment **without a slot** (`1^1` / `2^1` / `3^1` / `5^1`) is not locked to exactly one cell but means "≥1 cell" (`{sym,1,-1,-1}`, i.e. `maxCnt = -1`). `BLANK` and `KIND_THREE` (whose tail is always blank) are unaffected; a trailing `0` (blank cell) is still treated as a sentinel.

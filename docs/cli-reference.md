@@ -35,7 +35,7 @@ Running without any option prints the usage message and exits with code 1.
 
 Selects the core to search. Default `fw1_6`.
 
-The 73 core names:
+The 74 core names:
 
 ```
 fw_4       fw_3       dfw_5      dfw_4      tfw_5      tfw_6
@@ -59,12 +59,12 @@ fwp23_4    fwpw_4     fwpw_5     fwpw_7     fwpw_8
 dfwpw_5    fwpw1_4    fwpw1_5a   fwpw1_5b   fwpw1_6
 fwpw1_7    fwpw1_8    fwpw1fwpw_4fwpw2_6
 fe0_5_old  fe0_5      fe01_7     fe01_soc_7
-few_5
+few_5       fz0_5
 ```
 
 ### `--all`
 
-Searches all 73 cores in turn.
+Searches all 74 cores in turn.
 
 - The state count used per core = `max(--states, the core's fixed state count)`
 - The symbol count used per core = `--symbols` (if given) or the core's own symbol count
@@ -81,6 +81,25 @@ fw_4            3      4  0^inf 3^(2m+1) 2^k A> 1^n 2                          k
 ```
 
 `landmark` is the **template** of the landmark (the counters written symbolically), `importance` is that core's counter importance order.
+
+### `--check`
+
+Verifies the optional `example` line of a core instead of searching the core itself. Two things are checked:
+
+1. **Alignment** — every transition cell the core fixes must have the same value in the example. The cells the core leaves free may be anything in the example (that is the point: the example is a concrete machine that *contains* the core). A contradiction is reported as `alignment: FAILED` with the state and symbol of every offending cell; a cell the core fixes but the example leaves free is only a note.
+2. **Landmark** — the example machine is installed (the cells it leaves free are filled in by the DFS as usual) and the search runs; the output states whether the landmark configuration was reached.
+
+```bash
+# Check one core
+./bbsearch --check --core fw_4
+
+# Check every core that has an example line
+./bbsearch --check
+```
+
+Without `--core` all cores with an example line are checked; if none has one the program errors out. The search honours `--start`, `--states`, `--symbols`, `--fix`, `--budget` and the counter options.
+
+The **search itself ignores the example line** — only `--check` reads it.
 
 ## Machine options
 
@@ -248,9 +267,10 @@ It errors out when it conflicts with the core's existing definition (`fix '...' 
 
 | Option | Default | Range | Description |
 |---|---|---|---|
-| `--core NAME` | `fw1_6` | One of the 73 core names, or an index | Selects the core |
+| `--core NAME` | `fw1_6` | One of the 74 core names, or an index | Selects the core |
 | `--all` | — | — | Searches all cores |
 | `--cores` | — | — | Lists the cores and exits |
+| `--check` | Off | — | Checks the example line of a core (alignment + landmark) instead of searching |
 | `--cores-file PATH` | `bbcores_new.txt` | Path | The file the core table and landmark specs are read from |
 | `--states N` | The core's fixed state count | 3..25 | Number of machine states |
 | `--symbols N` | The core's own symbol count | 2..10 | Alphabet size |

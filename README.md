@@ -2,13 +2,14 @@
 
 A Busy Beaver **core** landmark searcher — a depth-first search over a given Turing machine core (core), looking for the **maximum landmark configuration** that core can produce.
 
-This is a **single-file C++ command-line tool**. Core data comes from loader3229's Busy Beaver core list ([bbcores_new.txt](bbcores_new.txt)); the program reads the cores from that list at run time (currently 73), and can search them one at a time or all at once.
+This is a **single-file C++ command-line tool**. Core data comes from loader3229's Busy Beaver core list ([bbcores_new.txt](bbcores_new.txt)); the program reads the cores from that list at run time (currently 74), and can search them one at a time or all at once.
 
 ## Features
 
-- **73 cores**: covering the `f_ω`, `f_(ω+1)` … `f_(ω*2+2)`, `f_(ω^2)`, `f_(ω^2+1)`, `f_(ω^2+2)`, `f_(ω^2+3)`, `f_(ω^ω)`, `f_(ω^ω+1)`, `f_(ω^ω+2)`, `f_(ε0)`, `f_(ε0+1)`, `f_(ε_ω)` families, with 3–21 states and 3–8 symbols
-- **Core table comes from the list file**: the program reads [bbcores_new.txt](bbcores_new.txt) at run time (each core is a `name` / `cfg` / `slot` / `core` four-line block); `--cores-file` changes the path; there is no built-in copy in the code
+- **74 cores**: covering the `f_ω`, `f_(ω+1)` … `f_(ω*2+2)`, `f_(ω^2)`, `f_(ω^2+1)`, `f_(ω^2+2)`, `f_(ω^2+3)`, `f_(ω^ω)`, `f_(ω^ω+1)`, `f_(ω^ω+2)`, `f_(ε0)`, `f_(ε0+1)`, `f_(ε_ω)`, `f_(ζ_0)` families, with 3–21 states and 3–8 symbols
+- **Core table comes from the list file**: the program reads [bbcores_new.txt](bbcores_new.txt) at run time (each core is a `name` / `cfg` / `slot` / `core` four-line block, optionally followed by an `example` line); `--cores-file` changes the path; there is no built-in copy in the code
 - **New cores can be added by hand**: discovering a Turing machine core that is not in the list yet is enough — append its four-line block to `bbcores_new.txt` and `bbsearch` searches that core's landmark configuration on the next run, with no recompilation
+- **`--check` verifies an optional example machine**: a core block may carry an `example` line (a concrete machine that contains the core). The search ignores it; `--check` verifies that the example agrees with the core and that it reaches the landmark configuration
 - **Three landmark structures**: the tool recognises `0^inf 3^(2m+1) 2^k <head> 1^n <right>` (`KIND_BCFG`), `0^inf <head> 3^n 0^inf` (`KIND_THREE`) and `0^inf 1^m <head> <right config>` (`KIND_ONES`, the head cell is the first cell of the right-hand first segment) automatically
 - **Per-core importance order**: every core has its own counter precedence order (compared lexicographically), e.g. `fw3_4` is `p > k > n > m`
 - **DFS + Zobrist hash cycle detection**: expands every machine containing that core over a blank tape, branching on FREE cells to fill the table
@@ -99,6 +100,8 @@ core  <one transition row per state, separated by '_'>
 | `slot` | The counters in importance order (left = most important), with optional minima such as `n>=2` |
 | `core` | The transition rows, one per state, separated by `_`; every row is exactly `3 × nsym` characters (write, move `L`/`R`, next state) and `---` marks a FREE cell |
 
+An optional fifth `example` line may follow: a concrete machine that contains the core (it fills in the cells the core leaves free). The search ignores it; `./bbsearch --check --core <name>` verifies that the example agrees with the core and that the example machine reaches the landmark configuration.
+
 Afterwards run `./bbsearch --cores` and check that the row count grew by one and that the landmark template and the importance column are correct, then search the new core:
 
 ```bash
@@ -113,7 +116,7 @@ A landmark that lies deep in the construction phase needs a larger `--budget` / 
 - [docs/architecture.md](docs/architecture.md) — internal structure and algorithms
 - [docs/getting-started.md](docs/getting-started.md) — local development guide
 - [docs/cli-reference.md](docs/cli-reference.md) — command-line option reference
-- [docs/cores.md](docs/cores.md) — landmarks and measured reachability of the 73 cores
+- [docs/cores.md](docs/cores.md) — landmarks and measured reachability of the 74 cores
 - [docs/faq-troubleshooting.md](docs/faq-troubleshooting.md) — common problems and troubleshooting
 
 The rulebook for AI collaborators is in [AGENTS.md](AGENTS.md).
