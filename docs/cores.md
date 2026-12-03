@@ -1,6 +1,6 @@
 # Core List and Measured Reachability
 
-This document lists all 74 cores the program supports: **landmark shape, counter importance order, head state, and measured reachability under the default search budget**. The core definitions come from [bbcores_new.txt](../bbcores_new.txt) (read at run time; the code contains no built-in copy).
+This document lists all 79 cores the program supports: **landmark shape, counter importance order, head state, and measured reachability under the default search budget**. The core definitions come from [bbcores_new.txt](../bbcores_new.txt) (read at run time; the code contains no built-in copy).
 
 The "Landmark" column is the normalised spelling of the txt's `cfg` line: `KIND_ONES` omits the leading `0^inf`, and trailing blanks are written uniformly as `0` (the program prints `0^inf`). When the cfg does not end with `BLANK`, the last fixed segment without a slot is interpreted by the **last-segment rule** as "≥1 cell" rather than "exactly one cell" (for example the trailing `1` of `1^m F> 0^n 1`).
 
@@ -94,6 +94,11 @@ The "Landmark" column is the normalised spelling of the txt's `cfg` line: `KIND_
 | 71 | `fe01_soc_7` | 17 | 7 | `1^m N> 1^n 5^p 0` | n > m > p |
 | 72 | `few_5` | 18 | 5 | `1^m C> 1 3 2^n 0` | n > m |
 | 73 | `fz0_5` | 18 | 5 | `1^n N> 4^2 2 3 2^2 0` | n |
+| 74 | `fz0_6_17` | 17 | 6 | `1^n N> 4^2 2 3 2^2 0` | n |
+| 75 | `fz0_6_16` | 16 | 6 | `1^n N> 4^2 2 3 2^2 0` | n |
+| 76 | `fz0_7` | 15 | 7 | `1^n N> 4^2 5 0` | n |
+| 77 | `fhco_5` | 19 | 5 | `1^n N> 4 3 2 4 2^2 0` | n |
+| 78 | `fbho_5` | 20 | 5 | `1^n N> 4 3 2 4 2^2 0` | n |
 
 > The order of the table matches `bbcores_new.txt` exactly — that file is the only source of core definitions.
 
@@ -130,7 +135,9 @@ The "Landmark" column is the normalised spelling of the txt's `cfg` line: `KIND_
 | `f_(ε0)` | `fe0_5_old`, `fe0_5` | Landmark `1^m B> 2^n 0`, the counter segment `2^n` is right under the head; `fe0_5_old` is the 17-state version, `fe0_5` the 15-state one |
 | `f_(ε0+1)` | `fe01_7`, `fe01_soc_7` | `KIND_ONES` cores; `fe01_soc_7`'s head is in `N`, `fe01_7`'s in `B` |
 | `f_(ε_ω)` | `few_5` | Landmark `1^m C> 1 3 2^n 0`, the head is in `C` and sits on a fixed `1`, with a fixed `3` and the counter `2^n` behind it |
-| `f_(ζ_0)` | `fz0_5` | Landmark `1^n N> 4^2 2 3 2^2 0`, the head is in `N` and sits on the fixed `4^2` run; every other segment is fixed as well |
+| `f_(ζ_0)` | `fz0_5`, `fz0_6_17`, `fz0_6_16`, `fz0_7` | Landmark `1^n N> 4^2 2 3 2^2 0` (`fz0_5` / `fz0_6_17` / `fz0_6_16`) or `1^n N> 4^2 5 0` (`fz0_7`); all are `KIND_ONES` cores with the head in `N`, the head cell on `4^2`; `fz0_5` is the 18-state / 5-symbol original, `fz0_6_17` and `fz0_6_16` are 6-symbol variants with 17 and 16 states, `fz0_7` is the 15-state / 7-symbol variant |
+| `f_(ψ_0(Ω^ω))` | `fhco_5` | Landmark `1^n N> 4 3 2 4 2^2 0`, 19 states / 5 symbols; `KIND_ONES` core with the head in `N`, the head cell on a fixed single `4` |
+| `f_(ψ_0(Ω_2))` | `fbho_5` | Landmark `1^n N> 4 3 2 4 2^2 0`, 20 states / 5 symbols; same cfg as `fhco_5` but 20 states instead of 19 |
 
 ## Measured reachability (2026-11-30)
 
@@ -213,8 +220,13 @@ The "Result" column: `✅` = landmark found, `❌` = not found. The `abort` colu
 | `fe01_soc_7` | ❌ | 1 | 16 777 216 | 358 237 | Budget exhausted, no match |
 | `few_5` | ❌ | 1 | 16 777 216 | 79 | Budget exhausted, no match |
 | `fz0_5` | ❌ | 1 | 16 777 216 | 110 | Budget exhausted, no match |
+| `fz0_6_17` | ❌ | 1 | 16 777 216 | 72 | Budget exhausted, no match |
+| `fz0_6_16` | ❌ | 1 | 16 777 216 | 66 | Budget exhausted, no match |
+| `fz0_7` | ❌ | 1 | 16 777 216 | 4 897 | Budget exhausted, no match |
+| `fhco_5` | ❌ | 1 | 16 777 216 | 606 | Budget exhausted, no match |
+| `fbho_5` | ❌ | 1 | 16 777 216 | 162 | Budget exhausted, no match |
 
-**35 / 74 found the landmark** (`abort=1` means the budget ran out after the landmark was found, so the result may still be too small). The numbers are from a uniform re-measurement on 2026-11-30; the supplementary results of individual cores under a larger budget / more states are in their own sections.
+**35 / 79 found the landmark** (`abort=1` means the budget ran out after the landmark was found, so the result may still be too small). The numbers are from a uniform re-measurement on 2026-11-30; the supplementary results of individual cores under a larger budget / more states are in their own sections.
 
 > ⚠️ "❌ not reached within the budget" is **not** the same as "this core cannot produce this landmark". These cores have deeper construction phases that the DFS does not reach within the budget. Increasing `--budget` / `--cap`, adding `--states`, or switching to `--start cfg` may find them.
 
@@ -261,6 +273,11 @@ The "Result" column: `✅` = landmark found, `❌` = not found. The `abort` colu
 | `fe01_soc_7` | 358 237 nodes, budget exhausted | `--start cfg --m 1 --n 1 --p 1` (the input configuration is `1^m N> 1^n 5^p 0^inf`), increase `--budget` / `--cap` |
 | `few_5` | 79 nodes, budget exhausted | `--start cfg --m 1 --n 3` (verified: it recognises the input configuration `1^1 C> 3 2^3`), increase `--budget` / `--cap` |
 | `fz0_5` | 110 nodes, budget exhausted (the 18-state core; with `--cap 200000 --budget 3e9` it still had not matched after 2 986 344 448 steps) | `--start cfg --n 3` (verified: it recognises the input configuration `1^n N> 4^2 2 3 2^2` at step 0), increase `--budget` / `--cap` |
+| `fz0_6_17` | 72 nodes, budget exhausted (the 17-state / 6-symbol variant of `fz0_5`) | `--start cfg --n 3`, increase `--budget` / `--cap` |
+| `fz0_6_16` | 66 nodes, budget exhausted (the 16-state / 6-symbol variant of `fz0_5`) | `--start cfg --n 3`, increase `--budget` / `--cap` |
+| `fz0_7` | 4 897 nodes, budget exhausted (the 15-state / 7-symbol variant with a shorter right-hand shape `4^2 5`) | `--start cfg --n 3` (verified: it recognises the input configuration `1^3 N> 4 5` at step 0), increase `--budget` / `--cap` |
+| `fhco_5` | 606 nodes, budget exhausted (`f_(ψ_0(Ω^ω))`, 19 states / 5 symbols) | `--start cfg --n 3` (verified: it recognises the input configuration `1^3 N> 4 3 2 4 2^2` at step 0), increase `--budget` / `--cap` |
+| `fbho_5` | 162 nodes, budget exhausted (`f_(ψ_0(Ω_2))`, 20 states / 5 symbols, same cfg as `fhco_5`) | `--start cfg --n 3` (verified: it recognises the input configuration `1^3 N> 4 3 2 4 2^2` at step 0), increase `--budget` / `--cap` |
 
 ## Cores with an example line
 
@@ -564,18 +581,42 @@ Landmark `1^m C> 1 3 2^n 0^inf`:
 
 In practice: the blank-tape search exhausts the budget after 79 nodes without a match; `--start cfg --m 1 --n 3` recognises the input configuration `1^m C> 1 3 2^n` at step 0 (the loose-mode print shows `1^1 C> 3 2^3`, because the printed right-hand shape starts **after** the head cell).
 
-### `fz0_5` — the `f_(ζ_0)` core whose head is in state `N`
+### `fz0_5` / `fz0_6_17` / `fz0_6_16` — the `f_(ζ_0)` cores whose head is in state `N`
 
-Landmark `1^n N> 4^2 2 3 2^2 0^inf`:
+Landmark `1^n N> 4^2 2 3 2^2 0^inf` for all three:
 
 - The head state is fixed to `N` — the same head state as `fe01_soc_7`
-- It is a `KIND_ONES` core: the head cell is the **first cell** of the `right[0]` segment, which is the fixed run `4^2` (two `4`s)
+- All three are `KIND_ONES` cores: the head cell is the **first cell** of the `right[0]` segment, which is the fixed run `4^2` (two `4`s)
 - The head has `n` cells of `1` **immediately to its left** (`n >= 1`), and everything further left must be blank
 - Behind the head cell come the fixed cell `2`, the fixed cell `3` and the fixed run `2^2`; the cfg ends with `BLANK`, so `termBlank` is true and the whole right side after the `2^2` run must be blank
 - Importance is `n` → slot order `{ SLOT_N }`
-- The core is 18 states / 5 symbols
+- The three differ only in state count and symbol count: `fz0_5` is 18 states / 5 symbols, `fz0_6_17` is 17 states / 6 symbols, `fz0_6_16` is 16 states / 6 symbols
+- `fz0_6_16`'s name (`16` vs `17`) refers to its state count, not the transition table length — see the txt's block headers
 
-In practice: the blank-tape search exhausts the budget after 110 nodes without a match (with `--cap 200000 --budget 3e9` it still had not matched after 2 986 344 448 steps); `--start cfg --n 3` recognises the input configuration `1^n N> 4^2 2 3 2^2` at step 0 (the loose-mode print shows `1^3 N> 4 2 3 2^2`, because the printed right-hand shape starts **after** the head cell).
+In practice: the blank-tape search exhausts the budget for all three (`fz0_5` 110 nodes, `fz0_6_17` 72 nodes, `fz0_6_16` 66 nodes); `fz0_5` still had not matched after 2 986 344 448 steps with `--cap 200000 --budget 3e9`. `--start cfg --n 3` recognises the input configuration at step 0 for all three (loose mode prints `1^3 N> 4 2 3 2^2`, because the printed right-hand shape starts **after** the head cell).
+
+### `fz0_7` — the `f_(ζ_0)` core with the shorter right-hand shape
+
+Landmark `1^n N> 4^2 5 0^inf`:
+
+- Same head state `N`, same head cell `4^2`, same `n` counter as `fz0_5`
+- The right side is just a fixed single `5` instead of `2 3 2^2` — the shortest right-hand segment among the `f_(ζ_0)` cores
+- Importance is `n`; the cfg ends with `BLANK`, so `termBlank` is true
+- The core is 15 states / 7 symbols
+
+In practice: the blank-tape search exhausts the budget after 4 897 nodes (far deeper than `fz0_5`'s 110 nodes); `--start cfg --n 3` recognises the input configuration `1^3 N> 4 5` at step 0 (loose mode).
+
+### `fhco_5` / `fbho_5` — the `f_(ψ_0(Ω^ω))` and `f_(ψ_0(Ω_2))` cores
+
+Landmark `1^n N> 4 3 2 4 2^2 0^inf` for both:
+
+- The head state is `N`, same as the `f_(ζ_0)` family and `fe01_soc_7`
+- Both are `KIND_ONES` cores, but the head cell is a **fixed single `4`** instead of `4^2` — a different head-cell form next to `fw_3` (`1`), `few_5` (`1`), `fe0_5` (`2^n`), and the `fwp21fw_4` family (`1^m`)
+- The right side is `4` (head cell), `3`, `2`, `4`, and `2^2` — five fixed segments in total, all counted as fixed cells (the `2^2` is a fixed run, not a counter)
+- Importance is `n` (only one counter); the cfg ends with `BLANK`, so `termBlank` is true
+- `fhco_5` is 19 states / 5 symbols and `fbho_5` is 20 states / 5 symbols — they share the **same** cfg and slot lines, only the transition tables differ
+
+In practice: neither reaches the landmark from a blank tape under the default budget (`fhco_5` 606 nodes, `fbho_5` 162 nodes). `--start cfg --n 3` recognises the input configuration `1^3 N> 4 3 2 4 2^2` at step 0 (loose mode prints `1^3 N> 3 2 4 2^2`, because the printed shape starts after the head cell).
 
 ### `fwpw1_4` / `fwpw1fwpw_4` — the `f_(ω^ω+1)` cores whose head is in state `I`
 
