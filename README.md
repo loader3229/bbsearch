@@ -2,11 +2,11 @@
 
 A Busy Beaver **core** landmark searcher — a depth-first search over a given Turing machine core (core), looking for the **maximum landmark configuration** that core can produce.
 
-This is a **single-file C++ command-line tool**. Core data comes from loader3229's Busy Beaver core list ([bbcores_new.txt](bbcores_new.txt)); the program reads the cores from that list at run time (currently 74), and can search them one at a time or all at once.
+This is a **single-file C++ command-line tool**. Core data comes from loader3229's Busy Beaver core list ([bbcores_new.txt](bbcores_new.txt)); the program reads the cores from that list at run time (currently 59), and can search them one at a time or all at once.
 
 ## Features
 
-- **74 cores**: covering the `f_ω`, `f_(ω+1)` … `f_(ω*2+2)`, `f_(ω^2)`, `f_(ω^2+1)`, `f_(ω^2+2)`, `f_(ω^2+3)`, `f_(ω^ω)`, `f_(ω^ω+1)`, `f_(ω^ω+2)`, `f_(ε0)`, `f_(ε0+1)`, `f_(ε_ω)`, `f_(ζ_0)` families, with 3–21 states and 3–8 symbols
+- **59 cores**: covering the `f_ω`, `f_(ω+1)` … `f_(ω*2+2)`, `f_(ω^2)`, `f_(ω^2+1)`, `f_(ω^2+2)`, `f_(ω^2+3)`, `f_(ω^ω)`, `f_(ω^ω+1)`, `f_(ω^ω+2)`, `f_(ε0)`, `f_(ε0+1)`, `f_(ε_ω)`, `f_(ζ_0)` families, with 3–21 states and 3–8 symbols
 - **Core table comes from the list file**: the program reads [bbcores_new.txt](bbcores_new.txt) at run time (each core is a `name` / `cfg` / `slot` / `core` four-line block, optionally followed by an `example` line); `--cores-file` changes the path; there is no built-in copy in the code
 - **New cores can be added by hand**: discovering a Turing machine core that is not in the list yet is enough — append its four-line block to `bbcores_new.txt` and `bbsearch` searches that core's landmark configuration on the next run, with no recompilation
 - **`--check` verifies an optional example machine**: a core block may carry an `example` line (a concrete machine that contains the core). The search ignores it; `--check` verifies that the example agrees with the core and that it reaches the landmark configuration
@@ -87,16 +87,16 @@ The core table is **data, not code**: if you come across a Turing machine core t
 A core is a four-line block in [bbcores_new.txt](bbcores_new.txt):
 
 ```
-name fwp22_5
-cfg  ACG> 3^m 4^n 0^k 4^1
-slot k>=1 n>=2 m>=1
+name fwp2_5
+cfg  BCFG(D) 4^q 1^p BLANK
+slot q p>=1 k n m
 core  <one transition row per state, separated by '_'>
 ```
 
 | Line | Meaning |
 |---|---|
 | `name` | The core's name, as passed to `--core` |
-| `cfg` | The landmark shape; the letters before `>` are the states the head may be in (`ACG>` = `A`, `C` or `G`) |
+| `cfg` | The landmark shape; the head state is either written in parentheses (`BCFG(D)`) or as the letters before `>` (`ACG>` = `A`, `C` or `G`) |
 | `slot` | The counters in importance order (left = most important), with optional minima such as `n>=2` |
 | `core` | The transition rows, one per state, separated by `_`; every row is exactly `3 × nsym` characters (write, move `L`/`R`, next state) and `---` marks a FREE cell |
 
@@ -116,7 +116,7 @@ A landmark that lies deep in the construction phase needs a larger `--budget` / 
 - [docs/architecture.md](docs/architecture.md) — internal structure and algorithms
 - [docs/getting-started.md](docs/getting-started.md) — local development guide
 - [docs/cli-reference.md](docs/cli-reference.md) — command-line option reference
-- [docs/cores.md](docs/cores.md) — landmarks and measured reachability of the 74 cores
+- [docs/cores.md](docs/cores.md) — landmarks and measured reachability of the 59 cores
 - [docs/faq-troubleshooting.md](docs/faq-troubleshooting.md) — common problems and troubleshooting
 
 The rulebook for AI collaborators is in [AGENTS.md](AGENTS.md).

@@ -52,7 +52,7 @@ On Windows the compiler appends `.exe` itself, so the produced binary is `bbsear
 ```bash
 cd /path/to/bbsearch
 
-# List the 74 cores: name / states / symbols / landmark template / importance order
+# List the 59 cores: name / states / symbols / landmark template / importance order
 ./bbsearch --cores
 
 # Run a fast small core to confirm it produces a result
@@ -143,7 +143,7 @@ for ln in txt.split('\n'):
     s = ln.strip()
     if s.startswith('name '):
         cur = s[5:].strip()
-        cores[cur] = ([], None)
+        cores[cur] = [[], None]
     elif s.startswith('core ') and cur:
         cores[cur][0] = s[5:].strip().split('_')
     elif s.startswith('example ') and cur:
@@ -199,10 +199,10 @@ The meaning of every field of the landmark spec (`CoreSpec`) is in [architecture
 
 ```bash
 # Try a guess for the right-hand segments: symbol:min:max (-1 = unbounded)
-./bbsearch --core fw3_5 --right "4:1:-1,3:1:-1,1:1:-1"
+./bbsearch --core fw2_5 --right "2:1:-1,4:1:-1"
 
 # Try another importance order
-./bbsearch --core fw3_5 --slots R,Q,P,K,N,M
+./bbsearch --core fw2_5 --slots P,Q,K,N,M
 
 # Do not require a blank after the last segment
 ./bbsearch --core fw1_5 --noblank
@@ -237,7 +237,7 @@ g++ -O3 -march=native -std=c++11 -o bbsearch bbsearch.cpp
 
 (On Windows the binary is `bbsearch.exe` — write `.\bbsearch.exe` instead of `./bbsearch`.)
 
-Expectation for step 3: `--cores` prints **74 rows** (plus one header row).
+Expectation for step 3: `--cores` prints **59 rows** (plus one header row).
 
 ## 7. Performance tips
 

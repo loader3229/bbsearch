@@ -123,7 +123,7 @@ static const char *SLOT_NAME[SLOT_NUM] = { "k", "n", "m", "p", "q", "r", "r5", "
 | `p` `q` `r` `s` | Lengths of the right-hand counter segments (`2^p`, `4^q`, `1^r`, `2^s`, etc.; the exact symbols are decided by each core's `cfg` line) |
 | `r5` | Length of the `5^r` run on the left |
 
-**Note that `r` and `r5` are two different slots.** In `bbcores_new.txt` both are written as `r` and are disambiguated by context: the `r` in the `slot` line of `fwp2_6` / `fwp2_7` / `fwp21_6` / `fwp21_7` / `fwp22_7` means `r5`.
+**Note that `r` and `r5` are two different slots.** In `bbcores_new.txt` both are written as `r` and are disambiguated by context: the parser maps `r` to `r5` only when the `cfg` line carries a `5^r` prefix; otherwise it is the right-hand counter `r` (for example `fwp22_5`'s `4^r`). At present no core uses the `r5` slot.
 
 **The importance order** (`spec.slot[]`) comes from the `slot` line of `bbcores_new.txt`. Comparison is **lexicographic**, not by numeric magnitude. For example `fw3_4` is `p > k > n > m`, meaning: compare `p` first, then `k` if `p` is equal, and so on.
 
@@ -136,7 +136,7 @@ static const char *SLOT_NAME[SLOT_NUM] = { "k", "n", "m", "p", "q", "r", "r5", "
 ```
 
 - `[5^r]`: `L5_NONE` (none) / `L5_ONE` (exactly one 5) / `L5_MANY` (`5^r`, `r>=1`)
-- `<head>`: the head states allowed by `headMask`, decided by the `BCFG(A)` / `BCFG(B)` / `BCFG(D)` of the `cfg` line (`fwm2_5` is the only core with the head in state `D`)
+- `<head>`: the head states allowed by `headMask`, decided by the `BCFG(A)` / `BCFG(B)` / `BCFG(D)` of the `cfg` line (the head is in state `D` for `fwm2_5` / `fwp2_5` / `fwp2fw_5` / `fwp21_5` / `fwp22_5`)
 - `<right>`: described by `spec.right[]`
 
 Right-hand segments may carry no slot (fixed-length symbols) or carry one (counters). For example `fwpw_5`'s landmark `0^inf 3^(2m+1) 2^k A> 1^n 4 2` is two fixed segments `{4,1,1,-1}` and `{2,1,-1,-1}`, with `termBlank` false — no blank is required after the `2`. `fwpw1_5a` is `0^inf 3^(2m+1) 2^k A> 1^n 4 2^p 0`: `{4,1,1,-1}` and `{2,1,-1,SLOT_P}`, with `termBlank` true — everything after `2^p` must be blank.
@@ -149,11 +149,11 @@ Right-hand segments may carry no slot (fixed-length symbols) or carry one (count
 0^inf <head> 3^n 0^inf
 ```
 
-Used by `fwp2_4` and `fwp2_5`: in `fwp2_4` the head state is `A` / `C` / `G` (all three have the transition `3LG` on symbol `3`), in `fwp2_5` it is `C` / `G` only. In both cases the head cell is the first cell of the `3^n` run and the rest of the tape is blank. The counter `n` is the length of that `3` run (`n >= 3`); there is no other counter.
+Used by `fwp2_4`: the head state is `A` / `C` / `G` (all three have the transition `3LG` on symbol `3`). The head cell is the first cell of the `3^n` run and the rest of the tape is blank. The counter `n` is the length of that `3` run (`n >= 3`); there is no other counter.
 
 Matching is done by `noteCfgThree()`: scan left to the end confirming everything is blank, count `3^n` to the right according to `spec.right[]`, then confirm everything after it is blank. `right[]` holds a single segment `{3, 3, -1, SLOT_N}` (symbol 3, at least 3 cells, counter slot `n`).
 
-`KIND_THREE` can also be multi-segment (`fwp21_4` / `fwp21_5` / `fwp22_4` / `fwp22_5` / `fwp23_4`): `right[]` is `{3,1,-1,SLOT_M}`, `{0,<n minimum>,-1,SLOT_N}`, several counter segments, and finally a sentinel segment (a fixed single cell), after which the tape must still be blank. The minimum of `n` comes from the `slot` line (`fwp21_4` is `n>=2` → `{0,2,...}`, `fwp21_5` is `n>=1` → `{0,1,...}`). `fwp22_4` is three counters plus a fixed `2`: `{3,1,-1,SLOT_M}`, `{0,2,-1,SLOT_N}`, `{1,1,-1,SLOT_K}`, `{2,1,1,-1}`; `fwp22_5` replaces the `0^n` run with a `4^n` run and ends in a fixed `4`: `{3,1,-1,SLOT_M}`, `{4,1,-1,SLOT_N}`, `{0,1,-1,SLOT_K}`, `{4,1,1,-1}`; `fwp23_4` adds a `2^p` counter and a fixed `3`: `{3,1,-1,SLOT_M}`, `{0,2,-1,SLOT_N}`, `{1,1,-1,SLOT_K}`, `{2,1,-1,SLOT_P}`, `{3,1,1,-1}`.
+`KIND_THREE` can also be multi-segment (`fwp21_4` / `fwp22_4` / `fwp23_4`): `right[]` is `{3,1,-1,SLOT_M}`, `{0,<n minimum>,-1,SLOT_N}`, several counter segments, and finally a sentinel segment (a fixed single cell), after which the tape must still be blank. The minimum of `n` comes from the `slot` line (`fwp21_4` is `n>=2` → `{0,2,...}`). `fwp22_4` is three counters plus a fixed `2`: `{3,1,-1,SLOT_M}`, `{0,2,-1,SLOT_N}`, `{1,1,-1,SLOT_K}`, `{2,1,1,-1}`; `fwp23_4` adds a `2^p` counter and a fixed `3`: `{3,1,-1,SLOT_M}`, `{0,2,-1,SLOT_N}`, `{1,1,-1,SLOT_K}`, `{2,1,-1,SLOT_P}`, `{3,1,1,-1}`.
 
 ### `KIND_ONES` — a run of `1^m` on the left, head in the first cell of the right-hand first segment
 
@@ -268,7 +268,7 @@ The documented **input configuration** of the core is laid out on the tape using
 `buildStartConfig()` handles the three kinds separately:
 
 - `KIND_BCFG`: place `2^k`, `3^(2m+1)` and `5^r` (when `L5_MANY`) on the left; place `1^n` to the right of the head; then place the right-hand segments per `spec.right[]`. All the left-hand segments are written towards further left, so they must be placed **from right to left**: `2^k` adjacent to the head, `3^(2m+1)` to its left, `5^r` leftmost — matching the landmark `0^inf [5^r] 3^(2m+1) 2^k <head>`
-- `KIND_THREE`: place the segments one by one starting at `head` per `spec.right[]` (`fwp2_4` is a single `3^n` run; `fwp21_4` / `fwp21_5` are `3^m`, `0^n` and a sentinel), and the head cell is the first cell of the first segment
+- `KIND_THREE`: place the segments one by one starting at `head` per `spec.right[]` (`fwp2_4` is a single `3^n` run; `fwp21_4` is `3^m`, `0^n` and a sentinel), and the head cell is the first cell of the first segment
 - `KIND_ONES`: place `m` cells of `1` to the left of the head (`m` takes the input value of `leftSlot`, padded to at least 1); place the segments one by one **starting at `head`** per `spec.right[]` — a segment's length comes from the input value of its slot, and a segment without a slot uses `maxCnt` (a fixed-length segment), still padded up to `minCnt` when short. The head cell is the first cell of the first segment
 
 ## 9. CLI layer

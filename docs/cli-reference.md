@@ -35,36 +35,24 @@ Running without any option prints the usage message and exits with code 1.
 
 Selects the core to search. Default `fw1_6`.
 
-The 74 core names:
+The 59 core names:
 
 ```
-fw_4       fw_3       dfw_5      dfw_4      tfw_5      tfw_6
-fw1_3      fw1_4      fw1_5      fw1_6
-fw1fw_4
-fw2_3      fw2_4      fw2_5      fw2_6      fw2_7
-fw3_3      fw3_4      fw3_5      fw3_6      fw3_7
-fw4_5      fw4_8
-fwm2_3     fwm2_5     fwm2_6     fwm2_7
-fwm2fw_5
-dfwm2_5
-fwm21_3    fwm21_4    fwm21_5    fwm21_6    fwm21_7
-fwm21_7i   fwm21_8
-dfwm21_8
-fwm22_3
-fwp2_3     fwp2_4     fwp2_5     fwp2_6     fwp2_7
-fwp21_3
-fwp21_4    fwp21_5    fwp21_6    fwp21_7    fwp21fw_4
-fwp21fw_6  fwp22_4    fwp22_5    fwp22_7    fwp22fw_4
-fwp23_4    fwpw_4     fwpw_5     fwpw_7     fwpw_8
-dfwpw_5    fwpw1_4    fwpw1_5a   fwpw1_5b   fwpw1_6
-fwpw1_7    fwpw1_8    fwpw1fwpw_4fwpw2_6
-fe0_5_old  fe0_5      fe01_7     fe01_soc_7
-few_5       fz0_5
+fw_4         fw_3         dfw_5        dfw_4        tfw_5        tfw_6
+fw1_3        fw1_4        fw1_5        fw1_6        fw1fw_4      fw2_3
+fw2_4        fw2_5        fw2_6        fw2_7        fw3_3        fw3_4
+fwm2_3       fwm2_5       fwm21_3      fwm21_4      fwm22_3      fwp2_3
+fwp2_4       fwp2_5       fwp2fw_5     fwp21_3      fwp21_4      fwp21_5
+fwp21fw_4    fwp22_4      fwp22_5      fwp22fw_4    fwp23_4      fwpw_4
+fwpw_5       fwpw_7       fwpw_8       dfwpw_5      fwpw1_4      fwpw1_5a
+fwpw1_5b     fwpw1_6      fwpw1_7      fwpw1_8      fwpw1fwpw_4  fwpw2_6
+fe0_5_old    fe0_5        fe01_7       fe01_soc_7   few_5        fz0_5
+fz0_6_17     fz0_6_16     fz0_7        fhco_5       fbho_5
 ```
 
 ### `--all`
 
-Searches all 74 cores in turn.
+Searches all 59 cores in turn.
 
 - The state count used per core = `max(--states, the core's fixed state count)`
 - The symbol count used per core = `--symbols` (if given) or the core's own symbol count
@@ -127,7 +115,7 @@ The alphabet size, in the range **2..10**. The default is the core's own symbol 
 The state the machine starts in.
 
 - `--start blank` mode: default `A`
-- `--start cfg` mode: the default is the lowest head state allowed by the landmark (`firstHeadState()`, usually `A`; `fwm2_3` / `fwm21_3` / `fwm21_4` use `B`, `fe0_5` also uses `B`, `fwp2_5` and `few_5` use `C`, the other `KIND_THREE` cores use `A`)
+- `--start cfg` mode: the default is the lowest head state allowed by the landmark (`firstHeadState()`, usually `A`; `fwm2_3` / `fwm21_3` / `fwm21_4` use `B`, `fe0_5` also uses `B`, `few_5` uses `C`, the `D`-head cores `fwm2_5` / `fwp2_5` / `fwp2fw_5` / `fwp21_5` / `fwp22_5` use `D`, the other `KIND_THREE` cores use `A`)
 
 `dfw_4` and `tfw_5` halt within a few steps when started in state `A` and need a different state.
 
@@ -195,7 +183,7 @@ The meaning of the slots of `KIND_ONES` cores is decided by each core's own `cfg
 - `fe0_5`: `--n` is the length of the `2^n` run under the head, minimum 3; `--m` is the length of the `1^m` run left of the head, minimum 1
 - `few_5`: `--m` is the length of the `1^m` run left of the head, minimum 1; `--n` is the length of the `2^n` run behind the head cell, minimum 3
 
-For the `KIND_THREE` cores (`fwp2_4`, `fwp2_5`, `fwp21_4`, `fwp21_5`, `fwp22_4`, `fwp22_5`, `fwp23_4`), `--n` is the length of the `3^n` run under the head (minimum 3 for `fwp2_4` / `fwp2_5`; for the multi-segment variants `--n` is the length of the second segment, `0^n` in `fwp21_4` / `fwp21_5` / `fwp22_4` / `fwp23_4` and `4^n` in `fwp22_5`).
+For the `KIND_THREE` cores (`fwp2_4`, `fwp21_4`, `fwp22_4`, `fwp23_4`), `--n` is the length of the `3^n` run under the head (minimum 3 for `fwp2_4`; for the multi-segment variants `--n` is the length of the second segment, `0^n` in `fwp21_4` / `fwp22_4` / `fwp23_4`).
 
 Example:
 
@@ -222,17 +210,17 @@ The form of the left-hand `5` run:
 The list of right-hand segments. Each segment is `symbol:min cells:max cells`, where `-1` means the maximum is unbounded.
 
 ```bash
-./bbsearch --core fw3_5 --right "4:1:-1,3:1:-1,1:1:-1"
+./bbsearch --core fw2_5 --right "2:1:-1,4:1:-1"
 ```
 
-Meaning: on the right there is first a `4` segment (at least 1 cell, unbounded), then a `3` segment (at least 1 cell, unbounded), then a `1` segment (at least 1 cell, unbounded).
+Meaning: on the right there is first a `2` segment (at least 1 cell, unbounded), then a `4` segment (at least 1 cell, unbounded).
 
 ### `--slots P,R5,K,N,M`
 
 The importance order of the counter slots (from highest to lowest). Available names: `k` `n` `m` `p` `q` `r` `r5` `s`.
 
 ```bash
-./bbsearch --core fw3_5 --slots R,Q,P,K,N,M
+./bbsearch --core fw2_5 --slots P,Q,K,N,M
 ```
 
 ### `--noblank`
@@ -267,7 +255,7 @@ It errors out when it conflicts with the core's existing definition (`fix '...' 
 
 | Option | Default | Range | Description |
 |---|---|---|---|
-| `--core NAME` | `fw1_6` | One of the 74 core names, or an index | Selects the core |
+| `--core NAME` | `fw1_6` | One of the 59 core names, or an index | Selects the core |
 | `--all` | — | — | Searches all cores |
 | `--cores` | — | — | Lists the cores and exits |
 | `--check` | Off | — | Checks the example line of a core (alignment + landmark) instead of searching |

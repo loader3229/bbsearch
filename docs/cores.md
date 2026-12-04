@@ -1,6 +1,6 @@
 # Core List and Measured Reachability
 
-This document lists all 79 cores the program supports: **landmark shape, counter importance order, head state, and measured reachability under the default search budget**. The core definitions come from [bbcores_new.txt](../bbcores_new.txt) (read at run time; the code contains no built-in copy).
+This document lists all 59 cores the program supports: **landmark shape, counter importance order, head state, and measured reachability under the default search budget**. The core definitions come from [bbcores_new.txt](../bbcores_new.txt) (read at run time; the code contains no built-in copy).
 
 The "Landmark" column is the normalised spelling of the txt's `cfg` line: `KIND_ONES` omits the leading `0^inf`, and trailing blanks are written uniformly as `0` (the program prints `0^inf`). When the cfg does not end with `BLANK`, the last fixed segment without a slot is interpreted by the **last-segment rule** as "≥1 cell" rather than "exactly one cell" (for example the trailing `1` of `1^m F> 0^n 1`).
 
@@ -8,7 +8,7 @@ The "Landmark" column is the normalised spelling of the txt's `cfg` line: `KIND_
 
 - [Core table](#core-table)
 - [Grouped by family](#grouped-by-family)
-- [Measured reachability (2026-11-30)](#measured-reachability-2026-11-30)
+- [Measured reachability (2026-12-04)](#measured-reachability-2026-12-04)
 - [Cores with no landmark found](#cores-with-no-landmark-found)
 - [Cores with an example line](#cores-with-an-example-line)
 - [Special core notes](#special-core-notes)
@@ -38,67 +38,47 @@ The "Landmark" column is the normalised spelling of the txt's `cfg` line: `KIND_
 | 15 | `fw2_7` | 3 | 7 | `0^inf 3^(2m+1) 2^k A> 1^n 4 5^p 6^q 0` | q > p > k > n > m |
 | 16 | `fw3_3` | 9 | 3 | `1^m F> 0^n 1^k 2^p 0` | p > k > n > m |
 | 17 | `fw3_4` | 7 | 4 | `1^m F> 0^n 1^k 2^p 3` | p > k > n > m |
-| 18 | `fw3_5` | 6 | 5 | `0^inf 3^(2m+1) 2^k A> 1^n 4^p 3^q 1^r 0` | r > q > p > k > n > m |
-| 19 | `fw3_6` | 5 | 6 | `0^inf 3^(2m+1) 2^k A> 1^n 4^p 5^q 2^r 0` | r > q > p > k > n > m |
-| 20 | `fw3_7` | 4 | 7 | `0^inf 3^(2m+1) 2^k A> 1^n 4^p 5^q 6^r 0` | r > q > p > k > n > m |
-| 21 | `fw4_5` | 7 | 5 | `0^inf 3^(2m+1) 2^k A> 1^n 4^p 3^q 1^r 2^s 0` | s > r > q > p > k > n > m |
-| 22 | `fw4_8` | 4 | 8 | `0^inf 3^(2m+1) 2^k A> 1^n 4^p 5^q 6^r 7^s 0` | s > r > q > p > k > n > m |
-| 23 | `fwm2_3` | 8 | 3 | `1^m B> 0 2^k 1^n 0` | k > n > m |
-| 24 | `fwm2_5` | 6 | 5 | `0^inf 3^(2m+1) 2^k D> 1^n 0` | k > n > m |
-| 25 | `fwm2_6` | 6 | 6 | `0^inf 5 3^(2m+1) 2^k A> 1^n 2` | k > n > m |
-| 26 | `fwm2_7` | 5 | 7 | `0^inf 3^(2m+1) 2^k A> 1^n 2` | k > n > m |
-| 27 | `fwm2fw_5` | 6 | 5 | `0^inf 3^(2m+1) 2^k A> 1^n 0` | k > n > m |
-| 28 | `dfwm2_5` | 8 | 5 | `0^inf 3^(2m+1) 2^k A> 1^n 2` | k > n > m |
-| 29 | `fwm21_3` | 10 | 3 | `1^m B> 0 2^k 1^n 0 1^p 2` | p > k > n > m |
-| 30 | `fwm21_4` | 10 | 4 | `1^m B> 0 2^k 1^n 0^p 3` | p > k > n > m |
-| 31 | `fwm21_5` | 8 | 5 | `0^inf 3^(2m+1) 2^k A> 1^n 4^p 0` | p > k > n > m |
-| 32 | `fwm21_6` | 7 | 6 | `0^inf 5 3^(2m+1) 2^k A> 1^n 2^p 5` | p > k > n > m |
-| 33 | `fwm21_7` | 5 | 7 | `0^inf 3^(2m+1) 2^k B> 1^n 2^p 0` | p > k > n > m |
-| 34 | `fwm21_7i` | 6 | 7 | `0^inf 5 3^(2m+1) 2^k A> 1^n 2^p 5 0` | p > k > n > m |
-| 35 | `fwm21_8` | 5 | 8 | `0^inf 3^(2m+1) 2^k A> 1^n 7^p 4` | p > k > n > m |
-| 36 | `dfwm21_8` | 5 | 8 | `0^inf 3^(2m+1) 2^k A> 1^n 7^p 0` | p > k > n > m |
-| 37 | `fwm22_3` | 12 | 3 | `1^m B> 0 2^k 1^n 0 1^p 2^q 0` | q > p > k > n > m |
-| 38 | `fwp2_3` | 16 | 3 | `1^n P> 1^m 0` | n > m |
-| 39 | `fwp2_4` | 8 | 4 | `0^inf A\|C\|G> 3^n 0` | n |
-| 40 | `fwp2_5` | 8 | 5 | `0^inf C\|G> 3^n 0` | n |
-| 41 | `fwp2_6` | 7 | 6 | `0^inf 5^r 3^(2m+1) 2^k A> 1^n 2` | r5 > k > n > m |
-| 42 | `fwp2_7` | 6 | 7 | `0^inf 5^r 3^(2m+1) 2^k A> 1^n 2` | r5 > k > n > m |
-| 43 | `fwp21_3` | 19 | 3 | `1^n P> 1^m 0^2 1^k 0` | k > n > m |
-| 44 | `fwp21_4` | 10 | 4 | `0^inf A\|C\|G> 3^m 0^n 1 0` | n > m |
-| 45 | `fwp21_5` | 9 | 5 | `0^inf A\|C\|G> 3^m 0^n 4 0` | n > m |
-| 46 | `fwp21_6` | 8 | 6 | `0^inf 5^r 3^(2m+1) 2^k A> 1^n 2^p 5` | p > r5 > k > n > m |
-| 47 | `fwp21_7` | 7 | 7 | `0^inf 5^r 3^(2m+1) 2^k A> 1^n 2^p 5 0` | p > r5 > k > n > m |
-| 48 | `fwp21fw_4` | 11 | 4 | `1^n G> 1^m 0` | n > m |
-| 49 | `fwp21fw_6` | 8 | 6 | `0^inf 3^(2m+1) 2^k A> 1^n 4 0` | k > n > m |
-| 50 | `fwp22_4` | 11 | 4 | `0^inf A\|C\|G> 3^m 0^n 1^k 2 0` | k > n > m |
-| 51 | `fwp22_5` | 10 | 5 | `0^inf A\|C\|G> 3^m 4^n 0^k 4 0` | k > n > m |
-| 52 | `fwp22_7` | 8 | 7 | `0^inf 5^r 3^(2m+1) 2^k A> 1^n 2^p 5^q 6` | q > p > r5 > k > n > m |
-| 53 | `fwp22fw_4` | 12 | 4 | `1^n G> 1^m 0` | n > m |
-| 54 | `fwp23_4` | 12 | 4 | `0^inf A\|C\|G> 3^m 0^n 1^k 2^p 3 0` | p > k > n > m |
-| 55 | `fwpw_4` | 21 | 4 | `0^inf 3^(2m+1) 2^k A> 1^n 2` | k > n > m |
-| 56 | `fwpw_5` | 12 | 5 | `0^inf 3^(2m+1) 2^k A> 1^n 4 2` | k > n > m |
-| 57 | `fwpw_7` | 11 | 7 | `0^inf 3^(2m+1) 2^k A> 1^n 4 2` | k > n > m |
-| 58 | `fwpw_8` | 8 | 8 | `0^inf 3^(2m+1) 2^k A> 1^n 4 2` | k > n > m |
-| 59 | `dfwpw_5` | 12 | 5 | `0^inf 3^(2m+1) 2^k A> 1^n 4 3 0` | k > n > m |
-| 60 | `fwpw1_4` | 21 | 4 | `0^inf 3^(2m+1) 2^k I> 1^n 2 0 2^p 0` | p > k > n > m |
-| 61 | `fwpw1_5a` | 12 | 5 | `0^inf 3^(2m+1) 2^k A> 1^n 4 2^p 0` | p > k > n > m |
-| 62 | `fwpw1_5b` | 12 | 5 | `0^inf 3^(2m+1) 2^k A> 1^n 4 0^p 2` | p > k > n > m |
-| 63 | `fwpw1_6` | 12 | 6 | `0^inf 3^(2m+1) 2^k A> 1^n 4 2^p 5` | p > k > n > m |
-| 64 | `fwpw1_7` | 11 | 7 | `0^inf 3^(2m+1) 2^k A> 1^n 4 2^p 5` | p > k > n > m |
-| 65 | `fwpw1_8` | 9 | 8 | `0^inf 3^(2m+1) 2^k A\|I> 1^n 4 2^p 5` | p > k > n > m |
-| 66 | `fwpw1fwpw_4` | 21 | 4 | `0^inf 3^(2m+1) 2^k I> 1^n 2 1 0` | k > n > m |
-| 67 | `fwpw2_6` | 13 | 6 | `0^inf 3^(2m+1) 2^k B> 1^n 4 2^p 5^q 0` | q > p > k > n > m |
-| 68 | `fe0_5_old` | 17 | 5 | `1^m B> 2^n 0` | n > m |
-| 69 | `fe0_5` | 15 | 5 | `1^m B> 2^n 0` | n > m |
-| 70 | `fe01_7` | 17 | 7 | `1^n B> 5 2^m 0` | n > m |
-| 71 | `fe01_soc_7` | 17 | 7 | `1^m N> 1^n 5^p 0` | n > m > p |
-| 72 | `few_5` | 18 | 5 | `1^m C> 1 3 2^n 0` | n > m |
-| 73 | `fz0_5` | 18 | 5 | `1^n N> 4^2 2 3 2^2 0` | n |
-| 74 | `fz0_6_17` | 17 | 6 | `1^n N> 4^2 2 3 2^2 0` | n |
-| 75 | `fz0_6_16` | 16 | 6 | `1^n N> 4^2 2 3 2^2 0` | n |
-| 76 | `fz0_7` | 15 | 7 | `1^n N> 4^2 5 0` | n |
-| 77 | `fhco_5` | 19 | 5 | `1^n N> 4 3 2 4 2^2 0` | n |
-| 78 | `fbho_5` | 20 | 5 | `1^n N> 4 3 2 4 2^2 0` | n |
+| 18 | `fwm2_3` | 8 | 3 | `1^m B> 0 2^k 1^n 0` | k > n > m |
+| 19 | `fwm2_5` | 5 | 5 | `0^inf 3^(2m+1) 2^k D> 1^n 4 3^p 4 0` | p > k > n > m |
+| 20 | `fwm21_3` | 10 | 3 | `1^m B> 0 2^k 1^n 0 1^p 2` | p > k > n > m |
+| 21 | `fwm21_4` | 10 | 4 | `1^m B> 0 2^k 1^n 0^p 3` | p > k > n > m |
+| 22 | `fwm22_3` | 12 | 3 | `1^m B> 0 2^k 1^n 0 1^p 2^q 0` | q > p > k > n > m |
+| 23 | `fwp2_3` | 16 | 3 | `1^n P> 1^m 0` | n > m |
+| 24 | `fwp2_4` | 8 | 4 | `0^inf A|C|G> 3^n 0` | n |
+| 25 | `fwp2_5` | 6 | 5 | `0^inf 3^(2m+1) 2^k D> 1^n 4^q 1^p 0` | q > p > k > n > m |
+| 26 | `fwp2fw_5` | 6 | 5 | `0^inf 3^(2m+1) 2^k D> 1^n 4 1^p 2 0` | p > k > n > m |
+| 27 | `fwp21_3` | 19 | 3 | `1^n P> 1^m 0^2 1^k 0` | k > n > m |
+| 28 | `fwp21_4` | 10 | 4 | `0^inf A|C|G> 3^m 0^n 1 0` | n > m |
+| 29 | `fwp21_5` | 7 | 5 | `0^inf 3^(2m+1) 2^k D> 1^n 4^p 2^q 0` | q > p > k > n > m |
+| 30 | `fwp21fw_4` | 11 | 4 | `1^n G> 1^m 0` | n > m |
+| 31 | `fwp22_4` | 11 | 4 | `0^inf A|C|G> 3^m 0^n 1^k 2 0` | k > n > m |
+| 32 | `fwp22_5` | 8 | 5 | `0^inf 3^(2m+1) 2^k D> 1^n 4^p 2 1^q 4^r 0` | r > q > p > k > n > m |
+| 33 | `fwp22fw_4` | 12 | 4 | `1^n G> 1^m 0` | n > m |
+| 34 | `fwp23_4` | 12 | 4 | `0^inf A|C|G> 3^m 0^n 1^k 2^p 3 0` | p > k > n > m |
+| 35 | `fwpw_4` | 21 | 4 | `0^inf 3^(2m+1) 2^k A> 1^n 2` | k > n > m |
+| 36 | `fwpw_5` | 12 | 5 | `0^inf 3^(2m+1) 2^k A> 1^n 4 2` | k > n > m |
+| 37 | `fwpw_7` | 11 | 7 | `0^inf 3^(2m+1) 2^k A> 1^n 4 2` | k > n > m |
+| 38 | `fwpw_8` | 8 | 8 | `0^inf 3^(2m+1) 2^k A> 1^n 4 2` | k > n > m |
+| 39 | `dfwpw_5` | 12 | 5 | `0^inf 3^(2m+1) 2^k A> 1^n 4 3 0` | k > n > m |
+| 40 | `fwpw1_4` | 21 | 4 | `0^inf 3^(2m+1) 2^k I> 1^n 2 0 2^p 0` | p > k > n > m |
+| 41 | `fwpw1_5a` | 12 | 5 | `0^inf 3^(2m+1) 2^k A> 1^n 4 2^p 0` | p > k > n > m |
+| 42 | `fwpw1_5b` | 12 | 5 | `0^inf 3^(2m+1) 2^k A> 1^n 4 0^p 2` | p > k > n > m |
+| 43 | `fwpw1_6` | 12 | 6 | `0^inf 3^(2m+1) 2^k A> 1^n 4 2^p 5` | p > k > n > m |
+| 44 | `fwpw1_7` | 11 | 7 | `0^inf 3^(2m+1) 2^k A> 1^n 4 2^p 5` | p > k > n > m |
+| 45 | `fwpw1_8` | 9 | 8 | `0^inf 3^(2m+1) 2^k A|I> 1^n 4 2^p 5` | p > k > n > m |
+| 46 | `fwpw1fwpw_4` | 21 | 4 | `0^inf 3^(2m+1) 2^k I> 1^n 2 1 0` | k > n > m |
+| 47 | `fwpw2_6` | 13 | 6 | `0^inf 3^(2m+1) 2^k B> 1^n 4 2^p 5^q 0` | q > p > k > n > m |
+| 48 | `fe0_5_old` | 17 | 5 | `1^m B> 2^n 0` | n > m |
+| 49 | `fe0_5` | 14 | 5 | `1^m B> 2^n 0` | n > m |
+| 50 | `fe01_7` | 17 | 7 | `1^n B> 5 2^m 0` | n > m |
+| 51 | `fe01_soc_7` | 17 | 7 | `1^m N> 1^n 5^p 0` | n > m > p |
+| 52 | `few_5` | 18 | 5 | `1^m C> 1 3 2^n 0` | n > m |
+| 53 | `fz0_5` | 18 | 5 | `1^n N> 4^2 2 3 2^2 0` | n |
+| 54 | `fz0_6_17` | 17 | 6 | `1^n N> 4^2 2 3 2^2 0` | n |
+| 55 | `fz0_6_16` | 16 | 6 | `1^n N> 4^2 2 3 2^2 0` | n |
+| 56 | `fz0_7` | 15 | 7 | `1^n N> 4^2 5 0` | n |
+| 57 | `fhco_5` | 19 | 5 | `1^n N> 4 3 2 4 2^2 0` | n |
+| 58 | `fbho_5` | 20 | 5 | `1^n N> 4 3 2 4 2^2 0` | n |
 
 > The order of the table matches `bbcores_new.txt` exactly — that file is the only source of core definitions.
 
@@ -112,18 +92,15 @@ The "Landmark" column is the normalised spelling of the txt's `cfg` line: `KIND_
 | `f_(ω+1)` | `fw1_3`, `fw1_4`, `fw1_5`, `fw1_6` | The head is in state `F`, `A` or `B` (`fw1_4`'s head is in `B`) |
 | `f_(ω+1)+f_ω` | `fw1fw_4` | Landmark `0^inf 3^(2m+1) 2^k A> 1^n 0`, the right side is a blank cell |
 | `f_(ω+2)` | `fw2_3`, `fw2_4`, `fw2_5`, `fw2_6`, `fw2_7` | — |
-| `f_(ω+3)` | `fw3_3`, `fw3_4`, `fw3_5`, `fw3_6`, `fw3_7` | — |
-| `f_(ω+4)` | `fw4_5`, `fw4_8` | `fw4_5` has 7 counters, `fw4_8` has 8 symbols on the right side |
-| `f_(ω*2)` | `fwm2_3`, `fwm2_5`, `fwm2_6`, `fwm2_7` | — |
-| `f_(ω*2)+f_ω` | `fwm2fw_5` | Landmark `0^inf 3^(2m+1) 2^k A> 1^n 0`, the right side is a blank cell |
-| `double f_(ω*2)` | `dfwm2_5` | — |
-| `f_(ω*2+1)` | `fwm21_3`, `fwm21_4`, `fwm21_5`, `fwm21_6`, `fwm21_7`, `fwm21_7i`, `fwm21_8` | `fwm21_7` is the 5-state `B`-head variant, `fwm21_7i` the older 6-state `A`-head one with the left-hand `5` |
-| `double f_(ω*2+1)` | `dfwm21_8` | Landmark `0^inf 3^(2m+1) 2^k A> 1^n 7^p 0` |
+| `f_(ω+3)` | `fw3_3`, `fw3_4` | Both are `KIND_ONES` cores with the head in `F`; `fw3_4` is the 7-state / 4-symbol version |
+| `f_(ω*2)` | `fwm2_3`, `fwm2_5` | `fwm2_3` is a `KIND_ONES` core whose head cell is a blank cell; `fwm2_5` is the 5-state / 5-symbol `D`-head variant |
+| `f_(ω*2+1)` | `fwm21_3`, `fwm21_4` | `KIND_ONES` cores whose head cell is a blank cell |
 | `f_(ω*2+2)` | `fwm22_3` | A `KIND_ONES` core (`1^m B> 0 2^k 1^n 0 1^p 2^q 0`) |
-| `f_(ω^2)` | `fwp2_3`, `fwp2_4`, `fwp2_5`, `fwp2_6`, `fwp2_7` | `fwp2_4` / `fwp2_5` use `KIND_THREE` (the counter segment is the `3^n` run itself; `fwp2_4`'s head may be in `A`/`C`/`G`, `fwp2_5`'s only in `C`/`G`); `fwp2_3` is a `KIND_ONES` core with the head in `P`; `fwp2_7` is the 6-state / 7-symbol sibling of `fwp2_6` (same cfg) |
-| `f_(ω^2+1)` | `fwp21_3`, `fwp21_4`, `fwp21_5`, `fwp21_6`, `fwp21_7` | `fwp21_4` / `fwp21_5` have the landmark `0^inf A\|C\|G> 3^m 0^n <sentinel>` with two counters, `fwp21_6` / `fwp21_7` the `f_(ω^2+1)` shape with a `5^r` prefix; `fwp21_3` is a `KIND_ONES` core with the head in `P` |
-| `f_(ω^2+1)+f_ω` | `fwp21fw_4`, `fwp21fw_6` | `fwp21fw_4`'s landmark is `1^n G> 1^m 0` (head in state `G`); `fwp21fw_6` has the `f_(ω^2+1)` shape |
-| `f_(ω^2+2)` | `fwp22_4`, `fwp22_5`, `fwp22_7` | `fwp22_4` is `0^inf A\|C\|G> 3^m 0^n 1^k 2` (three counters); `fwp22_5` is `0^inf A\|C\|G> 3^m 4^n 0^k 4` (the `4^n` run replaces the `0^n` run); `fwp22_7` is the `5^r`-prefixed variant |
+| `f_(ω^2)` | `fwp2_3`, `fwp2_4`, `fwp2_5` | `fwp2_4` is the only remaining `KIND_THREE` core of the group (the counter segment is the `3^n` run itself); `fwp2_3` is a `KIND_ONES` core with the head in `P`; `fwp2_5` is the 6-state `D`-head `KIND_BCFG` variant |
+| `f_(ω^2)+f_(ω+1)` | `fwp2fw_5` | The 6-state `D`-head `KIND_BCFG` core `0^inf 3^(2m+1) 2^k D> 1^n 4 1^p 2 0` |
+| `f_(ω^2+1)` | `fwp21_3`, `fwp21_4`, `fwp21_5` | `fwp21_4` has the landmark `0^inf A\|C\|G> 3^m 0^n 1 0` with two counters; `fwp21_5` is the 7-state `D`-head `KIND_BCFG` variant; `fwp21_3` is a `KIND_ONES` core with the head in `P` |
+| `f_(ω^2+1)+f_ω` | `fwp21fw_4` | Landmark `1^n G> 1^m 0` (head in state `G`) |
+| `f_(ω^2+2)` | `fwp22_4`, `fwp22_5` | `fwp22_4` is `0^inf A\|C\|G> 3^m 0^n 1^k 2` (three counters); `fwp22_5` is the 8-state `D`-head variant `0^inf 3^(2m+1) 2^k D> 1^n 4^p 2 1^q 4^r 0` |
 | `f_(ω^2+2)+f_ω` | `fwp22fw_4` | Landmark `1^n G> 1^m 0`, head in state `G`, one extra blank cell after `1^m` |
 | `f_(ω^2+3)` | `fwp23_4` | Landmark `0^inf A\|C\|G> 3^m 0^n 1^k 2^p 3`, four counters |
 | `f_(ω^ω)` | `fwpw_4`, `fwpw_5`, `fwpw_7`, `fwpw_8` | `fwpw_5` / `fwpw_7` / `fwpw_8` have the landmark `0^inf 3^(2m+1) 2^k A> 1^n 4 2` (two fixed segments after `1^n`), `fwpw_4` the shorter `... 1^n 2` |
@@ -131,21 +108,23 @@ The "Landmark" column is the normalised spelling of the txt's `cfg` line: `KIND_
 | `f_(ω^ω+1)` | `fwpw1_4`, `fwpw1_5a`, `fwpw1_5b`, `fwpw1_6`, `fwpw1_7`, `fwpw1_8` | Variants of `0^inf 3^(2m+1) 2^k <head> 1^n 4 <segment>`: `2^p 0`, `0^p 2`, `2^p 5`, `2 0 2^p 0` and `4 2^p 5`; `2^p` is the fourth counter. `fwpw1_4` and `fwpw1_8` have the head in `I` (in `fwpw1_8` also in `A`) |
 | `f_(ω^ω+1)+f_(ω^ω)` | `fwpw1fwpw_4` | Landmark `0^inf 3^(2m+1) 2^k I> 1^n 2 1 0`, head in state `I` |
 | `f_(ω^ω+2)` | `fwpw2_6` | Landmark `0^inf 3^(2m+1) 2^k B> 1^n 4 2^p 5^q 0`, head in state `B` |
-| left-hand `5^r` variants | `fwp2_6`, `fwp2_7`, `fwp21_6`, `fwp21_7`, `fwp22_7` | A `5^r` segment on the left of the `3` run |
-| `f_(ε0)` | `fe0_5_old`, `fe0_5` | Landmark `1^m B> 2^n 0`, the counter segment `2^n` is right under the head; `fe0_5_old` is the 17-state version, `fe0_5` the 15-state one |
+| `f_(ε0)` | `fe0_5_old`, `fe0_5` | Landmark `1^m B> 2^n 0`, the counter segment `2^n` is right under the head; `fe0_5_old` is the 17-state version, `fe0_5` the 14-state one |
 | `f_(ε0+1)` | `fe01_7`, `fe01_soc_7` | `KIND_ONES` cores; `fe01_soc_7`'s head is in `N`, `fe01_7`'s in `B` |
 | `f_(ε_ω)` | `few_5` | Landmark `1^m C> 1 3 2^n 0`, the head is in `C` and sits on a fixed `1`, with a fixed `3` and the counter `2^n` behind it |
 | `f_(ζ_0)` | `fz0_5`, `fz0_6_17`, `fz0_6_16`, `fz0_7` | Landmark `1^n N> 4^2 2 3 2^2 0` (`fz0_5` / `fz0_6_17` / `fz0_6_16`) or `1^n N> 4^2 5 0` (`fz0_7`); all are `KIND_ONES` cores with the head in `N`, the head cell on `4^2`; `fz0_5` is the 18-state / 5-symbol original, `fz0_6_17` and `fz0_6_16` are 6-symbol variants with 17 and 16 states, `fz0_7` is the 15-state / 7-symbol variant |
 | `f_(ψ_0(Ω^ω))` | `fhco_5` | Landmark `1^n N> 4 3 2 4 2^2 0`, 19 states / 5 symbols; `KIND_ONES` core with the head in `N`, the head cell on a fixed single `4` |
 | `f_(ψ_0(Ω_2))` | `fbho_5` | Landmark `1^n N> 4 3 2 4 2^2 0`, 20 states / 5 symbols; same cfg as `fhco_5` but 20 states instead of 19 |
 
-## Measured reachability (2026-11-30)
+Five cores place the head in state `D` (they are listed in their families above): `fwm2_5` (`f_(ω*2)`), `fwp2_5` (`f_(ω^2)`), `fwp2fw_5` (`f_(ω^2)+f_(ω+1)`), `fwp21_5` (`f_(ω^2+1)`) and `fwp22_5` (`f_(ω^2+2)`).
+
+## Measured reachability (2026-12-04)
 
 Test conditions: `--all --cap 3000 --budget 3e6`, blank-tape start, state count = the core's fixed state count, symbol count = the core's own symbol count.
 
 The "Result" column: `✅` = landmark found, `❌` = not found. The `abort` column: 0 = the search ended naturally, 1 = the budget ran out. `steps` / `nodes` are what was actually consumed.
 
 | Core | Result | abort | steps | nodes | Maximum configuration found |
+|---|---|---|---|---|---|
 | `fw_4` | ✅ | 0 | 1 055 139 | 17 | `0^inf 3^(1) 2^16 A> 1^3 2` |
 | `fw_3` | ❌ | 0 | 60 007 | 1 | Reached only 1 node(s), ended naturally |
 | `dfw_5` | ✅ | 0 | 1 395 667 | 20 | `0^inf 3^(1) 2^16 A> 1^3 2` |
@@ -154,58 +133,38 @@ The "Result" column: `✅` = landmark found, `❌` = not found. The `abort` colu
 | `tfw_6` | ✅ | 0 | 1 838 748 | 23 | `0^inf 3^(1) 2^16 A> 1^3 2` |
 | `fw1_3` | ✅ | 1 | 16 777 216 | 159 | `1^22 F> 1^3 2` |
 | `fw1_4` | ❌ | 0 | 54 206 | 1 | Reached only 1 node(s), ended naturally |
-| `fw1_5` | ✅ | 1 | 16 777 216 | 181 | `0^inf 3^(1) 2^30 A> 1^2 4^2 0^inf` |
+| `fw1_5` | ✅ | 1 | 16 777 216 | 181 | `0^inf 3^(1) 2^30 A> 1^2 4^2 0` |
 | `fw1_6` | ❌ | 0 | 36 055 | 1 | Reached only 1 node(s), ended naturally |
-| `fw1fw_4` | ✅ | 0 | 3 000 | 0 | `0^inf 3^(1) 2^5 A> 1^1 0^inf` |
+| `fw1fw_4` | ✅ | 0 | 3 000 | 0 | `0^inf 3^(1) 2^5 A> 1^1 0` |
 | `fw2_3` | ❌ | 0 | 233 856 | 2 | Reached only 2 node(s), ended naturally |
 | `fw2_4` | ❌ | 0 | 6 398 877 | 54 | Reached only 54 node(s), ended naturally |
-| `fw2_5` | ✅ | 1 | 16 777 216 | 292 | `0^inf 3^(1) 2^1 B> 1^3 2^2 4^3 0^inf` |
+| `fw2_5` | ✅ | 1 | 16 777 216 | 292 | `0^inf 3^(1) 2^1 B> 1^3 2^2 4^3 0` |
 | `fw2_6` | ❌ | 1 | 16 777 216 | 156 | Budget exhausted, no match |
 | `fw2_7` | ❌ | 0 | 45 056 | 1 | Reached only 1 node(s), ended naturally |
 | `fw3_3` | ✅ | 0 | 6 995 640 | 58 | `1^1 F> 0^1 1^3 2^4 0` |
 | `fw3_4` | ✅ | 1 | 16 777 216 | 112 | `1^1 F> 0^4 1^2 2^1 3` |
-| `fw3_5` | ✅ | 1 | 16 777 216 | 132 | `0^inf 3^(1) 2^1 A> 1^2 4^2 3^5 1^2 0^inf` |
-| `fw3_6` | ✅ | 1 | 16 777 216 | 190 | `0^inf 3^(1) 2^1 A> 1^2 4^2 5^1 2^2 0^inf` |
-| `fw3_7` | ✅ | 1 | 16 777 216 | 149 | `0^inf 3^(1) 2^1 A> 1^2 4^4 5^3 6^2 0^inf` |
-| `fw4_5` | ❌ | 1 | 16 777 216 | 145 | Budget exhausted, no match |
-| `fw4_8` | ✅ | 1 | 16 777 216 | 144 | `0^inf 3^(1) 2^1 A> 1^2 4^4 5^3 6^3 7^4 0^inf` |
 | `fwm2_3` | ❌ | 0 | 195 174 | 3 | Reached only 3 node(s), ended naturally |
-| `fwm2_5` | ✅ | 1 | 16 777 216 | 160 | `0^inf 3^(1) 2^10 D> 1^2 0^inf` |
-| `fwm2_6` | ❌ | 1 | 16 777 216 | 96 | Budget exhausted, no match |
-| `fwm2_7` | ✅ | 1 | 16 777 216 | 107 | `0^inf 3^(1) 2^3 A> 1^1 2` |
-| `fwm2fw_5` | ✅ | 0 | 2 232 425 | 18 | `0^inf 3^(1) 2^3 A> 1^3 0^inf` |
-| `dfwm2_5` | ✅ | 1 | 16 777 216 | 93 | `0^inf 3^(1) 2^1 A> 1^5 2` |
+| `fwm2_5` | ✅ | 1 | 16 777 216 | 141 | `0^inf 3^(1) 2^1 D> 1^2 4 3^6 4 0` |
 | `fwm21_3` | ❌ | 1 | 16 777 216 | 115 | Budget exhausted, no match |
 | `fwm21_4` | ❌ | 1 | 16 777 216 | 88 | Budget exhausted, no match |
-| `fwm21_5` | ✅ | 1 | 16 777 216 | 133 | `0^inf 3^(1) 2^3 A> 1^2 4^2 0^inf` |
-| `fwm21_6` | ❌ | 1 | 16 777 216 | 81 | Budget exhausted, no match |
-| `fwm21_7` | ✅ | 1 | 16 777 216 | 111 | `0^inf 3^(1) 2^4 B> 1^1 2^2 0^inf` |
-| `fwm21_7i` | ❌ | 1 | 16 777 216 | 159 | Budget exhausted, no match |
-| `fwm21_8` | ✅ | 1 | 16 777 216 | 84 | `0^inf 3^(1) 2^6 A> 1^2 7^1 4` |
-| `dfwm21_8` | ✅ | 1 | 16 777 216 | 93 | `0^inf 3^(1) 2^9 A> 1^2 7^7 0^inf` |
 | `fwm22_3` | ❌ | 1 | 16 777 216 | 171 | Budget exhausted, no match |
-| `fwp2_3` | ✅ | 1 | 16 777 216 | 132 | `1^2 P> 1^2 0^inf` |
+| `fwp2_3` | ✅ | 1 | 16 777 216 | 132 | `1^2 P> 1^2 0` |
 | `fwp2_4` | ❌ | 0 | 2 653 673 | 18 | Reached only 18 node(s), ended naturally |
-| `fwp2_5` | ❌ | 1 | 16 777 216 | 101 | Budget exhausted, no match |
-| `fwp2_6` | ✅ | 1 | 16 777 216 | 94 | `0^inf 5^5 3^(1) 2^1 A> 1^1 2` |
-| `fwp2_7` | ✅ | 1 | 16 777 216 | 148 | `0^inf 5^5 3^(1) 2^2 A> 1^2 2` |
+| `fwp2_5` | ✅ | 1 | 16 777 216 | 224 | `0^inf 3^(1) 2^4 D> 1^2 4^1 1^3 0` |
+| `fwp2fw_5` | ✅ | 1 | 16 777 216 | 177 | `0^inf 3^(1) 2^4 D> 1^2 4 1^1 2 0` |
 | `fwp21_3` | ❌ | 0 | 402 558 | 3 | Reached only 3 node(s), ended naturally |
-| `fwp21_4` | ✅ | 1 | 16 777 216 | 85 | `0^inf A\|C\|G> 3^4 0^3 1 0^inf` |
-| `fwp21_5` | ❌ | 1 | 16 777 216 | 79 | Budget exhausted, no match |
-| `fwp21_6` | ✅ | 1 | 16 777 216 | 75 | `0^inf 5^4 3^(7) 2^1 A> 1^1 2^2 5` |
-| `fwp21_7` | ❌ | 1 | 16 777 216 | 147 | Budget exhausted, no match |
+| `fwp21_4` | ✅ | 1 | 16 777 216 | 85 | `0^inf A\|C\|G> 3^4 0^3 1 0` |
+| `fwp21_5` | ✅ | 1 | 16 777 216 | 210 | `0^inf 3^(1) 2^4 D> 1^2 4^1 2^1 0` |
 | `fwp21fw_4` | ✅ | 1 | 16 777 216 | 72 | `1^9 G> 1^1 0` |
-| `fwp21fw_6` | ✅ | 1 | 16 777 216 | 71 | `0^inf 3^(1) 2^8 A> 1^2 4 0^inf` |
-| `fwp22_4` | ✅ | 0 | 5 667 098 | 25 | `0^inf A\|C\|G> 3^2 0^2 1^1 2 0^inf` |
-| `fwp22_5` | ❌ | 0 | 3 000 | 0 | Reached only 0 node(s), ended naturally |
-| `fwp22_7` | ❌ | 1 | 16 777 216 | 65 | Budget exhausted, no match |
+| `fwp22_4` | ✅ | 0 | 5 667 098 | 25 | `0^inf A\|C\|G> 3^2 0^2 1^1 2 0` |
+| `fwp22_5` | ❌ | 1 | 16 777 216 | 120 | Budget exhausted, no match |
 | `fwp22fw_4` | ✅ | 0 | 2 982 473 | 11 | `1^2 G> 1^2 0` |
 | `fwp23_4` | ❌ | 0 | 5 040 451 | 19 | Reached only 19 node(s), ended naturally |
 | `fwpw_4` | ❌ | 0 | 1 | 0 | Reached only 0 node(s), ended naturally |
 | `fwpw_5` | ✅ | 1 | 16 777 216 | 68 | `0^inf 3^(1) 2^4 A> 1^4 4 2` |
 | `fwpw_7` | ✅ | 1 | 16 777 216 | 80 | `0^inf 3^(5) 2^1 A> 1^1 4 2` |
 | `fwpw_8` | ✅ | 1 | 16 777 216 | 66 | `0^inf 3^(13) 2^2 A> 1^2 4 2` |
-| `dfwpw_5` | ✅ | 1 | 16 777 216 | 86 | `0^inf 3^(1) 2^23 A> 1^1 4 3 0^inf` |
+| `dfwpw_5` | ✅ | 1 | 16 777 216 | 86 | `0^inf 3^(1) 2^23 A> 1^1 4 3 0` |
 | `fwpw1_4` | ❌ | 1 | 16 777 216 | 67 | Budget exhausted, no match |
 | `fwpw1_5a` | ❌ | 0 | 1 | 0 | Reached only 0 node(s), ended naturally |
 | `fwpw1_5b` | ❌ | 1 | 16 777 216 | 61 | Budget exhausted, no match |
@@ -215,8 +174,8 @@ The "Result" column: `✅` = landmark found, `❌` = not found. The `abort` colu
 | `fwpw1fwpw_4` | ❌ | 1 | 16 777 216 | 48 | Budget exhausted, no match |
 | `fwpw2_6` | ❌ | 1 | 16 777 216 | 53 | Budget exhausted, no match |
 | `fe0_5_old` | ❌ | 1 | 16 777 216 | 58 | Budget exhausted, no match |
-| `fe0_5` | ❌ | 1 | 16 777 216 | 377 | Budget exhausted, no match |
-| `fe01_7` | ✅ | 1 | 16 777 216 | 83 | `1^1 B> 5 2^5 0^inf` |
+| `fe0_5` | ❌ | 1 | 16 777 216 | 99 | Budget exhausted, no match |
+| `fe01_7` | ✅ | 1 | 16 777 216 | 83 | `1^1 B> 5 2^5 0` |
 | `fe01_soc_7` | ❌ | 1 | 16 777 216 | 358 237 | Budget exhausted, no match |
 | `few_5` | ❌ | 1 | 16 777 216 | 79 | Budget exhausted, no match |
 | `fz0_5` | ❌ | 1 | 16 777 216 | 110 | Budget exhausted, no match |
@@ -226,7 +185,7 @@ The "Result" column: `✅` = landmark found, `❌` = not found. The `abort` colu
 | `fhco_5` | ❌ | 1 | 16 777 216 | 606 | Budget exhausted, no match |
 | `fbho_5` | ❌ | 1 | 16 777 216 | 162 | Budget exhausted, no match |
 
-**35 / 79 found the landmark** (`abort=1` means the budget ran out after the landmark was found, so the result may still be too small). The numbers are from a uniform re-measurement on 2026-11-30; the supplementary results of individual cores under a larger budget / more states are in their own sections.
+**23 / 59 found the landmark** (`abort=1` means the budget ran out after the landmark was found, so the result may still be too small). The numbers are from a uniform re-measurement on 2026-12-04; the supplementary results of individual cores under a larger budget / more states are in their own sections.
 
 > ⚠️ "❌ not reached within the budget" is **not** the same as "this core cannot produce this landmark". These cores have deeper construction phases that the DFS does not reach within the budget. Increasing `--budget` / `--cap`, adding `--states`, or switching to `--start cfg` may find them.
 
@@ -234,56 +193,48 @@ The "Result" column: `✅` = landmark found, `❌` = not found. The `abort` colu
 
 | Core | What was observed | Suggested next attempt |
 |---|---|---|
+| `fw_3` | Reached only 1 node, ended naturally | `--states 6` (verified: it finds `1^3 A> 1`), `--symbols 4` (the txt says this is needed) |
 | `dfw_4` | Halted after 3 steps (`abort=0`) | `--startstate B`, or `--start cfg` |
 | `tfw_5` | Halted after 17 steps (`abort=0`) | `--startstate B`, or `--start cfg` |
-| `fw1_4` | Reached only 1 node, ended naturally (the newer 4-state core) | Increase `--budget`, try `--states 6` |
+| `fw1_4` | Reached only 1 node, ended naturally | Increase `--budget`, try `--states 6` |
 | `fw1_6` | Reached only 1 node, ended naturally | `--states 4`, `--symbols 7` |
 | `fw2_3` | Reached only 2 nodes, ended naturally | `--states 8`, increase `--budget` |
-| `fwm2_3` | Reached only 3 nodes, ended naturally | `--start cfg` (verified: it recognises the input configuration `1^3 B> 0 2^2 1^4 0`) |
-| `fw2_4` | Reached 54 nodes, ended naturally (the newer 6-state core) | Increase `--budget`, try `--states 7` |
+| `fw2_4` | Reached 54 nodes, ended naturally | Increase `--budget`, try `--states 7` |
 | `fw2_6` | 156 nodes, budget exhausted | `--states 5` |
-| `fw2_7` | Reached only 1 node, ended naturally (the 3-state / 7-symbol core) | `--start cfg --p 1 --q 1` (verified: it recognises the input configuration `0^inf 3^(1) 2^16 A> 1^3 4 5 6` at step 0), `--states 4` |
-| `fw4_5` | 145 nodes, budget exhausted | `--states 8` |
-| `fwm2_6` | 96 nodes, budget exhausted | `--states 7` |
-| `fwm21_3` | 115 nodes, budget exhausted (the landmark is now `1^m B> 0 2^k 1^n 0 1^p 2`) | `--start cfg --p 1` (verified: it recognises the input configuration `1^1 B> 2^16 1^3` at step 0), increase `--states` / `--symbols` (the txt says this is needed) |
-| `fwm21_4` | 88 nodes, budget exhausted | `--start cfg` (verified: it recognises the input configuration `1^3 B> 0 2^2 1^4 0^2 3`) |
-| `fwm21_6` | 81 nodes, budget exhausted | `--states 8` |
-| `fwm21_7i` | 159 nodes, budget exhausted (the older 6-state `A`-head core; the new 5-state `fwm21_7` reaches its landmark) | `--start cfg --p 1` (verified: it recognises the input configuration `0^inf 5 3^(1) 2^16 A> 1^3 2 5` at step 0), `--states 7` |
-| `fwm22_3` | 171 nodes, budget exhausted | `--start cfg --p 1 --q 1` (verified: it recognises the input configuration `1^1 B> 2^16 1^3` at step 0), `--states 13` |
-| `fwp2_4` | 18 nodes, ended naturally | `--start cfg` (verified: it recognises the input configuration `0^inf A> 3^3 0`), increase `--states` / `--symbols` (the txt says this is needed) |
-| `fw_3` | Reached only 1 node, ended naturally | `--states 6` (verified: it finds `1^3 A> 1`), `--symbols 4` (the txt says this is needed) |
-| `fwp21_3` | 3 nodes, ended naturally (the 19-state core) | `--start cfg --n 2 --m 2 --k 1` (the input configuration is `1^n P> 1^m 0^2 1^k`), increase `--states` / `--symbols` |
-| `fwp21_5` | 79 nodes, budget exhausted | Increase `--budget` / `--cap`, `--states 10` |
-| `fwp21_7` | 147 nodes, budget exhausted | `--start cfg --p 1 --r 1` (verified: it recognises the input configuration `0^inf 5^1 3^(1) 2^16 A> 1^3 2 5` at step 0), `--states 8` |
-| `fe0_5` | 377 nodes, budget exhausted | `--start cfg --m 2 --n 5` (verified: it recognises the input configuration `1^2 B> 2^5 0`), increase `--budget` / `--cap` |
-| `fe0_5_old` | 58 nodes, budget exhausted (the 17-state version of `fe0_5`) | `--start cfg --m 1 --n 3`, increase `--budget` / `--cap` |
-| `fwp23_4` | 19 nodes, ended naturally (with `--cap 200000 --budget 3e9` it still had not matched after 261 399 343 steps; `--states 13` / `--symbols 5` likewise did not match) | `--start cfg` (verified: it recognises the input configuration `0^inf A> 3^1 0^2 1^1 2^1 3`), increase `--budget` / `--cap` |
-| `fwp2_5` | 101 nodes, budget exhausted | Increase `--budget` / `--cap`; `--start cfg --n 3` (verified: it recognises the input configuration `0^inf C> 3^3 0`, the start state is `C` because the landmark's head set is `C`/`G`) |
-| `fwp22_5` | 0 nodes, hit `--cap` on the first branch | Increase `--cap` (the default 3 000 is far too small for this core), then `--budget`; `--start cfg --m 1 --n 2 --k 1` (verified: it recognises the input configuration `0^inf A> 3^1 4^2 0^1 4`) |
-| `fwp22_7` | 65 nodes, budget exhausted | `--start cfg --p 1 --q 1 --r 1` (verified: it recognises the input configuration `0^inf 5^1 3^(1) 2^16 A> 1^3 2 5 6` at step 0), increase `--budget` / `--cap` |
-| `fwpw_4` | Halted after 1 step (`abort=0`, the 21-state core) | `--start cfg --k 1 --n 1` (the input configuration is `0^inf 3^(2m+1) 2^k A> 1^n 2`), increase `--budget` / `--cap` |
-| `fwpw1_4` | 67 nodes, budget exhausted | `--start cfg --p 1 --k 1 --n 1` (the input configuration is `0^inf 3^(2m+1) 2^k I> 1^n 2 0 2^p 0`), increase `--budget` / `--cap` |
-| `fwpw1_5a` | Halted after 1 step (`abort=0`) | `--startstate` with a state other than `A` (the txt says so explicitly); `--start cfg --k 2 --n 3 --m 1 --p 2` (verified: it recognises the input configuration `0^inf 3^(3) 2^2 A> 1^3 4 2^2`) |
-| `fwpw1_5b` | 61 nodes, budget exhausted | `--start cfg --k 2 --n 3 --m 1 --p 2` (verified: it recognises the input configuration `0^inf 3^(3) 2^2 A> 1^3 4`), increase `--budget` / `--cap` |
-| `fwpw1_6` | 59 nodes, budget exhausted | `--start cfg --k 2 --n 3 --m 1 --p 2` (verified: it recognises the input configuration `0^inf 3^(3) 2^2 A> 1^3 4 2^2 5`), increase `--budget` / `--cap` |
-| `fwpw1_7` | 293 nodes, budget exhausted | `--start cfg --p 2 --k 2 --n 3 --m 1` (the input configuration is `0^inf 3^(3) 2^2 A> 1^3 4 2^2 5`), increase `--budget` / `--cap` |
-| `fwpw1_8` | 83 nodes, budget exhausted | `--start cfg --p 2 --k 2 --n 3 --m 1` (the input configuration is `0^inf 3^(3) 2^2 A> 1^3 4 2^2 5`), increase `--budget` / `--cap` |
-| `fwpw1fwpw_4` | 48 nodes, budget exhausted | `--start cfg --k 2 --n 3 --m 1` (the input configuration is `0^inf 3^(3) 2^2 I> 1^3 2 1`), increase `--budget` / `--cap` |
-| `fwpw2_6` | 53 nodes, budget exhausted | `--start cfg --q 1 --p 1 --k 2 --n 3 --m 1` (the input configuration is `0^inf 3^(3) 2^2 B> 1^3 4 2 5`), increase `--budget` / `--cap` |
-| `fe01_soc_7` | 358 237 nodes, budget exhausted | `--start cfg --m 1 --n 1 --p 1` (the input configuration is `1^m N> 1^n 5^p 0^inf`), increase `--budget` / `--cap` |
-| `few_5` | 79 nodes, budget exhausted | `--start cfg --m 1 --n 3` (verified: it recognises the input configuration `1^1 C> 3 2^3`), increase `--budget` / `--cap` |
-| `fz0_5` | 110 nodes, budget exhausted (the 18-state core; with `--cap 200000 --budget 3e9` it still had not matched after 2 986 344 448 steps) | `--start cfg --n 3` (verified: it recognises the input configuration `1^n N> 4^2 2 3 2^2` at step 0), increase `--budget` / `--cap` |
-| `fz0_6_17` | 72 nodes, budget exhausted (the 17-state / 6-symbol variant of `fz0_5`) | `--start cfg --n 3`, increase `--budget` / `--cap` |
-| `fz0_6_16` | 66 nodes, budget exhausted (the 16-state / 6-symbol variant of `fz0_5`) | `--start cfg --n 3`, increase `--budget` / `--cap` |
-| `fz0_7` | 4 897 nodes, budget exhausted (the 15-state / 7-symbol variant with a shorter right-hand shape `4^2 5`) | `--start cfg --n 3` (verified: it recognises the input configuration `1^3 N> 4 5` at step 0), increase `--budget` / `--cap` |
-| `fhco_5` | 606 nodes, budget exhausted (`f_(ψ_0(Ω^ω))`, 19 states / 5 symbols) | `--start cfg --n 3` (verified: it recognises the input configuration `1^3 N> 4 3 2 4 2^2` at step 0), increase `--budget` / `--cap` |
-| `fbho_5` | 162 nodes, budget exhausted (`f_(ψ_0(Ω_2))`, 20 states / 5 symbols, same cfg as `fhco_5`) | `--start cfg --n 3` (verified: it recognises the input configuration `1^3 N> 4 3 2 4 2^2` at step 0), increase `--budget` / `--cap` |
+| `fw2_7` | Reached only 1 node, ended naturally (the 3-state / 7-symbol core) | `--start cfg --p 1 --q 1` (verified: the input configuration `0^inf 3^(1) 2^16 A> 1^3 4 5 6` is recognised at step 0), `--states 4` |
+| `fwm2_3` | Reached only 3 nodes, ended naturally | `--start cfg --m 3 --k 2 --n 4` (verified: the input configuration `1^3 B> 2^2 1^4` is recognised at step 0) |
+| `fwm21_3` | 115 nodes, budget exhausted (the landmark is `1^m B> 0 2^k 1^n 0 1^p 2`) | `--start cfg --p 1` (verified: the input configuration `1^1 B> 2^16 1^3` is recognised at step 0), increase `--states` / `--symbols` |
+| `fwm21_4` | 88 nodes, budget exhausted | `--start cfg --m 3 --k 2 --n 4` (verified: the input configuration `1^3 B> 2^2 1^4` is recognised at step 0) |
+| `fwm22_3` | 171 nodes, budget exhausted | `--start cfg --p 1 --q 1` (verified: the input configuration `1^1 B> 2^16 1^3` is recognised at step 0), `--states 13` |
+| `fwp2_4` | 18 nodes, ended naturally | `--start cfg --n 3` (verified: the input configuration `0^inf A\|C\|G> 3^3 0^inf` is recognised at step 0), increase `--states` / `--symbols` (the txt says this is needed) |
+| `fwp21_3` | 3 nodes, ended naturally (the 19-state core) | `--start cfg --n 2 --m 2 --k 1` (verified: the input configuration `1^2 P> 1` is recognised at step 0), increase `--states` / `--symbols` |
+| `fwp22_5` | 120 nodes, budget exhausted (the 8-state `D`-head `f_(ω^2+2)` core) | Increase `--budget` / `--cap`; `--start cfg --k 1 --n 3 --p 1 --q 1 --r 1` (verified: the input configuration `0^inf 3^(1) 2^1 D> 1^3 4 2 1 4` is recognised at step 0) |
+| `fwp23_4` | 19 nodes, ended naturally (with `--cap 200000 --budget 3e9` it still had not matched after 261 399 343 steps) | `--start cfg --n 1 --m 1 --k 1 --p 1` (verified: the input configuration `0^inf A\|C\|G> 3^1 0^2 1^1 2^1 3 0^inf` is recognised at step 0), increase `--budget` / `--cap` |
+| `fwpw_4` | Halted after 1 step (`abort=0`, the 21-state core) | `--start cfg --k 1 --n 1` (verified: the input configuration `0^inf 3^(1) 2^1 A> 1^1 2` is recognised at step 0), increase `--budget` / `--cap` |
+| `fwpw1_4` | 67 nodes, budget exhausted | `--start cfg --p 1 --k 1 --n 1` (verified: the input configuration `0^inf 3^(1) 2^1 I> 1^1 2` is recognised at step 0), increase `--budget` / `--cap` |
+| `fwpw1_5a` | Halted after 1 step (`abort=0`) | `--startstate` with a state other than `A` (the txt says so explicitly); `--start cfg --k 2 --n 3 --m 1 --p 2` (verified: the input configuration `0^inf 3^(3) 2^2 A> 1^3 4 2^2` is recognised at step 0) |
+| `fwpw1_5b` | 61 nodes, budget exhausted | `--start cfg --k 2 --n 3 --m 1 --p 2` (verified: the input configuration `0^inf 3^(3) 2^2 A> 1^3 4` is recognised at step 0), increase `--budget` / `--cap` |
+| `fwpw1_6` | 59 nodes, budget exhausted | `--start cfg --k 2 --n 3 --m 1 --p 2` (verified: the input configuration `0^inf 3^(3) 2^2 A> 1^3 4 2^2 5` is recognised at step 0), increase `--budget` / `--cap` |
+| `fwpw1_7` | 293 nodes, budget exhausted | `--start cfg --p 2 --k 2 --n 3 --m 1` (verified: the input configuration `0^inf 3^(3) 2^2 A> 1^3 4 2^2 5` is recognised at step 0), increase `--budget` / `--cap` |
+| `fwpw1_8` | 83 nodes, budget exhausted | `--start cfg --p 2 --k 2 --n 3 --m 1` (verified: the input configuration `0^inf 3^(3) 2^2 A\|I> 1^3 4 2^2 5` is recognised at step 0), increase `--budget` / `--cap` |
+| `fwpw1fwpw_4` | 48 nodes, budget exhausted | `--start cfg --k 2 --n 3 --m 1` (verified: the input configuration `0^inf 3^(3) 2^2 I> 1^3 2 1` is recognised at step 0), increase `--budget` / `--cap` |
+| `fwpw2_6` | 53 nodes, budget exhausted | `--start cfg --q 1 --p 1 --k 2 --n 3 --m 1` (verified: the input configuration `0^inf 3^(3) 2^2 B> 1^3 4 2 5` is recognised at step 0), increase `--budget` / `--cap` |
+| `fe0_5_old` | 58 nodes, budget exhausted (the 17-state version of `fe0_5`) | `--start cfg --m 1 --n 3` (verified: the input configuration `1^1 B> 2^2` is recognised at step 0), increase `--budget` / `--cap` |
+| `fe0_5` | 99 nodes, budget exhausted (the 14-state version) | `--start cfg --m 2 --n 5` (verified: the input configuration `1^2 B> 2^4` is recognised at step 0), increase `--budget` / `--cap` |
+| `fe01_soc_7` | 358 237 nodes, budget exhausted | `--start cfg --m 1 --n 1 --p 1` (verified: the input configuration `1^1 N> 5` is recognised at step 0), increase `--budget` / `--cap` |
+| `few_5` | 79 nodes, budget exhausted | `--start cfg --m 1 --n 3` (verified: the input configuration `1^1 C> 3 2^3` is recognised at step 0), increase `--budget` / `--cap` |
+| `fz0_5` | 110 nodes, budget exhausted (the 18-state core; with `--cap 200000 --budget 3e9` it still had not matched after 2 986 344 448 steps) | `--start cfg --n 3` (verified: the input configuration `1^3 N> 4 2 3 2^2` is recognised at step 0), increase `--budget` / `--cap` |
+| `fz0_6_17` | 72 nodes, budget exhausted (the 17-state / 6-symbol variant of `fz0_5`) | `--start cfg --n 3` (verified: the input configuration `1^3 N> 4 2 3 2^2` is recognised at step 0), increase `--budget` / `--cap` |
+| `fz0_6_16` | 66 nodes, budget exhausted (the 16-state / 6-symbol variant of `fz0_5`) | `--start cfg --n 3` (verified: the input configuration `1^3 N> 4 2 3 2^2` is recognised at step 0), increase `--budget` / `--cap` |
+| `fz0_7` | 4 897 nodes, budget exhausted (the 15-state / 7-symbol variant with the shorter right-hand shape `4^2 5`) | `--start cfg --n 3` (verified: the input configuration `1^3 N> 4 5` is recognised at step 0), increase `--budget` / `--cap` |
+| `fhco_5` | 606 nodes, budget exhausted (`f_(ψ_0(Ω^ω))`, 19 states / 5 symbols) | `--start cfg --n 3` (verified: the input configuration `1^3 N> 3 2 4 2^2` is recognised at step 0), increase `--budget` / `--cap` |
+| `fbho_5` | 162 nodes, budget exhausted (`f_(ψ_0(Ω_2))`, 20 states / 5 symbols, same cfg as `fhco_5`) | `--start cfg --n 3` (verified: the input configuration `1^3 N> 3 2 4 2^2` is recognised at step 0), increase `--budget` / `--cap` |
 
 ## Cores with an example line
 
 Three cores carry an optional `example` line in [bbcores_new.txt](../bbcores_new.txt): a concrete machine that contains the core (it fills in the cells the core leaves free). The **search ignores the example**; `./bbsearch --check` verifies it.
 
-| Core | example | Alignment | Landmark (measured 2026-11-30) |
+| Core | example | Alignment | Landmark (measured 2026-12-04) |
 |---|---|---|---|
 | `fw_4` | 3 states / 4 symbols | OK | reached `0^inf 3^(1) 2^16 A> 1^3 2` at step 241 |
 | `few_5` | 18 states / 5 symbols | OK | reached `1^2 C> 1 3 2^3 0^inf` at step 69 |
@@ -324,31 +275,35 @@ Landmarks `1^m B> 0 2^k 1^n 0` (`fwm2_3`), `1^m B> 0 2^k 1^n 0 1^p 2` (`fwm21_3`
 
 The zero segment has a fixed length of 1 for these four cores, so `right[0]` is `{0,1,1,-1}` (symbol 0, a fixed single cell, no slot), and the `0^p` segment is recorded separately by `SLOT_P` in `sp.right[]`. `fwm2_3`'s cfg ends with an explicit `0^1`, so it carries an extra blank sentinel `{0,1,1,-1}` at the end (only that one cell is checked for being blank). `fwm22_3`'s `right[]` is `{0,1,1,-1}`, `{2,1,-1,SLOT_K}`, `{1,1,-1,SLOT_N}`, `{0,1,1,-1}`, `{1,1,-1,SLOT_P}`, `{2,1,-1,SLOT_Q}` with `termBlank` true.
 
-### `fwp2_4` / `fwp2_5` — the cores that use `KIND_THREE`
+### `fwp2_4` — the core that uses `KIND_THREE`
 
-Landmarks `0^inf A|C|G> 3^n 0` (`fwp2_4`) and `0^inf C|G> 3^n 0` (`fwp2_5`):
+Landmark `0^inf A|C|G> 3^n 0`:
 
 - The head cell is the first cell of the `3^n` run and **the whole tape except that run of `3`s is blank** (`0^inf` on the left, `0^inf` on the right)
 - The counter is the length of that run of `3`s, `n >= 3`; the txt's `slot` line has only one counter
-- `fwp2_4` allows the head in state `A`, `C` or `G` (all three have the transition `3LG` on symbol `3`, i.e. write `3` back and move left); `fwp2_5` is the 5-symbol variant and allows only `C` or `G` — its `A` row is not the "turn left into the counter" transition, so the head state set is narrower
-- `--start cfg` puts `n` cells of `3` under the head (`n` at least 3), and the start state is the lowest landmark-allowed state (`A` for `fwp2_4`, `C` for `fwp2_5`)
+- The head may be in state `A`, `C` or `G` (all three have the transition `3LG` on symbol `3`, i.e. write `3` back and move left)
+- `--start cfg` puts `n` cells of `3` under the head (`n` at least 3), and the start state is the lowest landmark-allowed state (`A`)
 
 This is `KIND_THREE` in `bbsearch.cpp`; the difference from `KIND_BCFG` / `KIND_ONES` is that the counter segment sits right under the head and there is no structure on the left at all.
 
-In practice: `fwp2_4` reaches only 18 nodes from a blank tape (the txt says the state / symbol count must be increased); `fwp2_5` exhausts the budget after 101 nodes. `--start cfg --n 3` recognises the input configuration `0^inf C> 3^3 0` for `fwp2_5` at step 0 (its start state is `C`, the lowest state of its `C`/`G` head set).
+In practice: `fwp2_4` reaches only 18 nodes from a blank tape (the txt says the state / symbol count must be increased); `--start cfg --n 3` recognises the input configuration `0^inf A|C|G> 3^3 0^inf` at step 0.
 
-### `fwp21_4` / `fwp21_5` — multi-segment variants of `KIND_THREE`
+The other three multi-segment `KIND_THREE` cores are `fwp21_4`, `fwp22_4` and `fwp23_4` (see below).
 
-Landmarks `0^inf A|C|G> 3^m 0^n 1` (`fwp21_4`) and `0^inf A|C|G> 3^m 0^n 4` (`fwp21_5`):
+### `fwp21_4` — the multi-segment variant of `KIND_THREE`
+
+Landmark `0^inf A|C|G> 3^m 0^n 1`:
 
 - The head can be in state `A`, `C` or `G`; the head cell is still the first cell of the `3^m` run and everything to the left must be blank
-- On the right, after `3^m` comes a `0^n` segment (the second counter), then **exactly one** sentinel cell (`1` and `4` respectively), and after the sentinel everything must be blank
-- Importance is `n > m` for both → slot order `{ SLOT_N, SLOT_M }`
+- On the right, after `3^m` comes a `0^n` segment (the second counter), then **exactly one** sentinel cell (`1`), and after the sentinel everything must be blank
+- Importance is `n > m` → slot order `{ SLOT_N, SLOT_M }`
 - In the txt the sentinel is written as a bare symbol (a single symbol with no exponent at the end); by the notation rules it is an anchor, not a counter
 
-The matching logic of `KIND_THREE` (`noteCfgThree()`) already counts segment by segment according to `right[]`, so these two cores **need no new kind**: it is enough to configure the right side as three segments in the txt's `cfg` line: `{3,1,-1,SLOT_M}`, `{0,<n minimum>,-1,SLOT_N}`, `{1|4,1,1,-1}`. The minimum of `n` comes from the `slot` line (`fwp21_4` is `n>=2` → `{0,2,...}`, `fwp21_5` is `n>=1` → `{0,1,...}`).
+The matching logic of `KIND_THREE` (`noteCfgThree()`) already counts segment by segment according to `right[]`, so this core **needs no new kind**: it is enough to configure the right side as three segments in the txt's `cfg` line: `{3,1,-1,SLOT_M}`, `{0,<n minimum>,-1,SLOT_N}`, `{1,1,1,-1}`. The minimum of `n` comes from the `slot` line (`fwp21_4` is `n>=2` → `{0,2,...}`).
 
 > Note: the template printed by `--cores` shows one extra `0` after the sentinel; that is the terminating blank cell required by `termBlank`, not part of the landmark.
+
+In practice: the default budget `--cap 3000 --budget 3e6` finds `0^inf A|C|G> 3^4 0^3 1 0` (16 777 216 steps / 85 nodes — the budget ran out, so the result may still be too small); `--start cfg --m 1 --n 2 --k 1` recognises the input configuration at step 0 (loose-mode print `0^inf A|C|G> 3^1 0^2 1 0^inf`).
 
 ### `fw_3` — a `KIND_ONES` core whose head cell is the symbol `1`
 
@@ -375,11 +330,11 @@ Landmark `1^m B> 2^n 0^inf`:
 Both blocks have the **same** cfg and slot lines; they differ only in the transition table:
 
 - `fe0_5_old` — 17 states / 5 symbols, the original Wythagoras BB(19,5) champion core (68 non-halt transitions)
-- `fe0_5` — 15 states / 5 symbols, the shorter variant (60 non-halt transitions)
+- `fe0_5` — 14 states / 5 symbols, the shorter variant
 
 `fe0_5_old` has 17 states (A..Q), exceeding the original `MAXST` of 16, so `MAXST` was raised to **25** (A..Y are ordinary states, `'Z'` is the halt marker and does not count as a state).
 
-In practice: `--start cfg --m 2 --n 5` recognises the input configuration `1^2 B> 2^5 0` at step 0; starting from a blank tape the landmark was not reached within a 3e9 step budget (`abort=1`), which is **insufficient budget** rather than the core not producing the shape. Under the uniform re-measurement of 2026-11-30 the default budget exhausts after 377 nodes.
+In practice: `--start cfg --m 2 --n 5` recognises the input configuration `1^2 B> 2^4` at step 0; starting from a blank tape the landmark was not reached within a 3e9 step budget (`abort=1`), which is **insufficient budget** rather than the core not producing the shape. Under the uniform re-measurement of 2026-12-04 the default budget exhausts after 99 nodes (`fe0_5`) and 58 nodes (`fe0_5_old`).
 
 ### `fwp21fw_4` / `fwp22fw_4` — `KIND_ONES` cores whose head cell is the first cell of the `1^m` segment
 
@@ -392,7 +347,7 @@ Landmark `1^n G> 1^m 0`:
 
 > Notationally, `1^n` and `1^m` are **the same run of `1`s**: the head cell lies inside it, with `n` cells of `1` to the left of the head and `m` cells of `1` from the head cell rightwards. So the count of `m` is "the number of `1`s counted from the head cell to the right (including the head cell)".
 
-In practice: `fwp21fw_4` finds `1^9 G> 1^1 0` under the default budget (also `1^9 G> 1^1 0` with 13 states / 5 symbols and a 2e9 step budget; `--start cfg --n 3 --m 3` recognises the input configuration at step 0); `fwp22fw_4` finds `1^2 G> 1^2 0` already under the default budget (`--start cfg --n 3 --m 2` recognises the input configuration at step 0).
+In practice: `fwp21fw_4` finds `1^9 G> 1^1 0` under the default budget (also `1^9 G> 1^1 0` with 13 states / 5 symbols and a 2e9 step budget; `--start cfg --n 3 --m 3` recognises the input configuration at step 0, loose-mode print `1^3 G> 1^2`); `fwp22fw_4` finds `1^2 G> 1^2 0` already under the default budget (`--start cfg --n 3 --m 2` recognises the input configuration at step 0, loose-mode print `1^3 G> 1`).
 
 ### `fwp22_4` — the three-counter variant of `KIND_THREE`
 
@@ -402,18 +357,54 @@ Landmark `0^inf A|C|G> 3^m 0^n 1^k 2`:
 - Three counter segments on the right — `3^m` (slot `m`), `0^n` (slot `n`, `n >= 2`), `1^k` (slot `k`) — and finally **exactly one** `2`: `{3,1,-1,SLOT_M}`, `{0,2,-1,SLOT_N}`, `{1,1,-1,SLOT_K}`, `{2,1,1,-1}`
 - Importance is `k > n > m` → slot order `{ SLOT_K, SLOT_N, SLOT_M }`
 
-In practice: the default budget `--cap 3000 --budget 3e6` finds `0^inf A|C|G> 3^2 0^2 1^1 2 0^inf` (at step 13); `--start cfg --m 1 --n 2 --k 1` recognises the input configuration at step 0.
+In practice: the default budget `--cap 3000 --budget 3e6` finds `0^inf A|C|G> 3^2 0^2 1^1 2 0^inf` (at step 13); `--start cfg --m 1 --n 2 --k 1` recognises the input configuration at step 0 (loose-mode print `0^inf A|C|G> 3^1 0^2 1^1 2 0^inf`).
 
-### `fwp22_5` — the `f_(ω^2+2)` variant with a `4^n` segment
+### `fwp22_5` — the `f_(ω^2+2)` core with the head in state `D`
 
-Landmark `0^inf A|C|G> 3^m 4^n 0^k 4`:
+Landmark `0^inf 3^(2m+1) 2^k D> 1^n 4^p 2 1^q 4^r 0`:
 
-- The head can be in state `A`, `C` or `G`; the head cell is the first cell of the `3^m` run and everything to the left must be blank
-- The right side is the counter `3^m` (slot `m`), the counter `4^n` (slot `n`, `n >= 2`), the counter `0^k` (slot `k`, `k >= 1`) and finally **exactly one** `4`: `{3,1,-1,SLOT_M}`, `{4,1,-1,SLOT_N}`, `{0,1,-1,SLOT_K}`, `{4,1,1,-1}`
-- Importance is `k > n > m` → slot order `{ SLOT_K, SLOT_N, SLOT_M }`
-- Compared with `fwp22_4` the second segment is a run of `4`s instead of a run of `0`s, and the trailing sentinel is a `4` instead of a `2`; the number of segments and their slots are unchanged, so `KIND_THREE` matches it without a new kind
+- The head is in state `D`, and the head cell is the first cell of the `1^n` run; to its left are `2^k` and then `3^(2m+1)`, and further left everything is blank — the standard `KIND_BCFG` left-hand structure
+- The txt's cfg reads `BCFG(D) 4^p 2^1 1^q 4^r BLANK`: the right side is the counter `4^p` (slot `p`), a **fixed** single `2`, the counter `1^q` (slot `q`) and the counter `4^r` (slot `r`); `termBlank` is true, so the whole right side after the last `4` must be blank
+- The cfg has **no** `5^r` prefix, so the `r` of the `slot` line (`r q p k n m`) means the right-hand counter `r` (`SLOT_R`), not `r5`
+- Importance is `r > q > p > k > n > m` → slot order `{ SLOT_R, SLOT_Q, SLOT_P, SLOT_K, SLOT_N, SLOT_M }`
+- The core is 8 states / 5 symbols
+- ⚠️ The txt's comment line above the block still describes the older shape (`0^inf 3^(2m+1) 2^k D> 1^n 4^p 2^q 0^inf`, `importance: q > p > k > n > m`); the `cfg` / `slot` lines are the authoritative ones — the program prints `r > q > p > k > n > m`
 
-In practice: the default budget is too small — the search hit `--cap` on the very first branch without expanding a single node, so no landmark was found. Use a larger `--cap` / `--budget`; `--start cfg --m 1 --n 2 --k 1` recognises the input configuration `0^inf A> 3^1 4^2 0^1 4` at step 0.
+In practice: the default budget is not enough — the search exhausts the budget after 120 nodes without a match. `--start cfg --k 1 --n 3 --p 1 --q 1 --r 1` recognises the input configuration `0^inf 3^(1) 2^1 D> 1^3 4 2 1 4` at step 0.
+
+### `fwp21_5` — the `f_(ω^2+1)` core with the head in state `D`
+
+Landmark `0^inf 3^(2m+1) 2^k D> 1^n 4^p 2^q 0`:
+
+- The head is in state `D`; the left-hand structure is the standard `KIND_BCFG` one (`0^inf 3^(2m+1) 2^k` left of the head, the head cell is the first cell of the `1^n` run)
+- The txt's cfg reads `BCFG(D) 4^p 2^q BLANK`: the right side is the counter `4^p` (slot `p`) and the counter `2^q` (slot `q`); `termBlank` is true
+- Importance is `q > p > k > n > m` → slot order `{ SLOT_Q, SLOT_P, SLOT_K, SLOT_N, SLOT_M }`
+- The core is 7 states / 5 symbols
+
+In practice: the default budget finds `0^inf 3^(1) 2^4 D> 1^2 4^1 2^1 0` (steps=16 777 216 / nodes=210 — the budget ran out, so the result may still be too small); `--start cfg --k 1 --n 3 --p 1 --q 1` recognises the input configuration `0^inf 3^(1) 2^1 D> 1^3 4 2` at step 0.
+
+### `fwp2_5` — the `f_(ω^2)` core with the head in state `D`
+
+Landmark `0^inf 3^(2m+1) 2^k D> 1^n 4^q 1^p 0`:
+
+- The head is in state `D`; the left-hand structure is the standard `KIND_BCFG` one
+- The txt's cfg reads `BCFG(D) 4^q 1^p BLANK`: the right side is the counter `4^q` (slot `q`) and the counter `1^p` (slot `p`, `p >= 1`); `termBlank` is true
+- Importance is `q > p > k > n > m` → slot order `{ SLOT_Q, SLOT_P, SLOT_K, SLOT_N, SLOT_M }`
+- The core is 6 states / 5 symbols (from the ctpoyo BB(6,5) champion)
+
+In practice: the default budget finds `0^inf 3^(1) 2^4 D> 1^2 4^1 1^3 0` (steps=16 777 216 / nodes=224 — the budget ran out); `--start cfg --k 1 --n 3 --p 1 --q 1` recognises the input configuration `0^inf 3^(1) 2^1 D> 1^3 4 1` at step 0.
+
+### `fwp2fw_5` — the `f_(ω^2)+f_(ω+1)` core with the head in state `D`
+
+Landmark `0^inf 3^(2m+1) 2^k D> 1^n 4 1^p 2 0`:
+
+- The head is in state `D`; the left-hand structure is the standard `KIND_BCFG` one
+- The txt's cfg reads `BCFG(D) 4^1 1^p 2^1 BLANK`: a **fixed** single `4`, the counter `1^p` (slot `p`) and a **fixed** single `2`; `termBlank` is true
+- Importance is `p > k > n > m` → slot order `{ SLOT_P, SLOT_K, SLOT_N, SLOT_M }`
+- The core is 6 states / 5 symbols
+- ⚠️ The txt's comment line above the block calls the core `fwp2fw1_5`; the block's `name` line — the authoritative one — is `fwp2fw_5`
+
+In practice: the default budget finds `0^inf 3^(1) 2^4 D> 1^2 4 1^1 2 0` (steps=16 777 216 / nodes=177 — the budget ran out); `--start cfg --k 1 --n 3 --p 1` recognises the input configuration `0^inf 3^(1) 2^1 D> 1^3 4 1 2` at step 0.
 
 ### `fwp23_4` — the four-counter variant of `KIND_THREE`
 
@@ -423,7 +414,7 @@ Landmark `0^inf A|C|G> 3^m 0^n 1^k 2^p 3`:
 - Four counter segments on the right — `3^m` (slot `m`), `0^n` (slot `n`, `n >= 2`), `1^k` (slot `k`), `2^p` (slot `p`) — and finally **exactly one** `3`: `{3,1,-1,SLOT_M}`, `{0,2,-1,SLOT_N}`, `{1,1,-1,SLOT_K}`, `{2,1,-1,SLOT_P}`, `{3,1,1,-1}`
 - Importance is `p > k > n > m` → slot order `{ SLOT_P, SLOT_K, SLOT_N, SLOT_M }`
 
-In practice: `--start cfg --m 1 --n 2 --k 1 --p 1` recognises the input configuration `0^inf A> 3^1 0^2 1^1 2^1 3 0` at step 0; starting from a blank tape it did not match under `--cap 3000 --budget 3e6` (19 nodes, ended naturally), nor under `--cap 200000 --budget 3e9` (still no match after 261 399 343 steps), nor with `--states 13`, nor with `--symbols 5`.
+In practice: `--start cfg --m 1 --n 2 --k 1 --p 1` recognises the input configuration `0^inf A|C|G> 3^1 0^2 1^1 2^1 3 0^inf` at step 0; starting from a blank tape it did not match under `--cap 3000 --budget 3e6` (19 nodes, ended naturally), nor under `--cap 200000 --budget 3e9` (still no match after 261 399 343 steps), nor with `--states 13`, nor with `--symbols 5`.
 
 ### `fwpw_5` — `KIND_BCFG` with two fixed right-hand segments
 
@@ -476,50 +467,41 @@ Landmarks `0^inf 3^(2m+1) 2^k B> 1^n 2^p 0` (`fw1_4`), `0^inf 3^(2m+1) 2^k B> 1^
 - `fw2_5`'s right side is the counter `2^p` and the counter `4^q` (`q >= 1`): `{2,1,-1,SLOT_P}`, `{4,1,-1,SLOT_Q}`, with `termBlank` true (the trailing blank cell is handled by the fallback)
 - Importance: `fw1_4` is `p > k > n > m`, `fw2_4` and `fw2_5` are `q > p > k > n > m`
 
-In practice: neither `fw1_4` nor `fw2_4` reached the landmark from a blank tape under the default budget (`fw1_4` reached only 1 node, `fw2_4` only 54 nodes, both ending naturally), and `fw1_4` still did not reach it under `--cap 200000 --budget 3e9`; with `--start cfg` both recognise the input configuration `0^inf 3^(1) 2^16 B> 1^3 2` at step 0. `fw2_5` finds the landmark already under the default budget, with the maximum configuration `0^inf 3^(1) 2^1 B> 1^3 2^2 4^3 0^inf`; `--start cfg` likewise recognises the input configuration at step 0.
+In practice: neither `fw1_4` nor `fw2_4` reached the landmark from a blank tape under the default budget (`fw1_4` reached only 1 node, `fw2_4` only 54 nodes, both ending naturally), and `fw1_4` still did not reach it under `--cap 200000 --budget 3e9`; with `--start cfg --k 1 --n 3 --m 1 --p 1` both recognise the input configuration `0^inf 3^(3) 2^1 B> 1^3 2` at step 0. `fw2_5` finds the landmark already under the default budget, with the maximum configuration `0^inf 3^(1) 2^1 B> 1^3 2^2 4^3 0^inf`; `--start cfg --k 1 --n 3 --m 1 --p 1 --q 1` recognises the input configuration `0^inf 3^(3) 2^1 B> 1^3 2 4` at step 0.
 
-### `fw1fw_4` / `fwm2fw_5` — the `f_(ω+1)+f_ω` and `f_(ω*2)+f_ω` machines
+### `fw1fw_4` — the `f_(ω+1)+f_ω` machine
 
-Landmark `0^inf 3^(2m+1) 2^k A> 1^n 0^inf` for both:
+Landmark `0^inf 3^(2m+1) 2^k A> 1^n 0^inf`:
 
 - The head state is fixed to `A`; the left-hand structure is the same as `fw_4`'s, and the right side is **exactly one blank cell** (a sentinel): `right[]` is empty and the trailing blank is covered by `termBlank`
-- `fw1fw_4`'s cfg reads `BCFG(A) BLANK`; `fwm2fw_5`'s reads the same, but it is a 6-state / 5-symbol core of the `f_(ω*2)+f_ω` family
+- The cfg reads `BCFG(A) BLANK`; the core has 5 states / 4 symbols
 - Importance is `k > n > m` → slot order `{ SLOT_K, SLOT_N, SLOT_M }`
-- For `fw1fw_4` the txt notes: the machine itself reaches the `B(5, 1, 0) 0^inf` configuration, so verification **starts in state `A`**; searching based on it requires more states and the start state set to `F`
+- The txt notes: the machine itself reaches the `B(5, 1, 0) 0^inf` configuration, so verification **starts in state `A`**; searching based on it requires more states and the start state set to `F`
 
-In practice: under the default budget `--cap 3000 --budget 3e6` `fw1fw_4` immediately finds `0^inf 3^(1) 2^5 A> 1^1 0^inf`; `fwm2fw_5` finds `0^inf 3^(1) 2^3 A> 1^3 0^inf` (steps=2 232 425 / nodes=18, the search ended naturally), and `--start cfg` recognises its input configuration at step 0.
+In practice: under the default budget `--cap 3000 --budget 3e6` `fw1fw_4` immediately finds `0^inf 3^(1) 2^5 A> 1^1 0^inf` (3000 steps / 0 nodes — the search hit `--cap` on the first branch).
 
 ### `fwm2_5` — the `f_(ω*2)` core whose head is in state `D`
 
-Landmark `0^inf 3^(2m+1) 2^k D> 1^n 0`:
+Landmark `0^inf 3^(2m+1) 2^k D> 1^n 4 3^p 4 0`:
 
-- The head state is fixed to `D` — a third head state next to `A` (`fw_4`'s `B(k, n, m) …`) and `B` (`fw1_4` / `fw2_4` / `fw2_5`'s `B'(k, n, m) …`)
-- The txt's cfg reads `BCFG(D) BLANK`: there is **no** right-hand segment at all — `right[]` is empty and the trailing blank is covered by `termBlank`
-- Importance is `k > n > m` → slot order `{ SLOT_K, SLOT_N, SLOT_M }`
-- The core has 6 states / 5 symbols; it replaces the previous 8-state `fwm2_5` (head in `A`, landmark `0^inf 3^(2m+1) 2^k A> 1^n 2`)
+- The head state is fixed to `D` — a head state next to `A` (`fw_4`'s `B(k, n, m) …`) and `B` (`fw1_4` / `fw2_4` / `fw2_5`'s `B'(k, n, m) …`)
+- The txt's cfg reads `BCFG(D) 4^1 3^p 4^1 BLANK`: the right side is a **fixed** single `4`, the counter `3^p` (slot `p`) and another **fixed** single `4`; `termBlank` is true, so the whole right side after the last `4` must be blank
+- Importance is `p > k > n > m` → slot order `{ SLOT_P, SLOT_K, SLOT_N, SLOT_M }`
+- The core has 5 states / 5 symbols (from the ctpoyo BB(5,5) champion); it replaces the previous 6-state `fwm2_5`, whose cfg was `BCFG(D) BLANK` (no right-hand segment)
+- ⚠️ The txt's comment line above the block still reads `importance: k > n > m`, but the `slot` line (`p k n m`) is the authoritative one — the program prints `p > k > n > m`
 
-In practice: the blank-tape search finds `0^inf 3^(1) 2^10 D> 1^2 0^inf` under the default budget (steps=16 777 216 / nodes=160 — the budget ran out, so the result may still be too small); `--start cfg` recognises the input configuration `0^inf 3^(1) 2^16 D> 1^3 0^inf` at step 0.
+In practice: the blank-tape search finds `0^inf 3^(1) 2^1 D> 1^2 4 3^6 4 0` under the default budget (steps=16 777 216 / nodes=141 — the budget ran out, so the result may still be too small); `--start cfg --k 1 --n 3 --p 1` recognises the input configuration `0^inf 3^(1) 2^1 D> 1^3 4 3 4` at step 0.
 
-### `fw2_7` / `fw4_8` / `fwm2_7` / `fwm21_7` / `fwm21_7i` / `fwp21_7` / `fwp22_7` — the newer `KIND_BCFG` variants
+### `fw2_7` — the `f_(ω+2)` core with the two extra counters
 
-All of them keep the standard left-hand structure `0^inf 3^(2m+1) 2^k` and put the head on the first cell of the `1^n` run; they differ only in the right-hand segments:
+Landmark `0^inf 3^(2m+1) 2^k A> 1^n 4 5^p 6^q 0`:
 
-| Core | cfg | Right-hand segments | Importance |
-|---|---|---|---|
-| `fw2_7` | `BCFG(A) 4^1 5^p 6^q BLANK` | a fixed `4`, the counter `5^p`, the counter `6^q`, then the whole right side must be blank | `q > p > k > n > m` |
-| `fw4_8` | `BCFG(A) 4^p 5^q 6^r 7^s BLANK` | four counters; the fourth is the `s` slot (there is **no `--s` CLI option**, so `--start cfg` always uses `s = 1`) | `s > r > q > p > k > n > m` |
-| `fwm2_7` | `BCFG(A) 2^1` | a single trailing `2` ("≥1 cell" by the **last-segment rule**, `termBlank` false) | `k > n > m` |
-| `fwm21_7` | `BCFG(B) 2^p BLANK` | the counter `2^p`, then blank; the head is in `B`, not `A` | `p > k > n > m` |
-| `fwm21_7i` | `5^1 BCFG(A) 2^p 5^1 BLANK` | **one** `5` left of the `3` run, the counter `2^p`, a fixed `5`, then blank | `p > k > n > m` |
-| `fwp21_7` | `5^r BCFG(A) 2^p 5^1 BLANK` | a **run** of `5`s on the left (slot `r5`), the counter `2^p`, a fixed `5`, then blank | `p > r5 > k > n > m` |
-| `fwp22_7` | `5^r BCFG(A) 2^p 5^q 6^1` | the left `5^r` run, the counters `2^p` and `5^q`, and a trailing `6` ("≥1 cell", `termBlank` false) | `q > p > r5 > k > n > m` |
+- It keeps the standard left-hand structure `0^inf 3^(2m+1) 2^k` and puts the head on the first cell of the `1^n` run
+- The cfg reads `BCFG(A) 4^1 5^p 6^q BLANK`: a **fixed** single `4`, the counter `5^p`, the counter `6^q`, then the whole right side must be blank (`termBlank`)
+- Importance is `q > p > k > n > m` → slot order `{ SLOT_Q, SLOT_P, SLOT_K, SLOT_N, SLOT_M }`
+- The core has 3 states / 7 symbols
 
-The left-hand `5` marker has two spellings: `5^1` means **exactly one** `5` on the left (`L5_ONE`), `5^r` means a **run** of `5`s counted into slot `r5` (`L5_MANY`) — the same distinction as between `fwm2_6` / `fwm21_6` and `fwp2_6` / `fwp21_6`.
-
-> `fwm21_7` was replaced by the 5-state `B`-head core `BCFG(B) 2^p BLANK`; the previous 6-state `A`-head core (`5^1 BCFG(A) 2^p 5^1 BLANK`) is kept in the list under the name `fwm21_7i` (the `i` suffix marks the older variant).
-
-In practice: `fw4_8` (maximum `0^inf 3^(1) 2^1 A> 1^2 4^4 5^3 6^3 7^4 0^inf`), `fwm2_7` (maximum `0^inf 3^(1) 2^3 A> 1^1 2`) and `fwm21_7` (maximum `0^inf 3^(1) 2^4 B> 1^1 2^2 0^inf`) reach their landmark under the default budget; the other four do not. All seven recognise their input configuration at step 0 with `--start cfg`:
-`fw2_7` → `0^inf 3^(1) 2^16 A> 1^3 4 5 6`, `fw4_8` → `0^inf 3^(1) 2^16 A> 1^3 4 5 6 7`, `fwm2_7` → `0^inf 3^(1) 2^16 A> 1^3 2`, `fwm21_7i` → `0^inf 5 3^(1) 2^16 A> 1^3 2 5`, `fwp21_7` → `0^inf 5^1 3^(1) 2^16 A> 1^3 2 5`, `fwp22_7` → `0^inf 5^1 3^(1) 2^16 A> 1^3 2 5 6`.
+In practice: the blank-tape search reaches only 1 node and ends naturally, so no landmark is found; `--start cfg --p 1 --q 1` recognises the input configuration `0^inf 3^(1) 2^16 A> 1^3 4 5 6` at step 0.
 
 ### How trailing blanks are written (`termBlank`)
 
@@ -530,15 +512,11 @@ The txt has two spellings for a trailing blank:
 
 The template printed by `--cores` always shows the trailing blank as `0` (`0^inf` when `termBlank` is true). This differs from the literal spelling in the txt but does not affect matching: one extra blank cell still satisfies the "the last cell is blank" check.
 
-### `fwp2_6` / `fwp2_7` / `fwp21_6` / `fwp21_7` / `fwp22_7` — the left-hand `5^r` segment
+### The left-hand `5^r` segment (slot `r5`)
 
-The landmark has a `5^r` segment on the left. That `r` corresponds to slot `r5` (`SLOT_R5`), which is a **different slot** from the `r` of the right-hand `1^r` segment (`SLOT_R`) in cores such as `fw3_5`. In `bbcores_new.txt` both are written as `r` and are disambiguated by context.
+The core list can express a run of `5`s on the **left** of the `3` run with a `5^r` prefix on the `cfg` line (e.g. `5^r BCFG(A) 2^1`). That `r` corresponds to slot `r5` (`SLOT_R5`), which is a **different slot** from the `r` of a right-hand counter segment (`SLOT_R`, e.g. `fwp22_5`'s `4^r`). In `bbcores_new.txt` both are written as `r` and are disambiguated by context: the parser maps `r` to `r5` only when the cfg carries a `5^r` prefix.
 
-`fwp2_6` (`BCFG(A) 2^1`) and `fwp21_6` (`BCFG(A) 2^p 5^1`) are the two older members of this group; `fwp21_7` (`BCFG(A) 2^p 5^1 BLANK`) and `fwp22_7` (`BCFG(A) 2^p 5^q 6^1`) are the newer ones — see the table in "the newer `KIND_BCFG` variants" above. Note that the `5^r` on the left is a **run** (`L5_MANY`, slot `r5`), while `5^1` on the left of `fwm21_7i` means exactly one `5` (`L5_ONE`).
-
-`fwp2_7` is a 6-state / 7-symbol core with the **same** cfg and slot lines as `fwp2_6` (`5^r BCFG(A) 2^1`, `r>=1 k n m`); only the transition table differs (32 non-halt transitions against `fwp2_6`'s 31). Its landmark is therefore `0^inf 5^r 3^(2m+1) 2^k A> 1^n 2` with the importance order `r5 > k > n > m`.
-
-In practice: `fwp2_7` reaches its landmark under the default budget (maximum `0^inf 5^5 3^(1) 2^2 A> 1^2 2`, 148 nodes); `--start cfg --r 1 --k 1 --n 1 --m 0` recognises the input configuration `0^inf 5^1 3^(1) 2^1 A> 1^1 2` at step 0.
+> No core in the current list uses the left-hand `5^r` form any more, so the `r5` slot is currently unused; `fwp22_5` is the only core that uses the `r` slot (`SLOT_R`). The `s` slot (`SLOT_S`) is likewise unused at present.
 
 ### `fwp2_3` / `fwp21_3` — the `KIND_ONES` cores whose head is in state `P`
 
@@ -622,7 +600,7 @@ In practice: neither reaches the landmark from a blank tape under the default bu
 
 Landmarks `0^inf 3^(2m+1) 2^k I> 1^n 2 0 2^p 0` (`fwpw1_4`) and `0^inf 3^(2m+1) 2^k I> 1^n 2 1 0` (`fwpw1fwpw_4`):
 
-- The head state is fixed to `I` — a head state next to `A` (`fw_4` family), `B` (`fw1_4` family), `D` (`fwm2_5`) and `P` (`fwp2_3`)
+- The head state is fixed to `I` — a head state next to `A` (`fw_4` family), `B` (`fw1_4` family), `D` (`fwm2_5` / `fwp2_5` / `fwp2fw_5` / `fwp21_5` / `fwp22_5`) and `P` (`fwp2_3`)
 - `fwpw1_4`'s cfg is `BCFG(I) 2^1 0^1 2^p BLANK`: a fixed `2`, a fixed blank cell, the counter `2^p`, then blank; importance `p > k > n > m`
 - `fwpw1fwpw_4`'s cfg is `BCFG(I) 2^1 1^1 BLANK`: a fixed `2`, a fixed `1`, then blank; importance `k > n > m`
 - Both are 21-state / 4-symbol cores
@@ -652,18 +630,6 @@ Landmark `0^inf 3^(2m+1) 2^k A|I> 1^n 4 2^p 5`:
 - `fwpw_7` and `fwpw_8` share the same cfg and differ only in their transition tables
 
 In practice: `fwpw_7` (maximum `0^inf 3^(5) 2^1 A> 1^1 4 2`) and `fwpw_8` (maximum `0^inf 3^(13) 2^2 A> 1^2 4 2`) reach their landmark under the default budget; `fwpw_4` halts after 1 step (its 21-state core has no construction phase of its own from a blank tape).
-
-### `fwm21_8` / `dfwm21_8` — the `f_(ω*2+1)` cores with a `7^p` counter
-
-| Core | cfg | Landmark | Importance |
-|---|---|---|---|
-| `fwm21_8` | `BCFG(A) 7^p 4^1` | `0^inf 3^(2m+1) 2^k A> 1^n 7^p 4` | `p > k > n > m` |
-| `dfwm21_8` | `BCFG(A) 7^p BLANK` | `0^inf 3^(2m+1) 2^k A> 1^n 7^p 0` | `p > k > n > m` |
-
-- The right side is a `7^p` counter (the fourth counter of the family), optionally followed by a fixed `4`; `dfwm21_8` is the double-`f_(ω*2+1)` variant and its right side is blank after the counter
-- Both are 5-state / 8-symbol cores
-
-In practice: both reach their landmark under the default budget (`fwm21_8` → `0^inf 3^(1) 2^6 A> 1^2 7^1 4`, `dfwm21_8` → `0^inf 3^(1) 2^9 A> 1^2 7^7 0^inf`).
 
 ### `fwpw2_6` — the `f_(ω^ω+2)` core
 
