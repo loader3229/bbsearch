@@ -556,6 +556,7 @@ cfg 1^n N> 1^1 6^1 2^1 BLANK
 slot n
 core 0LH1RA0LQ3LE---5RA---_---1RB1RT3LC---------_0LD4RC2RC3RC3RC---3RC_------0LA0LD1RZ------_------2LF4RG1LL------_------2LF4RR---------_1LP1RG2RG3RG---5RG---_---0LP2LH3LH4RB5LH---_2LJ---2RI3RI4RI---6RI_3RN2RN2LJ3LJ4LJ---6LJ_3LJ---2RK3RK4RK------_1RB1LL2LL3LL1LN------_4LJ1RM2RM3RM0RM---0RO_1RB4RM1RI0RK4LL---6LL_6RI---2RO------------_---1LP2LP3LP3LE5LP---_------5LQ5LE---------_0LU1RA2RR3RR---5RA0RR_------1RT3RR------0RR_0LV---2RT3RT---6LU6RT_0LU2RS2LU3LU4LL---6LU_---2LV2LV3LV3LE---5LV
 
+
 # Mira-Cult PA Beeper Cores
 * from https://github.com/Mira-Cult/math/tree/main/turing-machines/pa-independent-beepers/extensions
 name mira_pabeeper36_bb11x5_core
@@ -574,3 +575,16 @@ slot n>=1
 core ------------4RF3RA_1RZ5RA4RB5RB1RB2RA_1RB---------4LE1LD_4RF5RF2RB5RF2LD3LD_0RF4RF4RF3LE2LE3LE_0LC5LC4RF5RF4LC5RF
 
 
+# maxilism cores
+* 2 cores based on https://github.com/maxilism/busy-beaver-research/tree/main/support/verification/bbi/sparse-f28-30-34-milestones
+* This will calculate a number more than f_(ε0+1)(n-2)
+name maxilism_forest_fe01
+cfg 1^m G> 1^n BLANK
+slot n m
+core ------4LA3RB2LA_2LB---3RC---0RF_3LD---4RC2LA2RC_------3LD0LH0LE_0RB1RB3LE3RF3RF_2RG---4RF4LH2RF_0LH0RG---2LA---_2RB1RZ4LH2LE2LH 
+
+* This will calculate a number more than f_(ε0+2)(m-2)
+name maxilism_forest_fe02
+cfg 1^m J> 0^n 3^k BLANK
+slot m k n
+core ------4LA3RB2LA_2LB---3RC---0RF_3LD---4RC2LA2RC_1RZ0RJ3LD0LH0LE_0RB1RB3LE3RF3RF_2RG---4RF4LH2RF_0LH------2LA---_2RB0LD4LH2LE2LH_0RH------0RI---_0RJ------0RI--- 
