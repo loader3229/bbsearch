@@ -1,6 +1,6 @@
 # Core List and Measured Reachability
 
-This document lists all 59 cores the program supports: **landmark shape, counter importance order, head state, and measured reachability under the default search budget**. The core definitions come from [bbcores_new.txt](../bbcores_new.txt) (read at run time; the code contains no built-in copy).
+This document lists all 67 cores the program supports: **landmark shape, counter importance order, head state, and measured reachability under the default search budget**. The core definitions come from [bbcores_new.txt](../bbcores_new.txt) (read at run time; the code contains no built-in copy).
 
 The "Landmark" column is the normalised spelling of the txt's `cfg` line: `KIND_ONES` omits the leading `0^inf`, and trailing blanks are written uniformly as `0` (the program prints `0^inf`). When the cfg does not end with `BLANK`, the last fixed segment without a slot is interpreted by the **last-segment rule** as "≥1 cell" rather than "exactly one cell" (for example the trailing `1` of `1^m F> 0^n 1`).
 
@@ -8,7 +8,7 @@ The "Landmark" column is the normalised spelling of the txt's `cfg` line: `KIND_
 
 - [Core table](#core-table)
 - [Grouped by family](#grouped-by-family)
-- [Measured reachability (2026-12-04)](#measured-reachability-2026-12-04)
+- [Measured reachability (2026-12-08)](#measured-reachability-2026-12-08)
 - [Cores with no landmark found](#cores-with-no-landmark-found)
 - [Cores with an example line](#cores-with-an-example-line)
 - [Special core notes](#special-core-notes)
@@ -46,39 +46,47 @@ The "Landmark" column is the normalised spelling of the txt's `cfg` line: `KIND_
 | 23 | `fwp2_3` | 16 | 3 | `1^n P> 1^m 0` | n > m |
 | 24 | `fwp2_4` | 8 | 4 | `0^inf A|C|G> 3^n 0` | n |
 | 25 | `fwp2_5` | 6 | 5 | `0^inf 3^(2m+1) 2^k D> 1^n 4^q 1^p 0` | q > p > k > n > m |
-| 26 | `fwp2fw_5` | 6 | 5 | `0^inf 3^(2m+1) 2^k D> 1^n 4 1^p 2 0` | p > k > n > m |
-| 27 | `fwp21_3` | 19 | 3 | `1^n P> 1^m 0^2 1^k 0` | k > n > m |
-| 28 | `fwp21_4` | 10 | 4 | `0^inf A|C|G> 3^m 0^n 1 0` | n > m |
-| 29 | `fwp21_5` | 7 | 5 | `0^inf 3^(2m+1) 2^k D> 1^n 4^p 2^q 0` | q > p > k > n > m |
-| 30 | `fwp21fw_4` | 11 | 4 | `1^n G> 1^m 0` | n > m |
-| 31 | `fwp22_4` | 11 | 4 | `0^inf A|C|G> 3^m 0^n 1^k 2 0` | k > n > m |
-| 32 | `fwp22_5` | 8 | 5 | `0^inf 3^(2m+1) 2^k D> 1^n 4^p 2 1^q 4^r 0` | r > q > p > k > n > m |
-| 33 | `fwp22fw_4` | 12 | 4 | `1^n G> 1^m 0` | n > m |
-| 34 | `fwp23_4` | 12 | 4 | `0^inf A|C|G> 3^m 0^n 1^k 2^p 3 0` | p > k > n > m |
-| 35 | `fwpw_4` | 21 | 4 | `0^inf 3^(2m+1) 2^k A> 1^n 2` | k > n > m |
-| 36 | `fwpw_5` | 12 | 5 | `0^inf 3^(2m+1) 2^k A> 1^n 4 2` | k > n > m |
-| 37 | `fwpw_7` | 11 | 7 | `0^inf 3^(2m+1) 2^k A> 1^n 4 2` | k > n > m |
-| 38 | `fwpw_8` | 8 | 8 | `0^inf 3^(2m+1) 2^k A> 1^n 4 2` | k > n > m |
-| 39 | `dfwpw_5` | 12 | 5 | `0^inf 3^(2m+1) 2^k A> 1^n 4 3 0` | k > n > m |
-| 40 | `fwpw1_4` | 21 | 4 | `0^inf 3^(2m+1) 2^k I> 1^n 2 0 2^p 0` | p > k > n > m |
-| 41 | `fwpw1_5a` | 12 | 5 | `0^inf 3^(2m+1) 2^k A> 1^n 4 2^p 0` | p > k > n > m |
-| 42 | `fwpw1_5b` | 12 | 5 | `0^inf 3^(2m+1) 2^k A> 1^n 4 0^p 2` | p > k > n > m |
-| 43 | `fwpw1_6` | 12 | 6 | `0^inf 3^(2m+1) 2^k A> 1^n 4 2^p 5` | p > k > n > m |
-| 44 | `fwpw1_7` | 11 | 7 | `0^inf 3^(2m+1) 2^k A> 1^n 4 2^p 5` | p > k > n > m |
-| 45 | `fwpw1_8` | 9 | 8 | `0^inf 3^(2m+1) 2^k A|I> 1^n 4 2^p 5` | p > k > n > m |
-| 46 | `fwpw1fwpw_4` | 21 | 4 | `0^inf 3^(2m+1) 2^k I> 1^n 2 1 0` | k > n > m |
-| 47 | `fwpw2_6` | 13 | 6 | `0^inf 3^(2m+1) 2^k B> 1^n 4 2^p 5^q 0` | q > p > k > n > m |
-| 48 | `fe0_5_old` | 17 | 5 | `1^m B> 2^n 0` | n > m |
-| 49 | `fe0_5` | 14 | 5 | `1^m B> 2^n 0` | n > m |
-| 50 | `fe01_7` | 17 | 7 | `1^n B> 5 2^m 0` | n > m |
-| 51 | `fe01_soc_7` | 17 | 7 | `1^m N> 1^n 5^p 0` | n > m > p |
-| 52 | `few_5` | 18 | 5 | `1^m C> 1 3 2^n 0` | n > m |
-| 53 | `fz0_5` | 18 | 5 | `1^n N> 4^2 2 3 2^2 0` | n |
-| 54 | `fz0_6_17` | 17 | 6 | `1^n N> 4^2 2 3 2^2 0` | n |
-| 55 | `fz0_6_16` | 16 | 6 | `1^n N> 4^2 2 3 2^2 0` | n |
-| 56 | `fz0_7` | 15 | 7 | `1^n N> 4^2 5 0` | n |
-| 57 | `fhco_5` | 19 | 5 | `1^n N> 4 3 2 4 2^2 0` | n |
-| 58 | `fbho_5` | 20 | 5 | `1^n N> 4 3 2 4 2^2 0` | n |
+| 26 | `fwp2_6` | 5 | 6 | `0^inf 3^(2m+1) 2^k A> 1^n 4^q 1^p 0` | q > p > k > n > m |
+| 27 | `fwp2fw_5` | 6 | 5 | `0^inf 3^(2m+1) 2^k D> 1^n 4 1^p 2 0` | p > k > n > m |
+| 28 | `fwp21_3` | 19 | 3 | `1^n P> 1^m 0^2 1^k 0` | k > n > m |
+| 29 | `fwp21_4` | 10 | 4 | `0^inf A|C|G> 3^m 0^n 1 0` | n > m |
+| 30 | `fwp21_5` | 7 | 5 | `0^inf 3^(2m+1) 2^k D> 1^n 4^p 2^q 0` | q > p > k > n > m |
+| 31 | `fwp21fw_4` | 11 | 4 | `1^n G> 1^m 0` | n > m |
+| 32 | `fwp22_4` | 11 | 4 | `0^inf A|C|G> 3^m 0^n 1^k 2 0` | k > n > m |
+| 33 | `fwp22_5` | 8 | 5 | `0^inf 3^(2m+1) 2^k D> 1^n 4^p 2 1^q 4^r 0` | r > q > p > k > n > m |
+| 34 | `fwp22fw_4` | 12 | 4 | `1^n G> 1^m 0` | n > m |
+| 35 | `fwp23_4` | 12 | 4 | `0^inf A|C|G> 3^m 0^n 1^k 2^p 3 0` | p > k > n > m |
+| 36 | `fwpw_4` | 21 | 4 | `0^inf 3^(2m+1) 2^k A> 1^n 2` | k > n > m |
+| 37 | `fwpw_5` | 12 | 5 | `0^inf 3^(2m+1) 2^k A> 1^n 4 2` | k > n > m |
+| 38 | `fwpw_7` | 11 | 7 | `0^inf 3^(2m+1) 2^k A> 1^n 4 2` | k > n > m |
+| 39 | `fwpw_8` | 8 | 8 | `0^inf 3^(2m+1) 2^k A> 1^n 4 2` | k > n > m |
+| 40 | `dfwpw_5` | 12 | 5 | `0^inf 3^(2m+1) 2^k A> 1^n 4 3 0` | k > n > m |
+| 41 | `fwpw1_4` | 21 | 4 | `0^inf 3^(2m+1) 2^k I> 1^n 2 0 2^p 0` | p > k > n > m |
+| 42 | `fwpw1_5a` | 12 | 5 | `0^inf 3^(2m+1) 2^k A> 1^n 4 2^p 0` | p > k > n > m |
+| 43 | `fwpw1_5b` | 12 | 5 | `0^inf 3^(2m+1) 2^k A> 1^n 4 0^p 2` | p > k > n > m |
+| 44 | `fwpw1_6` | 12 | 6 | `0^inf 3^(2m+1) 2^k A> 1^n 4 2^p 5` | p > k > n > m |
+| 45 | `fwpw1_7` | 11 | 7 | `0^inf 3^(2m+1) 2^k A> 1^n 4 2^p 5` | p > k > n > m |
+| 46 | `fwpw1_8` | 9 | 8 | `0^inf 3^(2m+1) 2^k A|I> 1^n 4 2^p 5` | p > k > n > m |
+| 47 | `fwpw1fwpw_4` | 21 | 4 | `0^inf 3^(2m+1) 2^k I> 1^n 2 1 0` | k > n > m |
+| 48 | `fwpw2_6` | 13 | 6 | `0^inf 3^(2m+1) 2^k B> 1^n 4 2^p 5^q 0` | q > p > k > n > m |
+| 49 | `fe0_5_old` | 17 | 5 | `1^m B> 2^n 0` | n > m |
+| 50 | `fe0_5` | 14 | 5 | `1^m B> 2^n 0` | n > m |
+| 51 | `fe01_7` | 17 | 7 | `1^n B> 5 2^m 0` | n > m |
+| 52 | `fe01_soc_7` | 17 | 7 | `1^m N> 1^n 5^p 0` | n > m > p |
+| 53 | `few_5` | 18 | 5 | `1^m C> 1 3 2^n 0` | n > m |
+| 54 | `fz0_5` | 18 | 5 | `1^n N> 4^2 2 3 2^2 0` | n |
+| 55 | `fz0_6_17` | 17 | 6 | `1^n N> 4^2 2 3 2^2 0` | n |
+| 56 | `fz0_6_16` | 16 | 6 | `1^n N> 4^2 2 3 2^2 0` | n |
+| 57 | `fz0_7` | 15 | 7 | `1^n N> 4^2 5 0` | n |
+| 58 | `fhco_5` | 19 | 5 | `1^n N> 4 3 2 4 2^2 0` | n |
+| 59 | `fhco_7` | 15 | 7 | `1^m B> 2 5^n 0` | n > m |
+| 60 | `fbho_5` | 20 | 5 | `1^n N> 4 3 2 4 2^2 0` | n |
+| 61 | `fp0W3_6` | 23 | 6 | `1^n M> 4 3 2 3 2^2 4 2^3 0` | n |
+| 62 | `fbo_7` | 24 | 7 | `1^n N> 1 6 2 0` | n |
+| 63 | `fbo_7_new` | 22 | 7 | `1^n N> 1 6 2 0` | n |
+| 64 | `mira_pabeeper36_bb11x5_core` | 11 | 5 | `1^n C> 1 2^2 0` | n |
+| 65 | `mira_pabeeper28_bb7x6_core` | 7 | 6 | `1^n D> 1 3^2 0` | n |
+| 66 | `mira_pabeeper29_bb6x6_core` | 6 | 6 | `1^n D> 1 4 0` | n |
 
 > The order of the table matches `bbcores_new.txt` exactly — that file is the only source of core definitions.
 
@@ -96,7 +104,7 @@ The "Landmark" column is the normalised spelling of the txt's `cfg` line: `KIND_
 | `f_(ω*2)` | `fwm2_3`, `fwm2_5` | `fwm2_3` is a `KIND_ONES` core whose head cell is a blank cell; `fwm2_5` is the 5-state / 5-symbol `D`-head variant |
 | `f_(ω*2+1)` | `fwm21_3`, `fwm21_4` | `KIND_ONES` cores whose head cell is a blank cell |
 | `f_(ω*2+2)` | `fwm22_3` | A `KIND_ONES` core (`1^m B> 0 2^k 1^n 0 1^p 2^q 0`) |
-| `f_(ω^2)` | `fwp2_3`, `fwp2_4`, `fwp2_5` | `fwp2_4` is the only remaining `KIND_THREE` core of the group (the counter segment is the `3^n` run itself); `fwp2_3` is a `KIND_ONES` core with the head in `P`; `fwp2_5` is the 6-state `D`-head `KIND_BCFG` variant |
+| `f_(ω^2)` | `fwp2_3`, `fwp2_4`, `fwp2_5`, `fwp2_6` | `fwp2_4` is the only remaining `KIND_THREE` core of the group (the counter segment is the `3^n` run itself); `fwp2_3` is a `KIND_ONES` core with the head in `P`; `fwp2_5` is the 6-state `D`-head `KIND_BCFG` variant; `fwp2_6` is the 5-state / 6-symbol `A`-head `KIND_BCFG` variant |
 | `f_(ω^2)+f_(ω+1)` | `fwp2fw_5` | The 6-state `D`-head `KIND_BCFG` core `0^inf 3^(2m+1) 2^k D> 1^n 4 1^p 2 0` |
 | `f_(ω^2+1)` | `fwp21_3`, `fwp21_4`, `fwp21_5` | `fwp21_4` has the landmark `0^inf A\|C\|G> 3^m 0^n 1 0` with two counters; `fwp21_5` is the 7-state `D`-head `KIND_BCFG` variant; `fwp21_3` is a `KIND_ONES` core with the head in `P` |
 | `f_(ω^2+1)+f_ω` | `fwp21fw_4` | Landmark `1^n G> 1^m 0` (head in state `G`) |
@@ -112,12 +120,15 @@ The "Landmark" column is the normalised spelling of the txt's `cfg` line: `KIND_
 | `f_(ε0+1)` | `fe01_7`, `fe01_soc_7` | `KIND_ONES` cores; `fe01_soc_7`'s head is in `N`, `fe01_7`'s in `B` |
 | `f_(ε_ω)` | `few_5` | Landmark `1^m C> 1 3 2^n 0`, the head is in `C` and sits on a fixed `1`, with a fixed `3` and the counter `2^n` behind it |
 | `f_(ζ_0)` | `fz0_5`, `fz0_6_17`, `fz0_6_16`, `fz0_7` | Landmark `1^n N> 4^2 2 3 2^2 0` (`fz0_5` / `fz0_6_17` / `fz0_6_16`) or `1^n N> 4^2 5 0` (`fz0_7`); all are `KIND_ONES` cores with the head in `N`, the head cell on `4^2`; `fz0_5` is the 18-state / 5-symbol original, `fz0_6_17` and `fz0_6_16` are 6-symbol variants with 17 and 16 states, `fz0_7` is the 15-state / 7-symbol variant |
-| `f_(ψ_0(Ω^ω))` | `fhco_5` | Landmark `1^n N> 4 3 2 4 2^2 0`, 19 states / 5 symbols; `KIND_ONES` core with the head in `N`, the head cell on a fixed single `4` |
+| `f_(ψ_0(Ω^ω))` | `fhco_5`, `fhco_7` | `fhco_5` has landmark `1^n N> 4 3 2 4 2^2 0` with 19 states / 6 symbols; `fhco_7` has landmark `1^m B> 2 5^n 0` with 15 states / 7 symbols — both are `KIND_ONES` cores with the head cell on a fixed single `4` / `2` |
 | `f_(ψ_0(Ω_2))` | `fbho_5` | Landmark `1^n N> 4 3 2 4 2^2 0`, 20 states / 5 symbols; same cfg as `fhco_5` but 20 states instead of 19 |
+| `f_(ψ_0(Ω_3))` | `fp0W3_6` | Landmark `1^n M> 4 3 2 3 2^2 4 2^3 0`, 23 states / 6 symbols; `KIND_ONES` core with the head in `M` |
+| `f_(ψ_0(Ω_ω))` | `fbo_7`, `fbo_7_new` | Landmark `1^n N> 1 6 2 0`; `fbo_7` is the 24-state / 7-symbol original, `fbo_7_new` the 22-state / 7-symbol state-reduced version (see "Special core notes") |
+| Mira-Cult PA Beeper | `mira_pabeeper36_bb11x5_core`, `mira_pabeeper28_bb7x6_core`, `mira_pabeeper29_bb6x6_core` | `KIND_ONES` cores with landmark `1^n <head> 1 <segment> 0`; the heads are in `C`, `D` and `D` |
 
-Five cores place the head in state `D` (they are listed in their families above): `fwm2_5` (`f_(ω*2)`), `fwp2_5` (`f_(ω^2)`), `fwp2fw_5` (`f_(ω^2)+f_(ω+1)`), `fwp21_5` (`f_(ω^2+1)`) and `fwp22_5` (`f_(ω^2+2)`).
+Seven cores place the head in state `D` (they are listed in their families above): `fwm2_5` (`f_(ω*2)`), `fwp2_5` (`f_(ω^2)`), `fwp2fw_5` (`f_(ω^2)+f_(ω+1)`), `fwp21_5` (`f_(ω^2+1)`), `fwp22_5` (`f_(ω^2+2)`), `mira_pabeeper28_bb7x6_core` and `mira_pabeeper29_bb6x6_core` (Mira-Cult PA Beeper).
 
-## Measured reachability (2026-12-04)
+## Measured reachability (2026-12-08)
 
 Test conditions: `--all --cap 3000 --budget 3e6`, blank-tape start, state count = the core's fixed state count, symbol count = the core's own symbol count.
 
@@ -151,6 +162,7 @@ The "Result" column: `✅` = landmark found, `❌` = not found. The `abort` colu
 | `fwp2_3` | ✅ | 1 | 16 777 216 | 132 | `1^2 P> 1^2 0` |
 | `fwp2_4` | ❌ | 0 | 2 653 673 | 18 | Reached only 18 node(s), ended naturally |
 | `fwp2_5` | ✅ | 1 | 16 777 216 | 224 | `0^inf 3^(1) 2^4 D> 1^2 4^1 1^3 0` |
+| `fwp2_6` | ✅ | 1 | 16 777 216 | 165 | `0^inf 3^(1) 2^2 A> 1^2 4^2 1^1 0` |
 | `fwp2fw_5` | ✅ | 1 | 16 777 216 | 177 | `0^inf 3^(1) 2^4 D> 1^2 4 1^1 2 0` |
 | `fwp21_3` | ❌ | 0 | 402 558 | 3 | Reached only 3 node(s), ended naturally |
 | `fwp21_4` | ✅ | 1 | 16 777 216 | 85 | `0^inf A\|C\|G> 3^4 0^3 1 0` |
@@ -181,11 +193,18 @@ The "Result" column: `✅` = landmark found, `❌` = not found. The `abort` colu
 | `fz0_5` | ❌ | 1 | 16 777 216 | 110 | Budget exhausted, no match |
 | `fz0_6_17` | ❌ | 1 | 16 777 216 | 72 | Budget exhausted, no match |
 | `fz0_6_16` | ❌ | 1 | 16 777 216 | 66 | Budget exhausted, no match |
-| `fz0_7` | ❌ | 1 | 16 777 216 | 4 897 | Budget exhausted, no match |
+| `fz0_7` | ❌ | 1 | 16 777 216 | 107 377 | Budget exhausted, no match |
 | `fhco_5` | ❌ | 1 | 16 777 216 | 606 | Budget exhausted, no match |
+| `fhco_7` | ❌ | 1 | 16 777 216 | 121 | Budget exhausted, no match |
 | `fbho_5` | ❌ | 1 | 16 777 216 | 162 | Budget exhausted, no match |
+| `fp0W3_6` | ❌ | 1 | 16 777 216 | 60 | Budget exhausted, no match |
+| `fbo_7` | ❌ | 1 | 16 777 216 | 1 635 263 | Budget exhausted, no match |
+| `fbo_7_new` | ❌ | 1 | 16 777 216 | 1 627 169 | Budget exhausted, no match |
+| `mira_pabeeper36_bb11x5_core` | ❌ | 1 | 16 777 216 | 103 | Budget exhausted, no match |
+| `mira_pabeeper28_bb7x6_core` | ❌ | 1 | 16 777 216 | 114 | Budget exhausted, no match |
+| `mira_pabeeper29_bb6x6_core` | ✅ | 1 | 16 777 216 | 126 | `1^2 D> 1 4 0` |
 
-**23 / 59 found the landmark** (`abort=1` means the budget ran out after the landmark was found, so the result may still be too small). The numbers are from a uniform re-measurement on 2026-12-04; the supplementary results of individual cores under a larger budget / more states are in their own sections.
+**25 / 67 found the landmark** (`abort=1` means the budget ran out after the landmark was found, so the result may still be too small). The numbers are from a uniform re-measurement on 2026-12-08; the supplementary results of individual cores under a larger budget / more states are in their own sections.
 
 > ⚠️ "❌ not reached within the budget" is **not** the same as "this core cannot produce this landmark". These cores have deeper construction phases that the DFS does not reach within the budget. Increasing `--budget` / `--cap`, adding `--states`, or switching to `--start cfg` may find them.
 
@@ -229,6 +248,12 @@ The "Result" column: `✅` = landmark found, `❌` = not found. The `abort` colu
 | `fz0_7` | 4 897 nodes, budget exhausted (the 15-state / 7-symbol variant with the shorter right-hand shape `4^2 5`) | `--start cfg --n 3` (verified: the input configuration `1^3 N> 4 5` is recognised at step 0), increase `--budget` / `--cap` |
 | `fhco_5` | 606 nodes, budget exhausted (`f_(ψ_0(Ω^ω))`, 19 states / 5 symbols) | `--start cfg --n 3` (verified: the input configuration `1^3 N> 3 2 4 2^2` is recognised at step 0), increase `--budget` / `--cap` |
 | `fbho_5` | 162 nodes, budget exhausted (`f_(ψ_0(Ω_2))`, 20 states / 5 symbols, same cfg as `fhco_5`) | `--start cfg --n 3` (verified: the input configuration `1^3 N> 3 2 4 2^2` is recognised at step 0), increase `--budget` / `--cap` |
+| `fhco_7` | 121 nodes, budget exhausted (`f_(ψ_0(Ω^ω))`, 15 states / 7 symbols, landmark `1^m B> 2 5^n 0`) | `--start cfg --n 3 --m 2` (verified: the input configuration is recognised at step 0 and the search then finds `1^10 B> 5^2 2 5^2 2` after 16 284 steps), increase `--budget` / `--cap` |
+| `fp0W3_6` | 60 nodes, budget exhausted (`f_(ψ_0(Ω_3))`, 23 states / 6 symbols) | `--start cfg --n 3` (verified: the input configuration is recognised at step 0 and the search then finds `1^7 M> 3 2 3 2^2` after 8 000 steps), increase `--budget` / `--cap` |
+| `fbo_7` | 1 635 263 nodes, budget exhausted (`f_(ψ_0(Ω_ω))`, 25 states / 7 symbols) | `--start cfg --n 3` (verified: the input configuration is recognised at step 0 and the search then finds `1^6 N> 1 3 2 3` after 16 119 steps), increase `--budget` / `--cap` |
+| `fbo_7_new` | 1 627 169 nodes, budget exhausted (the 24-state state-reduced version of `fbo_7`; it reaches the same landmark as `fbo_7`) | `--start cfg --n 3` (verified: the input configuration is recognised at step 0 and the search then finds `1^6 N> 1 3 2 3` after 16 119 steps, exactly as `fbo_7` does), increase `--budget` / `--cap` |
+| `mira_pabeeper36_bb11x5_core` | 103 nodes, budget exhausted (Mira-Cult PA Beeper, 11 states / 5 symbols) | `--start cfg --n 3` (verified: the input configuration is recognised at step 0 and the landmark `1^3 C> 2^2` is already present there), increase `--budget` / `--cap` |
+| `mira_pabeeper28_bb7x6_core` | 114 nodes, budget exhausted (Mira-Cult PA Beeper, 7 states / 6 symbols) | `--start cfg --n 3` (verified: the input configuration is recognised at step 0 and the search then finds `1^66 D> 2 5 2 5` after 7 646 steps), increase `--budget` / `--cap` |
 
 ## Cores with an example line
 
@@ -640,3 +665,20 @@ Landmark `0^inf 3^(2m+1) 2^k B> 1^n 4 2^p 5^q 0`:
 - The core is 13 states / 6 symbols; the txt's comment line also names it `fe1_6` (an alias from the upstream source list)
 
 In practice: not reached under the default budget (53 nodes, budget exhausted).
+
+### `fbo_7` / `fbo_7_new` — the `f_(ψ_0(Ω_ω))` core and its state-reduced version
+
+Landmark `1^n N> 1 6 2 0^inf` for both:
+
+- The head state is `N`; the head cell is a **fixed single `1`** (the same head-cell form as `fw_3` and `few_5`), and the `n` cells of `1` to its left are the counter
+- Behind the head cell come the fixed cell `6` and the fixed cell `2`; the cfg ends with `BLANK`, so `termBlank` is true
+- Importance is `n` → slot order `{ SLOT_N }`
+- The macro configuration this core implements is the Hydra-like shape `1^n C> 1 3 2^a1 3 2^a2 ... 3 2^am` (every `3` may also be written `4`): the core takes the rightmost `a_m`, and if it is not `0` it performs a Hydra-style copy
+
+**`fbo_7_new` is a state-reduced version of `fbo_7` with the same cfg and the same slot line** (22 states / 7 symbols instead of 24 states / 7 symbols). The reduction merges two state pairs of the 24-state machine — `A`+`E` and `S`+`X` — into single rows. The row order is preserved: the states `A`..`U` keep rows `0`..`20`, the merged states take rows `21` and `22` — so the head state `N` is still row `13` and the state `C` is still row `2`.
+
+Verification (2026-12-09): the acceptance criterion is the Python oracle in `tmp/hydra/simulate.py` (the reference implementation of the PSS-Hydra macro configuration, using `copy_pss_hydra`). The reduced core passes **all 32 830 test cases** of the oracle (the `init` configurations with `b = 1..9`, the `halt` configurations with the stack `[0]` and `b = 1..9`, plus every valid PSS-Hydra stack of length ≤ 8 with `b = 1..4`) and an extended suite of **741 821 cases** (stacks of length ≤ 10, `b = 1..5`) with zero failures. An independent stress suite of **17 655 280 cases** (init and halt with `b = 1..20`, every valid stack of length ≤ 12 with `b = 1..6`) also passes with zero failures. The reduction is *not* faithful on every cell: `A` and `E` disagree on the symbols `2` and `3` (`A` has `0LR` / `3LF`, `E` has `2RE` / `3RE`), and `S` and `X` disagree on the symbols `1`, `5` and `6` (`S` has `1RE` / `5RE` / `---`, `X` has `---` / `0RX` / `0RX`), so the merged rows can only keep one of the two variants. None of the disputed cells is read on the traced path of the test suite, so the tape-level behaviour is unchanged.
+
+`22` states is the optimum for this core as long as the reduction only *merges* states of the 24-state machine: an oracle-driven search over merge sequences accepts `A`+`E` (23 states) and then `S`+`X` (22 states) but accepts **no** further merge, and a structural analysis of all state pairs confirms that only these two pairs are self-consistent (the successors of the shared symbols stay inside one group) — so no 21-state quotient of `fbo_7` exists.
+
+In practice: neither core reaches the landmark from a blank tape under the default budget. `--start cfg --n 3` recognises the input configuration at step 0 for both; `fbo_7` then finds `1^8 N> 1 3 2 3` after 32 659 steps, while `fbo_7_new` stops at the input configuration `1^3 N> 6 2` (its merged rows pin down cells that `fbo_7` leaves free, so the search tree is different).

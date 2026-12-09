@@ -25,7 +25,7 @@
 ```
 bbsearch/
 ├── bbsearch.cpp        # the only source file: core file parsing + search engine + CLI
-├── bbcores_new.txt     # data source: the core list (59 cores; name/cfg/slot/core four lines + optional example)
+├── bbcores_new.txt     # data source: the core list (67 cores; name/cfg/slot/core four lines + optional example)
 ├── bbsearch            # build artifact (bbsearch.exe on Windows; not committed, a gitignore candidate)
 ├── README.md           # project description for humans
 ├── AGENTS.md           # this file (AI entry point)
@@ -50,7 +50,7 @@ cd /path/to/bbsearch
 # Build
 g++ -O3 -march=native -std=c++11 -o bbsearch bbsearch.cpp
 
-# List the 59 cores (mandatory after changing the core table)
+# List the 67 cores (mandatory after changing the core table)
 ./bbsearch --cores
 
 # Single core search
@@ -85,7 +85,7 @@ Follow the style already in the file; do not introduce a new system:
 
 ```bash
 # 1) Core list self-check (core count, each core's state/symbol counts and row lengths)
-./bbsearch --cores        # expect 59 rows + 1 header row; landmark and importance columns correct
+./bbsearch --cores        # expect 67 rows + 1 header row; landmark and importance columns correct
 # 2) Actual search
 ./bbsearch --core <changed core> --cap 20000 --budget 2e7
 # 3) Full smoke run (confirm no crash)
@@ -98,7 +98,7 @@ When you change a core in `bbcores_new.txt` (the `name`/`cfg`/`slot`/`core` four
 
 A core block may carry an **optional fifth `example` line**: a concrete machine that contains the core (it fills in the cells the core leaves free). The **search ignores it**; `--check` uses it to verify that the example agrees with the core and that the example machine reaches the landmark configuration.
 
-The transition rows of every block in the core list must be checked **character by character** (each row length must be `3 × nsym`, the number of rows must equal the state count) — checking 59 multi-row strings by hand is extremely error-prone. An automated self-check script is in [docs/getting-started.md](docs/getting-started.md) under "Core list self-check script".
+The transition rows of every block in the core list must be checked **character by character** (each row length must be `3 × nsym`, the number of rows must equal the state count) — checking 67 multi-row strings by hand is extremely error-prone. An automated self-check script is in [docs/getting-started.md](docs/getting-started.md) under "Core list self-check script".
 
 ## 7. Git workflow and commit conventions
 
@@ -177,7 +177,7 @@ The transition rows of every block in the core list must be checked **character 
 
 ## 11. Miscellaneous
 
-- **The data source is `bbcores_new.txt`**: the program reads it at run time (`name` / `cfg` / `slot` / `core` four lines per block, optionally followed by an `example` line), and **the code contains no built-in copy**. The current txt holds **59** cores. Cores added to the list are appended to the end of the run-time table; when two blocks share a name, the later one in the file wins.
+- **The data source is `bbcores_new.txt`**: the program reads it at run time (`name` / `cfg` / `slot` / `core` four lines per block, optionally followed by an `example` line), and **the code contains no built-in copy**. The current txt holds **67** cores. Cores added to the list are appended to the end of the run-time table; when two blocks share a name, the later one in the file wins.
 - **The optional `example` line**: a concrete machine that contains the core (it fills in the cells the core leaves free). The **search ignores it**; `--check` uses it — it compares the example with the core cell by cell (the core's fixed cells must match; a core cell the example leaves free is only a note) and then runs the example machine to see whether it reaches the landmark configuration.
 - **Semantics of the new format** (implemented by the parser `parseCfg()` / `buildSpec()`):
   - `<symbol>^<count>` = exactly that many cells (`4^1` = one 4); `<symbol>^<counter>` = length determined by that counter (`2^p`); `BLANK` = everything after the last segment must be blank (`termBlank`).

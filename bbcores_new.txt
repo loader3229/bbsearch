@@ -542,11 +542,19 @@ cfg 1^n M> 4^1 3^1 2^1 3^1 2^2 4^1 2^3 BLANK
 slot n
 core ------0LQ3LF------_---1RB2RS3LC3LC---_0LD4RC2RC3RC3RC---_------0LA0LD1RZ---_0LI1RE2RE3RE---5RE_------2LG4RH1LM---_------2LG4RE------_1LP1RH2RH3RH---5RH_---0LP2LI3LI4RB5LI_2LK---2RJ3RJ4RJ---_3RN2RN2LK3LK4LK---_3LK---2RL3RL4RL---_1RB1LM2LM3LM1LN---_1RB4RO1RJ0RL4LM---_4LK1RO2RO3RO0RO---_---1LP2LP3LP3LF5LP_------0LR0LF------_---------5LF------_0LW---2RT3RV---0LW_0LP---2LP3RU---0LW_0LP---2RU3RU---0LW_0LW---2RV3RV---0LW_------2LW3LW4LM---
 
-* f_(ψ_0(Ω_ω)) core fbo_7 with 25 states 7 symbols.
+* f_(ψ_0(Ω_ω)) core fbo_7 with 24 states 7 symbols.
 name fbo_7
 cfg 1^n N> 1^1 6^1 2^1 BLANK
 slot n
-core ------0LR3LF---------_---1RB2RT3LC3LC---3LC_0LD4RC2RC3RC3RC---3RC_------0LA0LD1RZ------_0LI1RE2RE3RE---5RE---_------2LG4RH1LM------_------2LG4RE---------_1LQ1RH2RH3RH---5RH---_---0LQ2LI3LI4RB5LI---_2LK---2RJ3RJ4RJ---6RJ_3RN2RN2LK3LK4LK---6LK_3LK---2RL3RL4RL---6RL_1RB1LM2LM3LM1LN------_1RB4RO1RJ0RL4LM---6LM_4LK1RO2RO3RO0RO---0RP_6RJ1RP2RP3RP---------_---1LQ2LQ3LQ3LF5LQ---_------0LS0LF---------_------5LS5LF---------_0LY---1RU3RX---0RX0RX_0LW---2RU3RU---6LV6RU_2RW2RT2LV3LV------6LV_---2LW2LW3LW3LF---5LW_0LY---2RX3RX---0RX0RX_0LY---2LY3LY4LM---6LM
+core ------0LR3LF---------_---1RB1RU3LC3LC---3LC_0LD4RC2RC3RC3RC---3RC_------0LA0LD1RZ------_0LI1RE2RE3RE---5RE---_------2LG4RH1LM------_------2LG4RS---------_1LQ1RH2RH3RH---5RH---_---0LQ2LI3LI4RB5LI---_2LK---2RJ3RJ4RJ---6RJ_3RN2RN2LK3LK4LK---6LK_3LK---2RL3RL4RL---6RL_1RB1LM2LM3LM1LN------_1RB4RO1RJ0RL4LM---6LM_4LK1RO2RO3RO0RO---0RP_6RJ1RP2RP3RP---------_---1LQ2LQ3LQ3LF5LQ---_------5LR5LF---------_0LV1RE2RS3RS---5RE---_0LV---1RU3RX---0RX0RX_0LW---2RU3RU---6LV6RU_0LV2RT2LV3LV4LM---6LV_---2LW2LW3LW3LF---5LW_0LV---2RX3RX---0RX0RX
+
+* f_(ψ_0(Ω_ω)) core fbo_7_new with 22 states 7 symbols (the state-reduced fbo_7).
+* The 24-state fbo_7 is quotiented by merging the state pair A+E and the state pair S+X;
+  the C group stays on row C and the N group on row N.
+name fbo_7_new
+cfg 1^n N> 1^1 6^1 2^1 BLANK
+slot n
+core 0LH1RA0LQ3LE---5RA---_---1RB1RT3LC---------_0LD4RC2RC3RC3RC---3RC_------0LA0LD1RZ------_------2LF4RG1LL------_------2LF4RR---------_1LP1RG2RG3RG---5RG---_---0LP2LH3LH4RB5LH---_2LJ---2RI3RI4RI---6RI_3RN2RN2LJ3LJ4LJ---6LJ_3LJ---2RK3RK4RK------_1RB1LL2LL3LL1LN------_4LJ1RM2RM3RM0RM---0RO_1RB4RM1RI0RK4LL---6LL_6RI---2RO------------_---1LP2LP3LP3LE5LP---_------5LQ5LE---------_0LU1RA2RR3RR---5RA0RR_------1RT3RR------0RR_0LV---2RT3RT---6LU6RT_0LU2RS2LU3LU4LL---6LU_---2LV2LV3LV3LE---5LV
 
 # Mira-Cult PA Beeper Cores
 * from https://github.com/Mira-Cult/math/tree/main/turing-machines/pa-independent-beepers/extensions

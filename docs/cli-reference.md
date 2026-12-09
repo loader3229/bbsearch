@@ -35,24 +35,26 @@ Running without any option prints the usage message and exits with code 1.
 
 Selects the core to search. Default `fw1_6`.
 
-The 59 core names:
+The 67 core names:
 
 ```
-fw_4         fw_3         dfw_5        dfw_4        tfw_5        tfw_6
-fw1_3        fw1_4        fw1_5        fw1_6        fw1fw_4      fw2_3
-fw2_4        fw2_5        fw2_6        fw2_7        fw3_3        fw3_4
-fwm2_3       fwm2_5       fwm21_3      fwm21_4      fwm22_3      fwp2_3
-fwp2_4       fwp2_5       fwp2fw_5     fwp21_3      fwp21_4      fwp21_5
-fwp21fw_4    fwp22_4      fwp22_5      fwp22fw_4    fwp23_4      fwpw_4
-fwpw_5       fwpw_7       fwpw_8       dfwpw_5      fwpw1_4      fwpw1_5a
-fwpw1_5b     fwpw1_6      fwpw1_7      fwpw1_8      fwpw1fwpw_4  fwpw2_6
-fe0_5_old    fe0_5        fe01_7       fe01_soc_7   few_5        fz0_5
-fz0_6_17     fz0_6_16     fz0_7        fhco_5       fbho_5
+fw_4          fw_3          dfw_5         dfw_4         tfw_5         tfw_6
+fw1_3         fw1_4         fw1_5         fw1_6         fw1fw_4       fw2_3
+fw2_4         fw2_5         fw2_6         fw2_7         fw3_3         fw3_4
+fwm2_3        fwm2_5        fwm21_3       fwm21_4       fwm22_3       fwp2_3
+fwp2_4        fwp2_5        fwp2_6        fwp2fw_5      fwp21_3       fwp21_4
+fwp21_5       fwp21fw_4     fwp22_4       fwp22_5       fwp22fw_4     fwp23_4
+fwpw_4        fwpw_5        fwpw_7        fwpw_8        dfwpw_5       fwpw1_4
+fwpw1_5a      fwpw1_5b      fwpw1_6       fwpw1_7       fwpw1_8       fwpw1fwpw_4
+fwpw2_6       fe0_5_old     fe0_5         fe01_7        fe01_soc_7    few_5
+fz0_5         fz0_6_17      fz0_6_16      fz0_7         fhco_5        fhco_7
+fbho_5        fp0W3_6       fbo_7         fbo_7_new     mira_pabeeper36_bb11x5_core mira_pabeeper28_bb7x6_core
+mira_pabeeper29_bb6x6_core
 ```
 
 ### `--all`
 
-Searches all 59 cores in turn.
+Searches all 67 cores in turn.
 
 - The state count used per core = `max(--states, the core's fixed state count)`
 - The symbol count used per core = `--symbols` (if given) or the core's own symbol count
@@ -255,7 +257,7 @@ It errors out when it conflicts with the core's existing definition (`fix '...' 
 
 | Option | Default | Range | Description |
 |---|---|---|---|
-| `--core NAME` | `fw1_6` | One of the 59 core names, or an index | Selects the core |
+| `--core NAME` | `fw1_6` | One of the 67 core names, or an index | Selects the core |
 | `--all` | — | — | Searches all cores |
 | `--cores` | — | — | Lists the cores and exits |
 | `--check` | Off | — | Checks the example line of a core (alignment + landmark) instead of searching |
