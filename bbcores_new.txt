@@ -583,6 +583,12 @@ cfg 1^m G> 1^n BLANK
 slot n m
 core ------4LA3RB2LA_2LB---3RC---0RF_3LD---4RC2LA2RC_------3LD0LH0LE_0RB1RB3LE3RF3RF_2RG---4RF4LH2RF_0LH0RG---2LA---_2RB1RZ4LH2LE2LH 
 
+* This will calculate a number more than f_(ε0+1)(n-2)
+name maxilism_forest_fe01_6sym
+cfg 1^m G> 1^n BLANK
+slot n m
+core ------4LA---2LA5RB_2LB---5RC---0RF---_3LG---4RC2LA2RC---_2RB1RZ4LD---2LD2LE_0RB1RB3LE---5RF5RF_2RG---4RF4LD2RF---_0LD0RG3LG2LA0LE0LD
+
 * This will calculate a number more than f_(ε0+2)(m-2)
 name maxilism_forest_fe02
 cfg 1^m J> 0^n 3^k BLANK
