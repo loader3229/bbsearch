@@ -1,4 +1,6 @@
-def copy_hydra_hco(a, b):
+# https://wiki.googology.top/index.php/PSS_Hydra
+
+def copy_pss_hydra_bho(a, b):
     c=[]
     d=a[-1]
     for i in range(len(a)-1):
@@ -21,13 +23,10 @@ def copy_hydra_hco(a, b):
                 else:
                     e=e-1
                 if e==0:
-                  if c[f]==1:
                     for i in range(b):
                         for j in range(f,g):
                             c.append(c[j])
                     return c
-                  else:
-                    e=1
                 f=f-1
             if f<0:
                 a=c
@@ -45,7 +44,7 @@ def copy_hydra_hco(a, b):
                 else:
                     e=e-1
                 if e<0:
-                  if c[f]==1:
+                  if c[f]<d:
                     for i in range(b):
                         for j in range(f,g):
                             c.append(c[j])
@@ -110,7 +109,7 @@ def simulate_tm(tm, a, b, c):
     #     print(a,c(a,b))
     global SIM_ERROR
     SIM_ERROR = ""
-    state = "B"
+    state = "K"
     head = b+1
     tm_tape = generate_source_tm_tape(a, b)
     target_tm_tape = generate_target_tm_tape(c(a, b), b)
@@ -129,7 +128,7 @@ def simulate_tm(tm, a, b, c):
     nsym = len(rows[0]) // 3
 
     first = True
-    while (state != "B" or head != b+1 or first):
+    while (state != "K" or head != b+1 or first):
         if head<0 or head>=len(tm_tape):
             SIM_ERROR = "head out of range: %d" % head
             return False
@@ -163,7 +162,7 @@ def simulate_tm(tm, a, b, c):
 
     for i in range(len(tm_tape)):
         if target_tm_tape[i] == 3:
-            if tm_tape[i] != 3 and tm_tape[i] != 4:
+            if tm_tape[i] != 3 and tm_tape[i] != 0:
                 return False
         elif tm_tape[i] != target_tm_tape[i]:
             return False
@@ -187,16 +186,16 @@ def validate_pss_hydra(a):
     return True
 
 if __name__ == '__main__':
-    FBHO_5 = "---2LF2LF1LA4RC_3RC1RB0LP0LH---_0LB---2RC3RC3RC_0LH3LM2RD3RD---_---1RI2LE---4LK_---2LM2LF4RD4LK_1LM2LF2RG3RG1RZ_---4RB2LH3LH4RN_2LK1RI2RI3RI0RG_3LM1RJ2RJ3RJ---_2RL1LK2LK3LK1LL_1RB4RE0RI0RJ---_3RL1LM2LM3LM3LA_0LG---1RN3LA---_---------0LA---_------0LO3LA---"
+    FBHO_4 = "---1RZ0LC0LA_0LA---2RB3RB_0LJ1LD1LI3LD_0LH1RB2LE1LD_0LS1RL2LE0RF_0RC3LT2RF3RF_0LT---2LG3LG_0RI---2LH3LH_0LN0LN2RJ0LD_0LG---2LT3LG_3RB1RK2RK3RK_0RM1RL2RL3RL_1RI---2RM3RM_3RO1LN2LN3LN_1RK0RE0RP0RQ_2LR1RP2RP3RP_3LN1RQ2RQ3RQ_2RO1LR2LR3LR_1LO1LS2LS3LS_3LD1LO2LT3LT"
     
     for i in range(1,10):
-        assert simulate_tm(FBHO_5, [0], i, copy_hydra_hco) == False
+        assert simulate_tm(FBHO_4, [0], i, copy_pss_hydra_bho) == False
         assert SIM_ERROR == "halted"
     print("halt test passed")
 
     st = [0]
     while len(st) > 0:
-        while len(st) > 10:
+        while len(st) > 11:
             st.pop()
             st[-1] += 1
         while len(st) > 0 and st[-1] > 2:
@@ -209,11 +208,11 @@ if __name__ == '__main__':
             break
         if validate_pss_hydra(st):
             for i in range(1,5):
-                # print(st, copy_hydra_hco(st, i))
-                if len(copy_hydra_hco(st, i)) > 0:
-                    assert simulate_tm(FBHO_5, st, i, copy_hydra_hco)
+                # print(st)
+                if len(copy_pss_hydra_bho(st, i)) > 0:
+                    assert simulate_tm(FBHO_4, st, i, copy_pss_hydra_bho)
                 else:
-                    assert simulate_tm(FBHO_5, st, i, copy_hydra_hco) == False
+                    assert simulate_tm(FBHO_4, st, i, copy_pss_hydra_bho) == False
                     assert SIM_ERROR == "halted"
             st.append(0)
         else:
