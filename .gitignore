@@ -4,3 +4,4 @@ bbsearch
 .screenshots/
 BB(12,5) champion.txt
 tmp
+__pycache__/

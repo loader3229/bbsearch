@@ -378,7 +378,7 @@ example 2RI---4LA3RB2LA_2LB---3RC1RJ0RF_3LD---4RC2LA2RC_1RZ0RJ3LD0LH0LE_0RB1RB3L
 * https://wiki.googology.top/index.php/PSS_Hydra
 
 * f_(ψ_0(Ω_2)) Modified PSS Hydra Core fbho_4 with 20 states 4 symbols, from ctpoyo's former champion.
-* This core will calculate a finite version of modified PSS Hydra. verified by hydra/simulate_fbho_4.py
+* This core will calculate a finite version of modified PSS Hydra. verified by hydra/simulate_fbho_4.py. no formalization.
 name fbho_4
 cfg 1^n O> 1^m 3^1 2^1 3^1 2^2 0^1 2^2 BLANK
 slot n m>=2
@@ -386,12 +386,27 @@ core ---1RZ0LC0LA_0LA---2RB3RB_0LJ1LD1LI3LD_0LH1RB2LE1LD_0LS1RL2LE0RF_0RC3LT2RF3
 example 1LR1RZ0LC0LA_0LA2LG2RB3RB_0LJ1LD1LI3LD_0LH1RB2LE1LD_0LS1RL2LE0RF_0RC3LT2RF3RF_0LT0LS2LG3LG_0RI---2LH3LH_0LN0LN2RJ0LD_0LG2LD2LT3LG_3RB1RK2RK3RK_0RM1RL2RL3RL_1RI3LS2RM3RM_3RO1LN2LN3LN_1RK0RE0RP0RQ_2LR1RP2RP3RP_3LN1RQ2RQ3RQ_2RO1LR2LR3LR_1LO1LS2LS3LS_3LD1LO2LT3LT
 
 * f_(ψ_0(Ω_2)) Modified PSS Hydra Core fbho_5 with 14 states 5 symbols, from ctpoyo's former champion.
-* This core will calculate a finite version of modified PSS Hydra. verified by hydra/simulate_fbho_5.py
+* This core will calculate a finite version of modified PSS Hydra. verified by hydra/simulate_fbho_5.py. no formalization.
 name fbho_5
 cfg 1^n L> 1^m 3^1 2^1 4^1 2^2 BLANK
 slot n m>=2
 core ---2LF2LF1LA4RC_3RC1RB4LN0LH---_0LB---2RC3RC3RC_0LH3LM2RD3RD0LE_---1RI2LE3LE4LK_0LA2LM2LF4RD4LK_1LM2LF2RG3RG1RZ_---4RB2LH3LH4RN_2LK1RI2RI3RI0RG_3LM1RJ2RJ3RJ0LF_2RL1LK2LK3LK1LL_1RB4RE0RI0RJ---_3RL1LM2LM3LM3LA_0LG4LL1RN3LA0LN
 example 4LC2LF2LF1LA4RC_3RC1RB4LN0LH4RI_0LB3RC2RC3RC3RC_0LH3LM2RD3RD0LE_1RN1RI2LE3LE4LK_0LA2LM2LF4RD4LK_1LM2LF2RG3RG1RZ_2LI4RB2LH3LH4RN_2LK1RI2RI3RI0RG_3LM1RJ2RJ3RJ0LF_2RL1LK2LK3LK1LL_1RB4RE0RI0RJ1LE_3RL1LM2LM3LM3LA_0LG4LL1RN3LA0LN
+
+* f_(ψ_0(Ω_2)) Modified PSS Hydra Core fbho_5 with 13 states 7 symbols.
+* This core will calculate a finite version of modified PSS Hydra. verified by hydra/simulate_fbho_7.py. no formalization.
+name fbho_7
+cfg 1^n L> 1^m 3^1 2^1 4^1 2^2 BLANK
+slot n m>=2
+core ---2LF2LF1LA4RC---4RC_3RC1RB4LM0LH---------_0LB---2RC3RC3RC------_0LH3LK2RD3RD0LE------_---1RI2LE3LE4LK---4LK_---2LK2LF6RD---0LA4LK_1LK2LF2RG3RG------1RZ_---4RB2LH3LH6RM---6RM_2LK1RI2RI3RI5RG------_3LK1RJ2RJ3RJ0LF------_2RL1LK2LK3LK1LL3RL3LA_1RB4RE0RI5RJ---------_0LG4LL1RM3LA0LM------
+example 3LF2LF2LF1LA4RC---4RC_3RC1RB4LM0LH---------_0LB1RE2RC3RC3RC------_0LH3LK2RD3RD0LE------_2LH1RI2LE3LE4LK---4LK_6RG2LK2LF6RD---0LA4LK_1LK2LF2RG3RG0LJ---1RZ_---4RB2LH3LH6RM---6RM_2LK1RI2RI3RI5RG------_3LK1RJ2RJ3RJ0LF------_2RL1LK2LK3LK1LL3RL3LA_1RB4RE0RI5RJ---------_0LG4LL1RM3LA0LM------
+
+* f_(ψ_0(Ω_2)) Modified PSS Hydra Core fbho_5 with 11 states 9 symbols.
+* This core will calculate a finite version of modified PSS Hydra. verified by hydra/simulate_fbho_9.py. no formalization.
+name fbho_9
+cfg 1^n F> 1^m 3^1 2^1 4^1 2^2 BLANK
+slot n m>=2
+core ---1LA---6RF1LF2LA3LA5RF3LG_6RC1RB---0LH1RZ4LK0LH------_0LB0LG5RC6RC6RC2LC8RD2LA4LA_0LH3LA5RD6RD0LE------------_---1RI2LE---4LA2LE3LE---4LA_1RB4RE7RI3RJ------1RJ------_1LA---5RG6RG4RC2LC1LG2LC---_---4RB------4RK2LH3LH---8RK_2LA1RI5RI6RI3RG------------_3LA1RJ5RJ6RJ0LC------------_0LG4LF7RK3LG0LK1RK3LG------
 
 * f_(ψ_0(Ω_ω)) PSS Hydra Core fbo_7 with 22 states 7 symbols.
 * This core will calculate a PSS Hydra. verified by hydra/simulate_fbo_7.py
